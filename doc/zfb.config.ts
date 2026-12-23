@@ -8,7 +8,7 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 const site = zudoDoc({
   siteName: "tzdm-b-mult",
   siteUrl: "https://tzdm-b-mult.zudolab.dev",
-  siteDescription: "Passive multiple for Intellijel 1U (one group of four jacks) and Eurorack 3U (two groups of four). Digital design; physical fit not checked.",
+  siteDescription: "Buffered multiple for Intellijel 1U (one input, three outputs) and Eurorack 3U (two such groups). Digital design; nothing built or measured.",
   trailingSlash: true,
   // Required by the v1 asset URLs (FOOTPRINT_ASSET_BASE / MODEL_ASSET_BASE
   // in the package are root-absolute) — this already is the default, kept

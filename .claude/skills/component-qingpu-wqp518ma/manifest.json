@@ -32,7 +32,8 @@
         "fact-wqp518ma-mechanical-fit"
       ],
       "interaction_ids": [
-        "int-wqp518ma-passive-bus"
+        "int-wqp518ma-output-short",
+        "int-wqp518ma-normalling"
       ],
       "open_domains": [
         "exact orderable identity",

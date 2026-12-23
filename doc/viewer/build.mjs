@@ -41,7 +41,7 @@ function layerOf(material) {
 }
 
 // Part nodes are named REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py.
-const PART = /^(J\d+)~[A-Za-z0-9-]+~(front|hardware)~(derived|envelope)$/;
+const PART = /^([A-Z]+\d+)~[A-Za-z0-9-]+~(front|rear|hardware|harness)~(derived|envelope|family)$/;
 
 // node index -> [part, layer]. Every mesh node must be classified, or the build stops.
 function classify(json, refs) {
@@ -66,13 +66,13 @@ function classify(json, refs) {
     }
   });
   const missing = refs.filter((ref) => !seen.has(ref));
-  if (missing.length) throw new Error(`jacks without a model: ${missing.join(' ')}`);
+  if (missing.length) throw new Error(`parts without a model: ${missing.join(' ')}`);
   return nodes;
 }
 
 function boardRefs(id, readSource) {
   const rows = readSource(`${cad(id)}/fab/${id}-bom.csv`).toString('utf8');
-  return [...rows.matchAll(/\bJ\d+\b/g)].map((m) => m[0]);
+  return [...rows.matchAll(/^"?([A-Z]+\d+(?:,[A-Z]+\d+)*)"?,/gm)].flatMap((m) => m[1].split(','));
 }
 
 function verify(spec, readSource = read) {
@@ -93,15 +93,16 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks', hardware: 'Jack nuts and washers (trial)' };
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived jack geometry (not vendor CAD)', envelope: 'Trial envelopes' };
+const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks', rear: 'Rear parts and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const HIDDEN = new Set(['harness']);
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Jacks and header from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
 function page(spec, variant, nodes) {
   const { id } = variant;
   const docs = `/docs/project/${id}/`;
   const used = (index) => new Set(Object.values(nodes).map((groups) => groups[index]));
   const boxes = (kind, labels, index) => Object.keys(labels).filter((key) => used(index).has(key))
-    .map((key) => `<label class="check"><input type="checkbox" data-${kind}="${key}" checked> ${escape(labels[key])}</label>`).join('');
+    .map((key) => `<label class="check"><input type="checkbox" data-${kind}="${key}"${HIDDEN.has(key) ? '' : ' checked'}> ${escape(labels[key])}</label>`).join('');
   const image = `<img src="${drawing(id)}" alt="Front and rear assembly drawing of ${id}">`;
   const rows = [[basename(model(id)), variant.sha256], ...Object.entries(variant.sources).map(([path, hash]) => [basename(path), hash])]
     .map(([name, hash]) => `<tr><th scope="row"><code>${escape(name)}</code></th><td><code class="hash">${hash}</code></td></tr>`).join('\n');
@@ -111,7 +112,7 @@ function page(spec, variant, nodes) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${id} 3D viewer | tzdm-b-mult</title>
-<meta name="description" content="Interactive 3D view of the ${id} board, panel and jacks. Digital model on physical hold.">
+<meta name="description" content="Interactive 3D view of the ${id} board, panel and parts. Digital model on physical hold.">
 <link rel="canonical" href="${spec.site}/viewer/${id}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme-packs/graphite/pack.css">
@@ -150,7 +151,8 @@ function page(spec, variant, nodes) {
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
 <li>Board and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
-<li>Jacks are built from the manufacturer drawing. They are not vendor CAD, and their terminals, nuts and washers use trial sizes.</li>
+<li>Jacks and the power header are built from their manufacturer drawings. They are not vendor CAD, and the jack terminals, nuts, washers and the power cable use trial sizes.</li>
+<li>The other rear parts are generic KiCad package models.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>
 <details><summary>Model and source hashes (SHA-256)</summary>
@@ -186,6 +188,10 @@ async function build(spec, config) {
 }
 
 function selfTest(spec) {
+  if (!spec.variants.length) {
+    console.log('NOT RUN viewer self-test: no viewer model is published yet');
+    return;
+  }
   const { id } = spec.variants[0];
   if (verify(spec).problems.length) throw new Error('self-test baseline is not clean');
   const renamed = (from, to) => (bytes) => {
@@ -197,8 +203,8 @@ function selfTest(spec) {
   for (const [label, path, change, want] of [
     ['a tampered model', model(id), (b) => { const c = Buffer.from(b); c[c.length - 1] ^= 1; return c; }, /differs from the reviewed pin/],
     ['a model older than its board', sources(id)[0], (b) => Buffer.concat([b, Buffer.from('\n')]), /stale model/],
-    ['an unknown model node', model(id), renamed('J1~body~', 'X1~body~'), /unknown node/],
-    ['a jack without a model', model(id), renamed('"J1~', '"J2~'), /jacks without a model: J1/],
+    ['an unknown model node', model(id), renamed('J1~body~front', 'J1~body~fromt'), /unknown node/],
+    ['a part without a model', model(id), renamed('"J1~', '"J2~'), /parts without a model: J1/],
     ['an unlisted model', ASSETS, assets((j) => { j.assets = j.assets.filter((a) => a.path !== published(id)); }), /not listed/],
     ['a listed model without a viewer', ASSETS, assets((j) => { j.assets.push({ path: 'viewer/stray.glb', reason: 'x' }); }), /stray\.glb: listed/],
   ]) {

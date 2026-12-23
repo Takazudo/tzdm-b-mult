@@ -102,6 +102,9 @@ def self_test():
         'a foreign canonical link': ('Invalid canonical', lambda r, p: (r / page).write_text(re.sub(
             r'<link[^>]*canonical[^>]*>', '<link rel="canonical" href="https://example.org/">', (r / page).read_text()))),
     }
+    if not VIEWERS:
+        del faults['a changed model']
+        print('NOT RUN rejects a changed model: no viewer model is published yet')
     for label, (want, mutate) in faults.items():
         with tempfile.TemporaryDirectory() as tmp:
             root, public = Path(tmp) / 'dist', Path(tmp) / 'public'
