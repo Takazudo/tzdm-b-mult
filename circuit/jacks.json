@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-b-mult",
+  "jacks": {
+    "IN": {"direction": "in", "kinds": ["audio", "cv", "pitch", "gate"], "ohm": 990000.0, "safe_v": [-12, 12], "clean_v": 10, "sheet": "", "settings": {}},
+    "OUT 1": {"direction": "out", "kinds": ["audio", "cv", "pitch", "gate"], "ohm": 7, "volts": [-10, 10], "follows": "IN", "sheet": "", "settings": {}},
+    "OUT 2": {"direction": "out", "kinds": ["audio", "cv", "pitch", "gate"], "ohm": 7, "volts": [-10, 10], "follows": "IN", "sheet": "", "settings": {}},
+    "OUT 3": {"direction": "out", "kinds": ["audio", "cv", "pitch", "gate"], "ohm": 7, "volts": [-10, 10], "follows": "IN", "sheet": "", "settings": {}}
+  }
+}
