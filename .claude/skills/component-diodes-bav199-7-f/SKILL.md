@@ -1,6 +1,6 @@
 ---
 name: component-diodes-bav199-7-f
-description: Resolve exact Diodes Incorporated BAV199-7-F low-leakage series diode pair evidence (LCSC C155248): identity, pins, limits, leakage, project nets and open checks. Use whenever BAV199-7-F, the input clamp, its footprint, substitution or bring-up is relevant.
+description: "Resolve exact Diodes Incorporated BAV199-7-F low-leakage series diode pair evidence (LCSC C155248): identity, pins, limits, leakage, project nets and open checks. Use whenever BAV199-7-F, the input clamp, its footprint, substitution or bring-up is relevant."
 ---
 
 # BAV199-7-F evidence owner

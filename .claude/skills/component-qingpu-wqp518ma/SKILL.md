@@ -1,6 +1,6 @@
 ---
 name: component-qingpu-wqp518ma
-description: Resolve exact Qingpu WQP518MA (WQP-WQP518MA) evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever WQP518MA or its role, footprint, substitution or bring-up is relevant.
+description: "Resolve exact Qingpu WQP518MA (WQP-WQP518MA) evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever WQP518MA or its role, footprint, substitution or bring-up is relevant."
 ---
 
 # Exact component evidence owner

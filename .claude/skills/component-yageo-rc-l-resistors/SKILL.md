@@ -1,6 +1,6 @@
 ---
 name: component-yageo-rc-l-resistors
-description: Resolve the exact YAGEO RC_L thick-film resistors RC0603FR-0710KL, RC0603FR-071ML, RC0603FR-074K7L and RC1206FR-071KL. Use whenever one of these MPNs or LCSC IDs, a resistor rating, TCR, placement or substitution is relevant.
+description: "Resolve the exact YAGEO RC_L thick-film resistors RC0603FR-0710KL, RC0603FR-071ML, RC0603FR-074K7L and RC1206FR-071KL. Use whenever one of these MPNs or LCSC IDs, a resistor rating, TCR, placement or substitution is relevant."
 ---
 
 # YAGEO RC_L resistor evidence owner

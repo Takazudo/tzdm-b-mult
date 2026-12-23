@@ -1,6 +1,6 @@
 ---
 name: component-ti-opa4197ipwr
-description: Resolve exact Texas Instruments OPA4197IPWR evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever OPA4197IPWR or its role, footprint, substitution or bring-up is relevant.
+description: "Resolve exact Texas Instruments OPA4197IPWR evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever OPA4197IPWR or its role, footprint, substitution or bring-up is relevant."
 ---
 
 # OPA4197IPWR evidence owner

@@ -1,6 +1,6 @@
 ---
 name: component-samsung-cl-mlcc
-description: Resolve the exact Samsung Electro-Mechanics capacitors CL31A106KBHNNNE (C13585) and CL10C102JB8NNNC (C163508) with their ratings and DC-bias evidence. Use whenever one of these MPNs, a capacitor rating, bias derating or substitution is relevant.
+description: "Resolve the exact Samsung Electro-Mechanics capacitors CL31A106KBHNNNE (C13585) and CL10C102JB8NNNC (C163508) with their ratings and DC-bias evidence. Use whenever one of these MPNs, a capacitor rating, bias derating or substitution is relevant."
 ---
 
 # Samsung CL capacitor evidence owner

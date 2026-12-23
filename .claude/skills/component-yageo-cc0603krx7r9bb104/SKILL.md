@@ -1,6 +1,6 @@
 ---
 name: component-yageo-cc0603krx7r9bb104
-description: Resolve the YAGEO CC0603KRX7R9BB104 100 nF 50 V X7R 0603 capacitor (LCSC C14663). Use whenever CC0603KRX7R9BB104, C14663 or a supply decoupling capacitor is relevant.
+description: "Resolve the YAGEO CC0603KRX7R9BB104 100 nF 50 V X7R 0603 capacitor (LCSC C14663). Use whenever CC0603KRX7R9BB104, C14663 or a supply decoupling capacitor is relevant."
 ---
 
 # CC0603KRX7R9BB104 evidence owner

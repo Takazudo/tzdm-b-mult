@@ -75,7 +75,7 @@ export function createViewer({ variant, host, ui, onError }) {
   const observer = new ResizeObserver(resize);
   observer.observe(host);
   controls.addEventListener('change', render);
-  on(renderer.domElement, 'webglcontextlost', (event) => { event.preventDefault(); onError(new ModelError('webgl', 'The WebGL context was lost.')); });
+  on(renderer.domElement, 'webglcontextlost', (event) => { event.preventDefault(); onError(new ModelError('context-lost', 'The browser stopped the 3D view.')); });
 
   function free(object) {
     object?.traverse((o) => {
@@ -150,7 +150,11 @@ export function createViewer({ variant, host, ui, onError }) {
     try {
       const bytes = await fetchVerified(config, controller.signal);
       const gltf = await new GLTFLoader().parseAsync(bytes, '');
-      if (disposed || controller.signal.aborted) { free(gltf.scene); return; }
+      if (disposed || controller.signal.aborted) {
+        free(gltf.scene);
+        if (disposed) return;
+        throw new ModelError('missing', 'Loading the model took too long.');
+      }
       const next = { group: gltf.scene, meshes: [], panel: [] };
       let mapped = 0, total = 0;
       gltf.scene.traverse((object) => {

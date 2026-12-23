@@ -1,6 +1,6 @@
 ---
 name: component-xfcn-pz254v-12-10p
-description: Resolve exact XFCN PZ254V-12-10P (LCSC C492422) Eurorack 10-pin unshrouded power header evidence: identity, bus pinout, body, land, limits and open checks. Use whenever PZ254V-12-10P, C492422, the P1 power header or its cable is relevant.
+description: "Resolve exact XFCN PZ254V-12-10P (LCSC C492422) Eurorack 10-pin unshrouded power header evidence: identity, bus pinout, body, land, limits and open checks. Use whenever PZ254V-12-10P, C492422, the P1 power header or its cable is relevant."
 ---
 
 # PZ254V-12-10P evidence owner

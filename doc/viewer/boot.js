@@ -49,7 +49,7 @@ const ui = {
   },
   resetInputs() {
     $('explode').checked = false;
-    for (const input of document.querySelectorAll('[data-part],[data-layer]')) input.checked = true;
+    for (const input of document.querySelectorAll('[data-part],[data-layer]')) input.checked = input.defaultChecked;
   },
 };
 
@@ -78,14 +78,16 @@ async function start() {
   starting = (async () => {
     try {
       const { createViewer } = await import('./scene.js');
-      viewer = createViewer({ variant, host: stage, ui, onError: fail });
-      await viewer.load();
+      const started = viewer = createViewer({ variant, host: stage, ui, onError: fail });
+      await started.load();
+      if (viewer !== started) return;
       $('poster').hidden = true;
       $('controls').disabled = false;
       $('fallback').hidden = true;
       fitFrame();
     } catch (error) {
-      fail(error);
+      // A page that is being left has already disposed the viewer; one that failed has already shown why.
+      if (viewer || stage.dataset.state === 'loading') fail(error);
     } finally {
       $('start').disabled = false;
       starting = null;

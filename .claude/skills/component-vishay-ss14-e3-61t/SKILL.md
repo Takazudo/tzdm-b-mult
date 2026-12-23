@@ -1,6 +1,6 @@
 ---
 name: component-vishay-ss14-e3-61t
-description: Resolve exact Vishay SS14-E3/61T evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever SS14-E3/61T or its role, footprint, substitution or bring-up is relevant.
+description: "Resolve exact Vishay SS14-E3/61T evidence: identity, LCSC code, pins, package, limits, project nets and open checks. Use whenever SS14-E3/61T or its role, footprint, substitution or bring-up is relevant."
 ---
 
 # SS14-E3/61T evidence owner

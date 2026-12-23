@@ -1,6 +1,6 @@
 ---
 name: component-littelfuse-1206l016wr
-description: Resolve the exact Littelfuse 1206L016WR resettable fuse (LCSC C151161): identity, hold and trip current, resistance, land and open checks. Use whenever 1206L016WR, C151161, a rail fuse or its substitution is relevant.
+description: "Resolve the exact Littelfuse 1206L016WR resettable fuse (LCSC C151161): identity, hold and trip current, resistance, land and open checks. Use whenever 1206L016WR, C151161, a rail fuse or its substitution is relevant."
 ---
 
 # 1206L016WR evidence owner

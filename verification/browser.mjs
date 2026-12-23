@@ -65,6 +65,10 @@ for (const [name, width, height, scheme] of [['desktop-light', 1280, 900, 'light
   await Promise.all(pages.map(async (path) => {
     const page = await open(path, { width, height, scheme });
     await page.waitForTimeout(1500);
+    if (await page.locator('[data-mermaid]').count()) {
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-mermaid]')].every((d) => d.querySelector('svg')), null, { timeout: 30000 })
+        .catch(() => failures.push(`${name} ${path}: a diagram is not drawn`));
+    }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0 || page.errors.length) failures.push(`${name} ${path}: overflow ${overflow}, errors ${page.errors.join('; ')}`);
     await page.screenshot({ path: join(out, `${name}${path.replaceAll('/', '_')}.png`), fullPage: true });

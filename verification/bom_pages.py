@@ -76,9 +76,11 @@ def self_test():
         return
     variant = VARIANTS[0]
     csv_path, board = f'hardware/{variant}/cad/fab/{variant}-bom.csv', f'hardware/{variant}/cad/{variant}.kicad_pcb'
+    jacks = next(r for r in csv.DictReader(io.StringIO(read(csv_path))) if r['MPN'] == 'WQP518MA')
+    refs, count = jacks['Designator'], int(jacks['Quantity'])
     for label, path, old, new, want in (
-            ('a jack missing from the BOM', csv_path, '"J1,J2,J3,J4",4', '"J1,J2,J3",3', 'differs from the board'),
-            ('a wrong quantity', csv_path, 'J4",4,', 'J4",5,', 'quantity 5'),
+            ('a jack missing from the BOM', csv_path, f'"{refs}",{count},', f'"{refs.rpartition(",")[0]}",{count - 1},', 'differs from the board'),
+            ('a wrong quantity', csv_path, f'"{refs}",{count},', f'"{refs}",{count + 1},', f'quantity {count + 1}'),
             ('a different part on the board', board, '"WQP518MA"', '"OTHER"', 'differs from the board'),
             ('a missing inventory placement', INVENTORY, '"refdes": "J4"', '"refdes": "J9"', 'differs from the inventory')):
         def mutated(p):
