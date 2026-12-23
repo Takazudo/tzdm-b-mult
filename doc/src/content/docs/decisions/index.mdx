@@ -1,0 +1,19 @@
+---
+title: "Decisions"
+description: "Accepted choices for the buffered multiple and their reasons."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| Output resistor inside the feedback loop | Without this, 1 kΩ into a 100 kΩ input would lose 1 % |
+| Own amplifier for each output | A shorted output does not pull the others down |
+| 4.7 kΩ in the input, not 10 kΩ | With 10 kΩ, shorting one output moved the others by up to 1.04 mV at −10 V; the limit is 1 mV. With 4.7 kΩ it is 0.47 mV, and a 12 V input still stays far below the 10 mA limit of the amplifier |
+| 1 nF loop capacitor | 470 pF gives a peak of almost 1 dB above the audio range, and 2.2 nF gains little |
+| Output resistor in size 1206 | A shorted output puts 0.14 W into it, more than a 0603 may take |
+| 3U group B follows A while IN B is empty | Six copies without a patch cable |
+| Header without a shroud | A shrouded one does not fit the narrow board |
+| Resettable fuses | A fault behind the fuse does not need a repair |
+| Parts chosen from tzdm-ao where possible | Their evidence and package checks exist already |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panels without artwork | The panel design is planned separately, across several modules |

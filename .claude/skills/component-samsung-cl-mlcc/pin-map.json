@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cl31a106kbhnnne",
+      "record_id": "rec-cl31a106kbhnnne",
+      "symbol": "tzdm-b-mult:C",
+      "footprint": "tzdm-b-mult:C_1206_3216Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "capacitor terminal 1",
+          "net": "1U C1: VCC, C2: GND; 3U C1: VCC, C2: GND"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "capacitor terminal 2",
+          "net": "1U C1: GND, C2: VEE; 3U C1: GND, C2: VEE"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-cl10c102jb8nnnc",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "symbol": "tzdm-b-mult:C",
+      "footprint": "tzdm-b-mult:C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "capacitor terminal 1",
+          "net": "1U C3: /A/DRV1, C4: /A/DRV2, C5: /A/DRV3; 3U C3: /A/DRV1, C4: /A/DRV2, C5: /A/DRV3, C8: /B/DRV1, C9: /B/DRV2, C10: /B/DRV3"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "capacitor terminal 2",
+          "net": "1U C3: /A/FB1, C4: /A/FB2, C5: /A/FB3; 3U C3: /A/FB1, C4: /A/FB2, C5: /A/FB3, C8: /B/FB1, C9: /B/FB2, C10: /B/FB3"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    }
+  ]
+}

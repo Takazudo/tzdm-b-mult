@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-1206l016wr-rail",
+      "record_ids": [
+        "rec-littelfuse-1206l016wr"
+      ],
+      "fact_ids": [
+        "fact-1206l016wr-current",
+        "fact-1206l016wr-resistance",
+        "fact-1206l016wr-limits"
+      ],
+      "conditions": "One fuse per rail after the Schottky diode. Two groups draw at most 12 mA without load, which drops at most 54 mV. All outputs of one group shorted at 10 V draw about 40 mA per rail (hardware/shared/sim/results.json), about 80 mA for two groups: below the 0.12 A hold current at 50 C. The fuse acts on faults after it, not on a shifted power cable.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
