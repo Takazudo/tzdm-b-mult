@@ -10,11 +10,11 @@ Buffered multiple for Intellijel 1U. Patch a signal into J1 and take three buffe
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 39.65 mm, mechanical only, no artwork yet |
+| Panel | 30.00 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
 | Board | 29.8 × 21.6 mm, 2 layers, 1.6 mm |
 | Depth behind the panel | 19.1 mm to the header pins, 28.8 mm to the top of the cable socket, 38.8 mm with a trial cable bend (42.0 mm worst case) |
 | Parts | 26: four jacks on the front; the header and 21 surface-mount parts on the rear |
-| Fixing | Four Ø3.2 mm holes at X 7.50 and 22.74 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 | Power | Eurorack 10-pin, ±12 V |
 
 ## Layout: jacks at the left, power header at the right
@@ -45,6 +45,12 @@ J1 (IN) is top left, J3 (OUT) is below it, J2 (OUT) is top right and J4 (OUT) is
 | none | J2.TN, J3.TN, J4.TN | Switch contacts of the outputs, deliberately open |
 
 [Parts list](/docs/project/tzdm-b-mult-1u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-b-mult-1u: white lines run round the parts and along the signal path on black metal](/img/tzdm-b-mult-1u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-b-mult/tree/main/hardware/tzdm-b-mult-1u). **No panel has been made.**
 
 ## 3D view
 
@@ -82,7 +88,6 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
 | Plug to plug, Ø8 mm | 2.00 | 1.40 |
 | Plug to plug, Ø10 mm | 0.00 | −0.60 |
-| Thread left in front of the nut, 1.6 mm FR-4 panel | 1.80 | 1.39 |
 | Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
 
 All 39 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-b-mult-1u/test/fit-report.md`.

@@ -10,11 +10,11 @@ Eurorack 3U buffered multiple with two groups. Each group copies one input to th
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Panel | 14.90 × 128.50 mm (3HP), 2.0 mm black anodised aluminium, white print |
 | Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 45: 8 jacks on the front, the header and 36 surface-mount parts on the rear |
 | Depth behind the panel | 28.8 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 From top to bottom:
 
@@ -27,9 +27,15 @@ From top to bottom:
 
 ![Front and rear views of the 3U board with group A on the upper four jacks and group B on the lower four](/img/tzdm-b-mult-3u/layout.svg)
 
-The jacks stand in one column near the left edge, 13.68 mm apart. The panel strip on their right is free. The bare panel does not name the jacks or show where group B starts; the later artwork must do that. The board names every jack on its rear side.
+The jacks stand in one column near the left edge, 13.68 mm apart. The panel strip on their right is free. The panel names inputs and outputs, and its lines join each input to its three outputs. The board names every jack on its rear side.
 
 [Parts list](/docs/project/tzdm-b-mult-3u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-b-mult-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-b-mult-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-b-mult/tree/main/hardware/tzdm-b-mult-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -78,7 +84,7 @@ The header is soldered on the jack side, so it needs 4.24 mm of free width besid
 
 Only 4HP would allow a shroud that stops a shifted cable.
 
-[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot. The fixing holes use the first position of Doepfer's 5.08 mm grid, 7.5 mm from the left edge, so they line up with threaded strips.
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot.
 
 ## Digital checks pass
 
@@ -94,7 +100,7 @@ Only 4HP would allow a shroud that stops a shifted cable.
 | Rear parts, terminals, socket and key | No collision, also with the same module next door |
 | Tallest rear part | 2.44 mm; the cable socket starts at 2.5 mm, and no part is under it |
 | 100 nF capacitors | 1.8 mm or less from the supply pins |
-| Thread in front of the nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Thread in front of the nut | 1.4 mm |
 | Ø8 mm plugs | 5.68 mm apart in the column, 7.24 mm to the same module next door |
 | Ø10 mm plugs, reported only | 3.68 mm apart in the column, 5.24 mm to the same module next door |
 
@@ -115,5 +121,5 @@ The checks also reject 31 deliberate faults, such as a cut amplifier input, a mi
 | Stiffness: the board hangs on the jacks near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from the jack column | Plug and unplug the power cable on a real board |
 | Height of the plugged cable and the side of its key | Measure the real cable |
 | Nut, washer, screw head and plug sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Accuracy, stability and supply current | Bench tests, see [verification](/docs/verification/) |

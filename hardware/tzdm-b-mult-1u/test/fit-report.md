@@ -23,7 +23,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Check | Nominal | Worst | Limit on worst |
 | --- | --- | --- | --- |
 | Panel is 30.00 x 39.65 | 0.000 | 0.000 | 0.00 |
-| Fixing holes on the 7.5 + 5.08 n grid, 3.0 from the edges | 0.000 | 0.000 | 0.00 |
+| Screw slots 5.7 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
+| Panel material beside a screw slot, at its round end | 0.655 | 0.505 | 0.50 |
+| Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side) | 0.025 | 0.025 | 0.00 |
 | Panel bore to jack axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the thread in its bore | 0.300 | 0.175 | 0.00 |
 | Jack body to jack body | 1.000 | 0.700 | 0.00 |
@@ -41,10 +43,10 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack body to rail lip, jacks pushed fully up or down | 0.700 | 0.025 | 0.00 |
 | Nut to nut (dia 8 trial) | 2.000 | 1.800 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.000 | 1.400 | 0.00 |
-| Screw head (dia 5.5 trial) to plug (dia 8) | 4.081 | 3.481 | 0.00 |
+| Screw head (dia 5.5 trial) to plug (dia 8) | 6.446 | 5.846 | 0.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
-| Screw head to plug (dia 10), reported only | 3.081 | 2.481 | none |
+| Screw head to plug (dia 10), reported only | 5.446 | 4.846 | none |
 | Header pad copper to jack body, front | 0.280 | 0.130 | 0.10 |
 | Header pad copper to board edge (JLCPCB minimum 0.20) | 0.780 | 0.680 | 0.20 |
 | Header pad to jack pad copper | 0.300 | 0.300 | 0.20 |
@@ -62,8 +64,6 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Bodies of different parts that overlap (count) | 0.000 | 0.000 | 0.00 |
 | Margin to 3.0 between a 100 nF pad and its supply pin | 0.588 | 0.588 | 0.00 |
 | Margin to 5.0 between a 1 k output pad and its jack tip pad | 1.909 | 1.909 | 0.00 |
-| Thread left in front of the trial nut, 1.6 mm FR-4 panel | 1.800 | 1.390 | 0.50 |
-| Nut starts past the unthreaded collar, 1.6 mm FR-4 panel | 0.900 | 0.590 | 0.00 |
 | Thread left in front of the trial nut, 2.0 mm aluminium panel | 1.400 | 1.050 | 0.50 |
 | Nut starts past the unthreaded collar, 2.0 mm aluminium panel | 1.300 | 1.050 | 0.00 |
 | Terminal length past the board rear | 1.900 | 1.590 | 0.50 |
