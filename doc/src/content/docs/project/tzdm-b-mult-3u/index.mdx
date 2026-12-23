@@ -1,9 +1,111 @@
 ---
 title: "tzdm-b-mult-3u"
-description: "Eurorack 3U buffered multiple: 2 groups of 1 input and 3 outputs. Schematic only so far."
+description: "Eurorack 3U, 3HP buffered multiple with two groups of 1 input and 3 outputs: size, layout, nets, power cable, checks and holds."
 sidebar_position: 4
 ---
 
-Group A: J1 is the input, J2 to J4 are the outputs. Group B: J5 is the input, J6 to J8 are the outputs. With nothing in J5, group B copies the signal of J1.
+Eurorack 3U buffered multiple with two groups. Each group copies one input to three outputs. With nothing in IN B, group B copies IN A, so one source reaches six outputs. **Physical hold:** nothing is ordered, built or measured.
 
-**The schematic is complete; the board is not designed yet.** It has 45 parts. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## It fits 3HP on a two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 45: 8 jacks on the front, the header and 36 surface-mount parts on the rear |
+| Depth behind the panel | 28.8 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+
+From top to bottom:
+
+| Jack | Group A | Jack | Group B |
+| --- | --- | --- | --- |
+| J1 | IN | J5 | IN, follows J1 while empty |
+| J2 | OUT 1 | J6 | OUT 1 |
+| J3 | OUT 2 | J7 | OUT 2 |
+| J4 | OUT 3 | J8 | OUT 3 |
+
+The jacks stand in one column near the left edge, 13.68 mm apart. The panel strip on their right is free. The bare panel does not name the jacks or show where group B starts; the later artwork must do that. The board names every jack on its rear side.
+
+[Parts list](/docs/project/tzdm-b-mult-3u/bom/)
+
+## One switch contact is the only signal link between the groups
+
+| Net | Pins |
+| --- | --- |
+| `/IN_A` | J1.T, R1.1, R2.1, **J5.TN** |
+| `/B/IN_TIP` | J5.T, R9.1, R10.1 |
+| `/A/BUF` | R2.2, D3.3, U1.3, U1.5, U1.10 |
+| `/B/BUF` | R10.2, D4.3, U2.3, U2.5, U2.10 |
+| `/A/OUT1`, `/A/OUT2`, `/A/OUT3` | J2.T, J3.T, J4.T, each with its 1 kΩ and 10 kΩ resistor |
+| `/B/OUT1`, `/B/OUT2`, `/B/OUT3` | J6.T, J7.T, J8.T, each with its 1 kΩ and 10 kΩ resistor |
+| `/PWR/NEG_RAW` | P1.1, P1.2, D2.1 |
+| `/PWR/POS_RAW` | P1.9, P1.10, D1.2 |
+| `VCC`, `VEE` | Both amplifiers and both input clamps |
+| `GND` | All sleeves, J1.TN, P1.3 to P1.8 |
+| none | TN of J2, J3, J4, J6, J7 and J8 |
+
+The [architecture](/docs/architecture/) page explains the circuit.
+
+## Use a power cable whose key faces the jacks
+
+The header stands on the rear, on the right as seen from the front. Pin 1 and the red stripe are at the **bottom**, marked `-12 V` and `RED STRIPE`.
+
+| Key of the cable socket | Space |
+| --- | --- |
+| Toward the jacks, on the pin 1 side: **recommended** | Socket and key stay inside the panel width, 0.18 mm from the edge |
+| Away from the jacks | The key stands 0.82 mm past the panel edge and reaches 0.48 mm behind the next panel |
+
+The second case does not touch another tzdm-b-mult-3u, but it can touch a different neighbour. The header has no shroud: read [how to fit the cable](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off) first.
+
+## 2HP is 4.64 mm short, and 4HP is not needed
+
+The header is soldered on the jack side, so it needs 4.24 mm of free width beside the jack bodies.
+
+| Width | Free strip | Left for the header | Shrouded header |
+| --- | --- | --- | --- |
+| 2HP | none | −4.64 mm | No |
+| **3HP, chosen** | 4.90 mm | +0.66 mm | No, 1.37 mm short |
+| 4HP | 10.00 mm | +5.76 mm | Fits |
+
+Only 4HP would allow a shroud that stops a shifted cable.
+
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot. The fixing holes use the first position of Doepfer's 5.08 mm grid, 7.5 mm from the left edge, so they line up with threaded strips.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 31 nets is one separate piece, and every open switch contact is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Sleeve pad to the next jack body | 0.285 mm, 0.035 mm left after tolerances |
+| Header solder joints to the jack body beside them | 0.30 mm, 0.05 mm left after tolerances |
+| Jack body to the panel side | 0.30 mm, 0.05 mm left after tolerances |
+| Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
+| Rear parts, terminals, socket and key | No collision, also with the same module next door |
+| Tallest rear part | 2.44 mm; the cable socket starts at 2.5 mm, and no part is under it |
+| 100 nF capacitors | 1.8 mm or less from the supply pins |
+| Thread in front of the nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Ø8 mm plugs | 5.68 mm apart in the column, 7.24 mm to the same module next door |
+| Ø10 mm plugs, reported only | 3.68 mm apart in the column, 5.24 mm to the same module next door |
+
+The checks also reject 31 deliberate faults, such as a cut amplifier input, a missing link from A to B or a diode under the cable socket.
+
+## Solder the header before the jacks
+
+1. Fit the rear surface-mount parts.
+2. Fit the header on the rear and solder it from the front. The jack bodies cover the access later.
+3. Fit the jacks and the panel, tighten the nuts, then solder the jacks from the rear.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| 0.035 mm left between a sleeve pad and the next body, and 0.05 mm beside the header | Measure real jack bodies, then fit one board |
+| Stiffness: the board hangs on the jacks near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from the jack column | Plug and unplug the power cable on a real board |
+| Height of the plugged cable and the side of its key | Measure the real cable |
+| Nut, washer, screw head and plug sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Accuracy, stability and supply current | Bench tests, see [verification](/docs/verification/) |
