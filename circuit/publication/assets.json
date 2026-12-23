@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "path": "favicon.svg",
+      "reason": "Site favicon; not component evidence or CAD."
+    },
+    {
+      "path": "img/tzdm-b-mult-1u/layout.svg",
+      "reason": "Jack layout of tzdm-b-mult-1u: byte-identical copy of hardware/tzdm-b-mult-1u/cad/drawings/tzdm-b-mult-1u-assembly.svg, checked by verification/publication.py."
+    },
+    {
+      "path": "img/tzdm-b-mult-3u/layout.svg",
+      "reason": "Jack layout of tzdm-b-mult-3u: byte-identical copy of hardware/tzdm-b-mult-3u/cad/drawings/tzdm-b-mult-3u-assembly.svg, checked by verification/publication.py."
+    },
+    {
+      "path": "viewer/tzdm-b-mult-1u/tzdm-b-mult-1u-assembly.glb",
+      "reason": "3D viewer model of tzdm-b-mult-1u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry, not vendor CAD."
+    },
+    {
+      "path": "viewer/tzdm-b-mult-3u/tzdm-b-mult-3u-assembly.glb",
+      "reason": "3D viewer model of tzdm-b-mult-3u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry, not vendor CAD."
+    }
+  ]
+}

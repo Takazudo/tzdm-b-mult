@@ -1,8 +1,22 @@
-# tzdm-b-mult
+# tzdm-p-mult
 
-Buffered multiple for Takazudo Modular (tzdm). Work in progress: nothing is designed, built or measured yet.
+Passive multiple for Takazudo Modular (tzdm), in two variants:
 
-| Variant | Format | Function |
-| --- | --- | --- |
-| `tzdm-b-mult-1u` | Intellijel 1U | 1 input, 3 buffered outputs |
-| `tzdm-b-mult-3u` | Eurorack 3U | Two groups of 1 input and 3 buffered outputs |
+| Variant | Format | Jacks | Board |
+| --- | --- | --- | --- |
+| [`tzdm-p-mult-1u`](hardware/tzdm-p-mult-1u/README.md) | Intellijel 1U, 5HP | One group of 4 connected jacks | 24.8 × 21.6 mm |
+| [`tzdm-p-mult-3u`](hardware/tzdm-p-mult-3u/README.md) | Eurorack 3U, 2HP | Two separate groups of 4 connected jacks | 9.0 × 109.8 mm |
+
+The digital design is complete and on physical hold: nothing is ordered, built or measured.
+
+- [Documentation site with 3D viewers](https://tzdm-p-mult.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
+- [Shared hardware and tools](hardware/shared/README.md)
+- [Workflow](circuit/WORKFLOW.md)
+
+```sh
+pnpm install
+pnpm dev                       # documentation site
+bash verification/validate.sh  # offline checks
+bash verification/kicad.sh     # KiCad 10.0.9 checks
+node verification/browser.mjs  # 3D viewers and page screenshots, after pnpm build; needs Playwright
+```
