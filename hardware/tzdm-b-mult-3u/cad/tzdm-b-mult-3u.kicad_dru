@@ -9,4 +9,4 @@
 (rule "copper to edge" (constraint edge_clearance (min 0.30mm)))
 (rule "silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))
 (rule "silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))
-(rule "jack courtyards: replaced by the body and terminal clearance check" (constraint courtyard_clearance) (severity ignore))
+(rule "jack courtyards: replaced by the body and terminal clearance check" (condition "A.Reference == 'J*' || B.Reference == 'J*'") (constraint courtyard_clearance) (severity ignore))

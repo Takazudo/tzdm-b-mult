@@ -41,6 +41,20 @@ The 1U uses the group sheet once and the 3U twice. The second group has the same
 | `VCC`, `VEE` | U1.4, U1.11 | plus U2.4, U2.11 | Supply behind the fuses |
 | none | TN of J2 to J4 | TN of J2 to J4 and J6 to J8 | Explicit no-connects |
 
+## What the numbers mean for pitch CV
+
+At 1 V per octave, 1 mV is 1.2 cents.
+
+| Cause | Error | At 5 V |
+| --- | --- | --- |
+| The module itself, IN jack to OUT jack, simulated worst case | 0.124 mV | 0.15 cents |
+| Same without feedback from the jack: 1 kΩ into a 100 kΩ input | 1 % | 50 mV, 59 cents |
+| A 1 kΩ source loaded by one input (1 MΩ) | 0.10 % | 5 mV, 6 cents |
+| The same source on the 3U with IN B empty (two inputs, 500 kΩ) | 0.20 % | 10 mV, 12 cents |
+| The same source through a passive multiple into three 100 kΩ inputs | 2.9 % | 146 mV, 175 cents |
+
+The source errors depend on the output resistance of the source, which this module cannot correct. They are scale errors, equal on every copy, so the copies stay in tune with each other. Many pitch CV outputs have a far lower output resistance than 1 kΩ.
+
 ## Power entry
 
 ```mermaid
@@ -54,4 +68,4 @@ flowchart LR
 | No load, data sheet maximum | 6 mA | 12 mA |
 | Every output shorted at 10 V, simulated | 40 mA | 80 mA |
 
-The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. It acts on faults behind it. The diodes block a reversed power cable. Neither protects against a [cable shifted by one row](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).
+The simulation gives 4.0 mA for one group without a load. The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. It acts on faults behind it. The diodes block a reversed power cable. Neither protects against a [cable shifted by one row](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).

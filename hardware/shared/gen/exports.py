@@ -143,8 +143,9 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
         items += notes
     page_w, page_h = max(2 * w + gap + 12, 62), h + top + 16
     foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.',
-            'The rear surface-mount parts come first. Then fit the header, the jacks and the panel, and solder.']
-    items += [f'<text x="6" y="{n(top + h + 5 + 3 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
+            '1. Rear surface-mount parts. 2. Header on the rear, soldered from the front.',
+            '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear.']
+    items += [f'<text x="6" y="{n(top + h + 5 + 2.6 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'
         '<style>text{font:1.8px sans-serif;fill:#111}.note{font-size:1.4px}.ref{font-size:2px;font-weight:bold;text-anchor:middle;'

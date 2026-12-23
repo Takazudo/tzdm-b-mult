@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -67,12 +66,11 @@ def draw_panel():
 
 
 def write(board, path: Path = PCB) -> None:
-    board.BuildConnectivity()  # without it the zone filler finds no ground items and removes the whole pour
     T.save(board, path, T.INTERLOCKED_JACKS)
 
 
 def annotate(svg: Path) -> None:
-    """Group brackets between the views and this board's own assembly order (margins 6 and 12 of the shared drawing)."""
+    """Group brackets between the views (margins 6 and 12 of the shared drawing)."""
     x, items = 6 + L.BOARD_W + 1.5, []
     for group, refs in L.GROUPS.items():
         a, b = (12 + L.JACKS[r][1] - L.BOARD_Y[0] for r in (refs[0], refs[-1]))
@@ -82,10 +80,7 @@ def annotate(svg: Path) -> None:
                   f'<text x="{x + 2.6:.2f}" y="{(a + b) / 2 + 2.6:.2f}">{refs[0]} IN</text>',
                   f'<text x="{x + 2.6:.2f}" y="{(a + b) / 2 + 5.2:.2f}">{refs[1]}-{refs[-1]} OUT</text>']
     text = svg.read_text()
-    old = re.search(r'<text x="6" y="([\d.]+)" class="note">The rear surface-mount parts come first[^<]*</text>', text)
-    order = ('1. Rear surface-mount parts. 2. Header on the rear, soldered from the front.', '3. Jacks and panel; tighten the nuts, then solder the jacks from the rear.')
-    notes = '\n'.join(f'<text x="6" y="{float(old[1]) + 2.4 * i:g}" class="note">{t}</text>' for i, t in enumerate(order))
-    svg.write_text(text.replace(old[0], notes).replace('\n</svg>', '\n' + '\n'.join(items) + '\n</svg>'))
+    svg.write_text(text.replace('\n</svg>', '\n' + '\n'.join(items) + '\n</svg>'))
 
 
 def build() -> None:

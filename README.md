@@ -4,10 +4,10 @@ Buffered multiple for Takazudo Modular (tzdm), in two variants:
 
 | Variant | Format | Function |
 | --- | --- | --- |
-| [`tzdm-b-mult-1u`](hardware/tzdm-b-mult-1u/README.md) | Intellijel 1U | One input, three buffered outputs |
-| [`tzdm-b-mult-3u`](hardware/tzdm-b-mult-3u/README.md) | Eurorack 3U | Two such groups. With nothing in IN B, group B copies IN A |
+| [`tzdm-b-mult-1u`](hardware/tzdm-b-mult-1u/README.md) | Intellijel 1U, 6HP | One input, three buffered outputs |
+| [`tzdm-b-mult-3u`](hardware/tzdm-b-mult-3u/README.md) | Eurorack 3U, 3HP | Two such groups. With nothing in IN B, group B copies IN A |
 
-The circuit is designed and simulated. The boards are work in progress. Nothing is ordered, built or measured.
+The digital design of both variants is complete: circuit, simulation, boards, panels and 3D models. It is on physical hold. Nothing is ordered, built or measured.
 
 - [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
 - [Shared hardware and tools](hardware/shared/README.md)

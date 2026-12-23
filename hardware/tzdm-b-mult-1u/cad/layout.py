@@ -160,9 +160,6 @@ SILK = [
 RULES = ''.join(
     f'(rule "library outline of {ref} clipped at a jack pad" (condition "A.memberOfFootprint(\'{ref}\') || B.memberOfFootprint(\'{ref}\')")'
     ' (constraint silk_clearance) (severity ignore))\n' for ref in ('U1', 'P1'))
-# The jacks sit closer than their courtyards on purpose; test/check_fit.py checks their bodies, pads and terminals.
-RULES += ('(rule "jack courtyards: replaced by the body and terminal clearance check" (condition "A.Reference == \'J*\' || B.Reference == \'J*\'")'
-          ' (constraint courtyard_clearance) (severity ignore))\n')
 
 BOARD_T = 1.6
 PANEL_T = 1.6             # the modelled panel; the 2.0 aluminium option is reported by test/check_fit.py

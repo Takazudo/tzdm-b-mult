@@ -1,5 +1,5 @@
 // Verifies and publishes the interactive 3D viewers listed in circuit/publication/viewers.json.
-//   node doc/viewer/build.mjs              verify, then write doc/public/viewer/
+//   node doc/viewer/build.mjs              verify, then write doc/public/viewer/ and doc/public/img/
 //   node doc/viewer/build.mjs --check      verify only (no writes)
 //   node doc/viewer/build.mjs --self-test  prove tampered, stale and unlisted inputs are rejected
 //   node doc/viewer/build.mjs --pin        record the current model and source hashes for review in the diff
@@ -178,6 +178,8 @@ async function build(spec, config) {
   for (const variant of spec.variants) {
     mkdirSync(join(ROOT, OUT, variant.id), { recursive: true });
     copyFileSync(join(ROOT, model(variant.id)), join(ROOT, 'doc/public', published(variant.id)));
+    mkdirSync(join(ROOT, 'doc/public/img', variant.id), { recursive: true });
+    copyFileSync(join(ROOT, cad(variant.id), 'drawings', `${variant.id}-assembly.svg`), join(ROOT, 'doc/public', drawing(variant.id)));
     writeFileSync(join(ROOT, OUT, variant.id, 'index.html'), page(spec, variant, config[variant.id].nodes));
   }
   const common = { bundle: true, format: 'esm', minify: true, target: 'es2022', legalComments: 'inline', logLevel: 'warning', absWorkingDir: ROOT };
