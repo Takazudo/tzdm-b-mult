@@ -1,9 +1,88 @@
 ---
 title: "tzdm-b-mult-1u"
-description: "Intellijel 1U buffered multiple: 1 input, 3 outputs. Schematic only so far."
+description: "Intellijel 1U buffered multiple at 6HP: size, layout, nets, checks and holds."
 sidebar_position: 3
 ---
 
-One group: J1 is the input, J2 to J4 are the outputs.
+Buffered multiple for Intellijel 1U. Patch a signal into J1 and take three buffered copies from J2, J3 and J4. With nothing patched, the input is grounded. **Physical hold: nothing has been built or fitted.**
 
-**The schematic is complete; the board is not designed yet.** It has 26 parts. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## Size: 6HP, about 39 mm deep with the power cable
+
+| Item | Value |
+| --- | --- |
+| Panel | 30.00 × 39.65 mm, mechanical only, no artwork yet |
+| Board | 29.8 × 21.6 mm, 2 layers, 1.6 mm |
+| Depth behind the panel | 19.1 mm to the header pins, 28.8 mm to the top of the cable socket, 38.8 mm with a trial cable bend (42.0 mm worst case) |
+| Parts | 26: four jacks on the front; the header and 21 surface-mount parts on the rear |
+| Fixing | Four Ø3.2 mm holes at X 7.50 and 22.74 mm |
+| Power | Eurorack 10-pin, ±12 V |
+
+## Layout: jacks at the left, power header at the right
+
+J1 (IN) is top left, J3 (OUT) is below it, J2 (OUT) is top right and J4 (OUT) is below that. The jacks keep the pattern of the passive multiple. The strip to their right holds the power header, which sits on the rear and is soldered from the front.
+
+| Net | Connected pins | Note |
+| --- | --- | --- |
+| `/A/IN_TIP` | J1.T, R1.1, R2.1 | 1 MΩ to ground at the jack, then 4.7 kΩ in series |
+| `/A/BUF` | R2.2, D3.3, U1.3, U1.5, U1.10 | Shared input of the three drivers, clamped to the rails |
+| `/A/DRV1` | U1.1, C3.1, R3.1 | Driver 1, before its 1 kΩ |
+| `/A/DRV2` | U1.7, C4.1, R4.1 | Driver 2 |
+| `/A/DRV3` | U1.8, C5.1, R5.1 | Driver 3 |
+| `/A/FB1` | U1.2, C3.2, R6.2 | Feedback 1 |
+| `/A/FB2` | U1.6, C4.2, R7.2 | Feedback 2 |
+| `/A/FB3` | U1.9, C5.2, R8.2 | Feedback 3 |
+| `/A/OUT1` | J2.T, R3.2, R6.1 | R6 has its own track from the jack pad |
+| `/A/OUT2` | J3.T, R4.2, R7.1 | R7 has its own track from the jack pad |
+| `/A/OUT3` | J4.T, R5.2, R8.1 | R8 has its own track from the jack pad |
+| `/A/PARK` | U1.13, U1.14 | Spare section, input on ground |
+| `/PWR/POS_RAW`, `/PWR/POS_D` | P1.9, P1.10, D1.2; D1.1, F1.1 | +12 V entry |
+| `/PWR/NEG_RAW`, `/PWR/NEG_D` | P1.1, P1.2, D2.1; D2.2, F2.1 | −12 V entry |
+| `VCC` | F1.2, C1.1, C6.1, D3.2, U1.4 | About +12 V |
+| `VEE` | F2.2, C2.2, C7.2, D3.1, U1.11 | About −12 V |
+| `GND` | P1.3 to P1.8, all jack sleeves, J1.TN, R1.2, C1.2, C2.1, C6.2, C7.1, U1.12 | Copper pour on both sides |
+| none | J2.TN, J3.TN, J4.TN | Switch contacts of the outputs, deliberately open |
+
+[Parts list](/docs/project/tzdm-b-mult-1u/bom/)
+
+## Power cable: red stripe at the bottom, key toward the jacks
+
+The header has no shroud. A plug that sits one row off, or turned around, can short or reverse a supply. The diodes block reversed supplies. The rear is marked `-12 V RED STRIPE` at the bottom, `+12 V` at the top and `1` at pin 1.
+
+| Key direction | Result |
+| --- | --- |
+| Toward the jacks (recommended) | The socket ends 0.48 mm before the next module's space, 0.33 mm with its tolerance. It passes 0.60 mm above the jack terminals, 0.29 mm worst case. |
+| Away from the jacks | The key reaches 0.52 mm into the next module's space. Avoid it. |
+
+The key side depends on how the cable was crimped, so check it before you build one in. If the jacks also sit fully to the right in their bores, the socket can reach 0.10 mm past the slot.
+
+## 5HP is too narrow
+
+At 5HP this jack pattern and the header are 4.49 mm short with the drawn clearances, and still 1.67 mm short with no clearance at all. At 6HP they fit with 0.51 mm to spare. The study covers this jack pattern only.
+
+## Digital checks pass
+
+KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences from the schematic. A fresh build reproduces every committed file. Silkscreen clipping is ignored for two library outlines that touch a jack pad.
+
+| Clearance | Nominal, mm | Worst, mm |
+| --- | --- | --- |
+| Jack body to jack body | 1.00 | 0.70 |
+| Sleeve pad to the opposite jack body | 0.305 | 0.155 |
+| Header solder pad to jack body, front | 0.28 | 0.13 |
+| Header pad to jack pad | 0.30 | 0.30 |
+| Header insulator to jack terminal hole, rear | 0.265 | 0.115 |
+| Jack body to board edge, top and bottom | 0.25 | 0.00 |
+| Board to rail lip, jacks centred | 0.45 | 0.25 |
+| Plug to plug, Ø8 mm | 2.00 | 1.40 |
+| Plug to plug, Ø10 mm | 0.00 | −0.60 |
+| Thread left in front of the nut, 1.6 mm FR-4 panel | 1.80 | 1.39 |
+| Thread left in front of the nut, 2.0 mm aluminium panel | 1.40 | 1.05 |
+
+All 39 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-b-mult-1u/test/fit-report.md`.
+
+## Before you build
+
+- **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+- **Trial sizes:** nut, washer, plug, screw head and cable bend sizes have no supplier source.
+- **Centre the jacks** before you tighten the nuts. Pushed fully to one side, the board can touch a rail lip or pass the panel edge.
+- **Solder order:** rear surface-mount parts, then the header from the front, then the jacks. The header joints end up beside a jack body.
+- **Do not patch a supply voltage into an output.** A hard external ±12 V can put about 0.55 W on a 0.25 W resistor. A short to ground is safe.
