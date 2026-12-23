@@ -31,6 +31,8 @@ _IO = pcbnew.PCB_IO_KICAD_SEXPR()
 RULES = '''(version 1)
 (rule "track width" (constraint track_width (min 0.20mm)))
 (rule "clearance" (constraint clearance (min 0.15mm)))
+(rule "via size" (constraint via_diameter (min 0.5mm)))
+(rule "via hole" (condition "A.Type == 'Via'") (constraint hole_size (min 0.3mm)))
 (rule "pth annular" (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'") (constraint annular_width (min 0.20mm)))
 (rule "hole to hole" (constraint hole_to_hole (min 0.45mm)))
 (rule "pth to copper" (condition "A.Pad_Type == 'Through-hole' || B.Pad_Type == 'Through-hole'") (constraint hole_clearance (min 0.28mm)))
@@ -81,14 +83,19 @@ def _schematic(variant: str):
         sheet = c.find('sheetpath')
         fields = {f.get('name'): f.text or '' for f in c.iter('field')}
         comps[c.get('ref')] = dict(value=c.findtext('value'), sheet=sheet.get('names'),
+                                   file=next(p.get('value') for p in c.iter('property') if p.get('name') == 'Sheetfile'),
+                                   footprint=c.findtext('footprint').split(':')[1],
                                    path=sheet.get('tstamps') + c.findtext('tstamps').split()[0],
-                                   fields={k: fields.get(k, '') for k in ('MPN', 'Manufacturer', 'LCSC')})
+                                   fields={k: fields.get(k, '') for k in ('MPN', 'Manufacturer', 'LCSC', 'Role')})
     nets = {(n.get('ref'), n.get('pin')): net.get('name') for net in root.iter('net') for n in net.iter('node')}
     return comps, nets
 
 
-def place_jacks(board, variant: str, positions: dict[str, tuple[float, float, float]]) -> None:
-    """positions: {ref: (x, y, KiCad rotation)}; every jack of the variant must be given."""
+def place_parts(board, variant: str, positions: dict[str, tuple[float, float, float]]) -> None:
+    """positions: {ref: (x, y, KiCad rotation)}; every part of the variant must be given.
+
+    Jacks go on the front. Everything else goes on the rear: seen from the front, its local y is mirrored before it
+    turns, exactly as KiCad stores it (model_geometry.xform)."""
     comps, nets = _schematic(variant)
     if set(comps) != set(positions):
         raise SystemExit(f'{variant}: placed {sorted(positions)}, schematic has {sorted(comps)}')
@@ -98,15 +105,17 @@ def place_jacks(board, variant: str, positions: dict[str, tuple[float, float, fl
         board.Add(items[name])
     for ref, (x, y, rot) in sorted(positions.items()):
         c = comps[ref]
-        fp = _IO.FootprintLoad(str(LIBRARY), spec.FOOTPRINT)
-        fp.SetFPID(pcbnew.LIB_ID(spec.LIB, spec.FOOTPRINT))
+        fp = _IO.FootprintLoad(str(LIBRARY), c['footprint'])
+        fp.SetFPID(pcbnew.LIB_ID(spec.LIB, c['footprint']))
         fp.SetReference(ref)
         fp.SetValue(c['value'])
         fp.SetPath(pcbnew.KIID_PATH(c['path']))
         fp.SetSheetname(c['sheet'])
-        fp.SetSheetfile(f'{spec.SHEET}.kicad_sch')
+        fp.SetSheetfile(c['file'])
         board.Add(fp)
         fp.SetPosition(at(x, y))
+        if c['footprint'] != spec.JACK_FP:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
         fp.SetOrientationDegrees(rot)
         for pad in fp.Pads():
             pad.SetNet(items[nets[ref, pad.GetNumber()]])
@@ -143,7 +152,7 @@ def outline(board, x0, y0, x1, y1):
         line(board, pcbnew.Edge_Cuts, a, b, 0.05)
 
 
-def track(board, net: str, points, layer=pcbnew.B_Cu, width=0.8):
+def track(board, net: str, points, layer=pcbnew.B_Cu, width=0.25):
     for a, b in zip(points, points[1:]):
         t = pcbnew.PCB_TRACK(board)
         t.SetLayer(layer)
@@ -152,6 +161,16 @@ def track(board, net: str, points, layer=pcbnew.B_Cu, width=0.8):
         t.SetEnd(at(*b))
         t.SetNet(board.FindNet(net))
         board.Add(t)
+
+
+def via(board, net: str, x: float, y: float, diameter: float = 0.6, drill: float = 0.3) -> None:
+    v = pcbnew.PCB_VIA(board)
+    v.SetPosition(at(x, y))
+    v.SetWidth(mm(diameter))
+    v.SetDrill(mm(drill))
+    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+    v.SetNet(board.FindNet(net))
+    board.Add(v)
 
 
 def gnd_pour(board, x0, y0, x1, y1, clearance=0.25, thermal_gap=0.3, spoke=0.5):

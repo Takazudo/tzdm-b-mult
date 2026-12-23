@@ -38,7 +38,7 @@
     "derived": true,
     "input_sha256": {
       "src-wqp518ma-drawing": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
-      "hardware/shared/lib/tzdm-b-mult.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "a8a0893b6355e4c60e93b8e1997268b813938e8cc1a60592d45dc5458eb88e95"
+      "hardware/shared/lib/tzdm-b-mult.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "b7ef89905808160556d76de429a95c42af263c0b9cc51f05fcee7f98a095ae04"
     },
     "tool": "hardware/shared/gen/model_geometry.py",
     "tool_version": "committed with this receipt",
