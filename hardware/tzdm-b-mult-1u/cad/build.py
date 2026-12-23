@@ -38,8 +38,7 @@ def board() -> None:
     T.gnd_pour(b, x0 + d, y0 + d, x1 - d, y1 - d)
     for value, x, y, angle in L.SILK:
         T.text(b, value, x, y, angle=angle)
-    b.BuildConnectivity()  # without it the zone filler removes the whole pour as unconnected islands
-    T.save(b, BOARD, L.RULES)
+    T.save(b, BOARD, L.RULES + T.INTERLOCKED_JACKS)
 
 
 def panel() -> None:

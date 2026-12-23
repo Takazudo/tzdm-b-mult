@@ -42,7 +42,8 @@ RULES = '''(version 1)
 '''
 # The jacks sit closer than their courtyards on purpose. A variant that uses this must check body, pad and terminal
 # clearances itself (model_geometry.py).
-INTERLOCKED_JACKS = '(rule "jack courtyards: replaced by the body and terminal clearance check" (constraint courtyard_clearance) (severity ignore))\n'
+INTERLOCKED_JACKS = ('(rule "jack courtyards: replaced by the body and terminal clearance check"'
+                     ' (condition "A.Reference == \'J*\' || B.Reference == \'J*\'") (constraint courtyard_clearance) (severity ignore))\n')
 
 
 def mm(v: float) -> int:
@@ -231,6 +232,7 @@ def save(board, path: Path, extra_rules: str | None = '') -> None:
     for item in [*board.GetDrawings(), *board.GetTracks(), *board.Zones(), *board.GetFootprints()]:
         n += 1
         item.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, f'{path.name}:{n}'))))
+    board.BuildConnectivity()  # without it the filler finds no ground items and removes the whole pour as islands
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     project = path.with_suffix('.kicad_pro')
     keep = project.read_bytes() if project.exists() else None  # SaveBoard rewrites the generated project file

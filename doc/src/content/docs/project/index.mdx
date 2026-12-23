@@ -4,21 +4,42 @@ description: "One input and three buffered outputs for Intellijel 1U, and two su
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) buffered multiple. Each input drives three outputs through its own amplifiers, so the copies stay accurate enough for pitch CV and do not load the source.
+Takazudo Modular (tzdm) buffered multiple. Each input drives three outputs, and each output has its own amplifier. The copies stay accurate enough for pitch CV and barely load the source.
 
-**The circuit is designed and simulated. The boards are work in progress.** Nothing is ordered, built or measured.
+The digital design of both variants is complete. **Physical hold:** nothing is ordered, built or measured.
 
 ## Two variants, one circuit
 
 | | [tzdm-b-mult-1u](/docs/project/tzdm-b-mult-1u/) | [tzdm-b-mult-3u](/docs/project/tzdm-b-mult-3u/) |
 | --- | --- | --- |
-| Format | Intellijel 1U | Eurorack 3U |
+| Format and width | Intellijel 1U, 6HP | Eurorack 3U, 3HP |
 | Group A | IN J1, OUT J2 to J4 | IN J1, OUT J2 to J4 |
 | Group B | none | IN J5, OUT J6 to J8. With nothing in IN B, it copies IN A |
-| Power | 10-pin Eurorack header, ±12 V | 10-pin Eurorack header, ±12 V |
+| Panel | 30.00 × 39.65 mm | 14.90 × 128.50 mm |
+| Board | 29.8 × 21.6 mm, 2 layers | 14.5 × 109.8 mm, 2 layers |
+| Depth behind the panel, with a power cable | About 39 mm | About 39 mm |
+| Power | 10-pin Eurorack header, ±12 V | the same |
+| Current per rail, no load, maximum | 6 mA | 12 mA |
+| Parts | [26](/docs/project/tzdm-b-mult-1u/bom/) | [45](/docs/project/tzdm-b-mult-3u/bom/) |
 
-## Simulated accuracy is within 0.13 mV
+## Take the buffered module for pitch CV, the passive one for the rest
 
-One group was simulated with the TI model of the amplifier, a 100 kΩ load and the largest specified offset at 25 °C. An error of 0.13 mV is about 0.15 cents at 1 V per octave. The other results are on the [verification](/docs/verification/) page.
+| Use | Module |
+| --- | --- |
+| Pitch CV to several oscillators | Buffered |
+| A source that gets weaker with each cable you add | Buffered |
+| Six copies of one signal | Buffered 3U |
+| Gates, clocks and modulation | [Passive](https://github.com/Takazudo/tzdm-p-mult): smaller, about 12.5 mm deep, no power |
 
-[How to use it](/docs/project/how-to-use/) covers patching and the power cable. [Next actions](/docs/project/next-actions/) lists what holds a prototype order.
+A 1 kΩ source that feeds three 100 kΩ inputs through a passive multiple loses 2.9 %. Through this module it loses 0.1 % ([worked numbers](/docs/architecture/#what-the-numbers-mean-for-pitch-cv)).
+
+## Each variant is one HP wider than its passive counterpart
+
+The power header is soldered on the jack side, so it needs a free strip 4.24 mm wide beside the jack bodies.
+
+- **1U at 6HP:** with the jack pattern of the passive module, 5HP is too narrow even without any clearance ([width study](https://github.com/Takazudo/tzdm-b-mult/blob/main/hardware/tzdm-b-mult-1u/cad/width_study.py)).
+- **3U at 3HP:** 2HP is 4.64 mm short ([width study](https://github.com/Takazudo/tzdm-b-mult/blob/main/hardware/tzdm-b-mult-3u/cad/width-study.md)).
+
+Both results are calculated from drawings. They do not prove that real parts fit.
+
+Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.

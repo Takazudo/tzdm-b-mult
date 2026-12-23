@@ -1,6 +1,6 @@
 ---
 title: "How to use it"
-description: "Patching, what not to connect to an output, and the power cable."
+description: "Patching, what not to connect to an output, the power cable, assembly order and the first power-up."
 sidebar_position: 2
 ---
 
@@ -19,6 +19,36 @@ Two outputs joined by a stackable cable drive each other. The current stays belo
 
 ## Fit the power cable with the power off
 
-- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- The red stripe goes to the **−12 V** side: pins 1 and 2, at the bottom of the installed module.
+- The key of the socket should face the jacks. Turned away, it reaches behind the next panel on both variants.
 - A fully reversed cable is blocked by a diode in each rail.
 - **A cable shifted by one row is not blocked.** The header has no shroud, and a shifted socket shorts a rail of the case to ground on the header itself. Check that no pin stands outside the socket before you switch on.
+
+## Solder the header before the jacks
+
+Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
+
+1. Solder the surface-mount parts on the rear.
+2. Put the header on the rear and solder it from the front. The jack bodies cover these joints later.
+3. Put every jack into the board from the front. Do not solder.
+4. Lower the panel over the jack threads and fit the washers and nuts finger tight. Centre the jacks in the panel holes: they leave about 0.3 mm of play.
+5. Check that the jacks sit flat and that the board does not show beside the panel. Then tighten the nuts.
+6. Solder the jacks from the rear. Tightening the nuts after soldering would strain the joints.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC to VEE at the two 10 µF capacitors | No short |
+| 2. Rails | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors | At least 11.4 V each way |
+| 3. Current | Read both rails with nothing patched | 6 mA or less for the 1U, 12 mA or less for the 3U |
+| 4. Offset | Leave IN open and measure each output | Within about 0.5 mV of 0 V |
+| 5. Gain | Feed +5 V and −5 V into IN. Compare IN and each output at the jacks | Within 0.5 mV |
+| 6. Short | Short one output to ground while the others carry 5 V | The others stay within 1 mV |
+| 7. Link, 3U only | Patch IN A, leave IN B empty, then plug a dummy into IN B | B follows A, then goes to 0 V |
+| 8. Stability | Watch each output on an oscilloscope with a long cable attached | No oscillation |
+| 9. Pitch | In the case, tune two oscillators from one CV over five octaves, direct and through the module | No audible difference |
+
+Steps 4 to 6 need a meter that resolves 0.1 mV.

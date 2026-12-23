@@ -166,6 +166,7 @@
 <text x="61.7" y="21.525" class="ref small">R8</text>
 <text x="67.2" y="23.635" class="ref">U1</text>
 <text x="6" y="38.6" class="note">tzdm-b-mult-1u rev 0.1: 1 input, 3 buffered outputs</text>
-<text x="6" y="41.6" class="note">Filled pads: jack tip, pin 1, diode cathode.</text>
-<text x="6" y="44.6" class="note">The rear surface-mount parts come first. Then fit the header, the jacks and the panel, and solder.</text>
+<text x="6" y="41.2" class="note">Filled pads: jack tip, pin 1, diode cathode.</text>
+<text x="6" y="43.8" class="note">1. Rear surface-mount parts. 2. Header on the rear, soldered from the front.</text>
+<text x="6" y="46.4" class="note">3. Jacks and panel: tighten the nuts, then solder the jacks from the rear.</text>
 </svg>
