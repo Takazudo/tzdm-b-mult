@@ -24,4 +24,3 @@ bash hardware/tzdm-b-mult-1u/test/offline.sh   # Python only
 
 Never edit the generated files by hand. The Gerbers, parts list and placement file are for review, not for ordering: the jack drills are held until jacks are measured. See [shared hardware](../shared/README.md) for the tools and the hold.
 
-The header is soldered from the front, so solder it before the jacks go in.

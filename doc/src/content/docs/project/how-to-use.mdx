@@ -24,16 +24,15 @@ Two outputs joined by a stackable cable drive each other. The current stays belo
 - A fully reversed cable is blocked by a diode in each rail.
 - **A cable shifted by one row is not blocked.** The header has no shroud, and a shifted socket shorts a rail of the case to ground on the header itself. Check that no pin stands outside the socket before you switch on.
 
-## Solder the header before the jacks
+## JLCPCB assembles the board, the panel comes last
 
 Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
 
-1. Solder the surface-mount parts on the rear.
-2. Put the header on the rear and solder it from the front. The jack bodies cover these joints later.
-3. Put every jack into the board from the front. Do not solder.
-4. Lower the panel over the jack threads and fit the washers and nuts finger tight. Centre the jacks in the panel holes: they leave about 0.3 mm of play.
-5. Check that the jacks sit flat and that the board does not show beside the panel. Then tighten the nuts.
-6. Solder the jacks from the rear. Tightening the nuts after soldering would strain the joints.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1.
+3. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+4. The holes are 1 mm wider than the threads: pushed fully to one side, a jack body or the board can touch a rail lip. Check that the board does not show beside the panel.
 
 ## Test a new board outside the case first
 
