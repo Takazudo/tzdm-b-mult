@@ -23,9 +23,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Check | Nominal | Worst | Limit on worst |
 | --- | --- | --- | --- |
 | Panel is 30.00 x 39.65 | 0.000 | 0.000 | 0.00 |
-| Screw slots 5.7 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
-| Panel material beside a screw slot, at its round end | 0.655 | 0.505 | 0.50 |
-| Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side) | 0.025 | 0.025 | 0.00 |
+| Screw slots 10.28 x 3.2, top right and bottom left, 6.045 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
+| Panel material beside a screw slot, at its round end | 0.905 | 0.755 | 0.50 |
+| Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.435 | 2.435 | 0.00 |
 | Panel bore to jack axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the thread in its bore | 0.300 | 0.175 | 0.00 |
 | Jack body to jack body | 1.000 | 0.700 | 0.00 |
@@ -43,10 +43,10 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack body to rail lip, jacks pushed fully up or down | 0.700 | 0.025 | 0.00 |
 | Nut to nut (dia 8 trial) | 2.000 | 1.800 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.000 | 1.400 | 0.00 |
-| Screw head (dia 5.5 trial) to plug (dia 8) | 6.446 | 5.846 | 0.00 |
+| Screw head (dia 5.5 trial) to plug (dia 8) | 6.130 | 5.530 | 0.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Plug to plug (dia 10), reported only | 0.000 | -0.600 | none |
-| Screw head to plug (dia 10), reported only | 5.446 | 4.846 | none |
+| Screw head to plug (dia 10), reported only | 5.130 | 4.530 | none |
 | Header pad copper to jack body, front | 0.280 | 0.130 | 0.10 |
 | Header pad copper to board edge (JLCPCB minimum 0.20) | 0.780 | 0.680 | 0.20 |
 | Header pad to jack pad copper | 0.300 | 0.300 | 0.20 |
