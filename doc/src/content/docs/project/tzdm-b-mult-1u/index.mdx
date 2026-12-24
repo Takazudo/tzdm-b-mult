@@ -88,14 +88,14 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
 | Plug to plug, Ø8 mm | 2.00 | 1.40 |
 | Plug to plug, Ø10 mm | 0.00 | −0.60 |
-| Thread left in front of the nut, 1.5 mm aluminium panel | 0.90 | 0.55 |
+| Thread left in front of the nut, 1.5 mm aluminium panel | 0.70 | 0.35 |
 
 All 39 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-b-mult-1u/test/fit-report.md`.
 
 ## Before you build
 
 - **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-- **Trial sizes:** nut, washer, plug, screw head and cable bend sizes have no supplier source.
+- **Trial sizes:** nut, plug, screw head and cable bend sizes have no supplier source.
 - **Centre the jacks** before you tighten the nuts. Pushed fully to one side, a jack body or the board can touch a rail lip or pass the panel edge.
 - **Assembly:** [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). The panel comes last, on boards with soldered jacks: [steps](/docs/project/how-to-use/).
 - **Do not patch a supply voltage into an output.** A hard external ±12 V can put about 0.55 W on a 0.25 W resistor. A short to ground is safe.
