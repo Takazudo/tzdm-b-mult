@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write every generated 3U file from layout.py (KiCad's python + trimesh).
+"""Write every generated file of the 3U front board and panel from layout.py, and the assembly model of the whole module
+(KiCad's python + trimesh). The model reads the core board file, so build ../../tzdm-b-mult-3u-core first.
 
     /usr/bin/python3 hardware/tzdm-b-mult-3u/cad/build.py [--renders DIR]
 
@@ -24,6 +25,8 @@ import panel_art as A  # noqa: E402
 from panel import PANEL as FACE  # noqa: E402
 
 PCB, PANEL = CAD / f'{L.VARIANT}.kicad_pcb', CAD / f'{L.VARIANT}-panel.kicad_pcb'
+CORE = CAD.parents[1] / T.spec.CORE / f'cad/{T.spec.CORE}.kicad_pcb'
+NOTES = ('1. Rear surface-mount plugs and spacers. 2. Jacks from the front.', '3. The core board goes onto the plugs, two M3 x 6 screws from its rear.')
 LAYERS = {L.F: pcbnew.F_Cu, L.B: pcbnew.B_Cu}
 
 
@@ -43,18 +46,12 @@ def draw_board():
 
 
 def silk(board):
-    """Rear marks. Each jack label stands beside its sleeve pad, on the board edge side."""
+    """Rear marks: jack names beside the sleeve pads, spacer and plug names."""
     for group, refs in L.GROUPS.items():
         for i, ref in enumerate(refs):
-            T.text(board, f'{ref} {group} {f"OUT{i}" if i else "IN"}', 2.2, L.JACKS[ref][1] - 4.4, angle=90)
-    T.text(board, f'{L.VARIANT} {L.REVISION}', 12.6, 23.0, size=1.2, thickness=0.18, angle=90)
-    T.text(board, 'UP', 9.4, 12.6, size=1.2, thickness=0.18)
-    for wing in (-0.7, 0.7):
-        T.line(board, pcbnew.B_SilkS, (9.4, 10.2), (9.4 + wing, 11.2))
-    T.text(board, '+12 V', L.HEADER_X, 64.4)
-    T.text(board, '-12 V', L.HEADER_X, 79.6)
-    T.text(board, 'RED STRIPE', 10.15, 80.95)
-    T.text(board, '1', 8.4, L.HEADER_Y + 5.08)
+            y = L.JACKS[ref][1]
+            T.text(board, f'{group} {f"OUT{i}" if i else "IN"}', 1.6, y - (6.4 if ref != 'J1' else 5.4), angle=90)
+            T.text(board, ref, 8.2, y - 6.4)
 
 
 def draw_panel():
@@ -93,6 +90,12 @@ def build() -> None:
     T.save(draw_panel(), PANEL, None)
 
 
+def core() -> dict:
+    """The core board behind this one, for the assembly model."""
+    screws = {f'S{ref[1:]}': at[:2] for ref, at in L.SPACERS.items()}
+    return dict(board=CORE, parts=X.parts(CORE), drop=L.BOARD_T + L.GAP, extra=G.stack_screws(screws, L.BOARD_T, L.GAP))
+
+
 def export() -> None:
     drawings, fab = CAD / 'drawings', CAD / 'fab'
     drawings.mkdir(exist_ok=True)
@@ -103,13 +106,13 @@ def export() -> None:
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
     X.check_placement(PCB, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     assembly = drawings / f'{L.VARIANT}-assembly.svg'
-    X.assembly_drawing(PCB, assembly, L.VARIANT)
+    X.assembly_drawing(PCB, assembly, L.VARIANT, notes_below=NOTES)
     annotate(assembly)
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')
     X.layer_svg(PCB, drawings / 'board-rear-copper.svg', 'B.Cu,Edge.Cuts', mirror=True)
     (drawings / 'panel-front.svg').write_text(A.svg(FACE))
     G.write_glb(PCB, A.meshes(FACE, L.BOARD_T + G.FRONT_Z), CAD / f'assembly/{L.VARIANT}-assembly.glb', X.parts(PCB), L.BOARD_T, L.PANEL_T,
-                nuts=A.nut_colours(FACE))
+                nuts=A.nut_colours(FACE), core=core())
 
 
 def main() -> None:

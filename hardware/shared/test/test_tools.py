@@ -3,11 +3,11 @@
 
     /usr/bin/python3 hardware/shared/test/test_tools.py [--keep DIR]
 
-Builds a widely spaced trial board and panel per variant in a temporary copy of the hardware folder: jacks on the
-front, the other parts on the rear, ground poured and one net routed. It then requires that only the unrouted nets
+Builds a widely spaced trial board and panel per board of the project in a temporary copy of the hardware folder: every
+part on the side that the specification gives it, ground poured and one net routed. It then requires that only the unrouted nets
 are reported, that the board nets match the specification, that a second build has identical bytes, that the
 assembly model, parts list and placement file hold every part, and that a missing track, a short between outputs and
-a part under a jack terminal are reported. The trial spacing is not a design: each variant's own geometry lives in
+a part under a terminal are reported. The trial spacing is not a design: each variant's own geometry lives in
 its cad folder.
 """
 from __future__ import annotations
@@ -25,9 +25,16 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
 
 
+# The part on the front whose pin starts the routed net, the pin that ends it, two pins to short, and the names in the DRC report.
+TRIAL = {'tzdm-b-mult-1u': (('J1', 'T'), ('R1', '1'), ('J2', 'T'), ('J3', 'T'), 'OUT1]', 'OUT2]'),
+         'tzdm-b-mult-3u': (('J1', 'T'), ('P1', '2'), ('J2', 'T'), ('J3', 'T'), 'OUT_A1]', 'OUT_A2]'),
+         'tzdm-b-mult-3u-core': (('P1', '2'), ('R1', '1'), ('P2', '2'), ('P4', '2'), 'OUT_A2]', 'OUT_B3]')}
+
+
 def build(T, cad: Path, variant: str, fault: str = ''):
     placed, nets = T.spec.placed(variant), T.spec.nets(variant)
-    jacks = [r for r, p in placed.items() if p['MPN'] == 'WQP518MA']
+    start, end, one, two, *_ = TRIAL[variant]
+    jacks = [r for r, p in placed.items() if p['MPN'] in ('WQP518MA', 'PM254V-11-03-H85')]
     rear = [r for r in placed if r not in jacks]
     positions = {r: (8.0, 10.0 + 16.0 * i, 0.0) for i, r in enumerate(jacks)}
     # Rear parts in columns beside the jacks, turned through all four directions.
@@ -39,15 +46,16 @@ def build(T, cad: Path, variant: str, fault: str = ''):
     pads = {(fp.GetReference(), p.GetNumber()): (p.GetPosition().x / 1e6 - T.ORIGIN[0], p.GetPosition().y / 1e6 - T.ORIGIN[1])
             for fp in board.GetFootprints() for p in fp.Pads()}
     if fault != 'open':
-        (ax, ay), (bx, by) = pads['J1', 'T'], pads['R1', '1']
-        T.track(board, nets['J1', 'T'], [(ax, ay), (15.0, ay), (15.0, by - 3.0), (bx, by - 3.0), (bx, by)])
+        (ax, ay), (bx, by) = pads[start], pads[end]
+        layer = T.pcbnew.F_Cu if T.spec.on_front(variant, placed[end[0]]['footprint']) else T.pcbnew.B_Cu
+        T.track(board, nets[start], [(ax, ay), (ax, ay + 3.0), (15.0, ay + 3.0), (15.0, by - 5.0), (bx, by - 5.0), (bx, by)], layer)
     if fault == 'short':
-        (ax, ay), (bx, by) = pads['J2', 'T'], pads['J3', 'T']
-        T.track(board, nets['J2', 'T'], [(ax, ay), (2.0, ay), (2.0, by), (bx, by)])
+        (ax, ay), (bx, by) = pads[one], pads[two]
+        T.track(board, nets[one], [(ax, ay), (ax, ay + 3.0), (2.0, ay + 3.0), (2.0, by + 3.0), (bx, by + 3.0), (bx, by)])
     T.gnd_pour(board, 0.5, 0.5, 61.5, height - 0.5)
     for i in range(int(height // 8) - 1):
         T.via(board, T.spec.GND, 60.0, 8.0 * i + 6.0)
-    T.text(board, variant[-2:].upper(), 58, 2.0)
+    T.text(board, 'TRIAL', 56, 2.0)
     pcb, panel = cad / f'{variant}.kicad_pcb', cad / f'{variant}-panel.kicad_pcb'
     T.save(board, pcb, T.INTERLOCKED_JACKS)
     front = T.new_board(1.6, f'{variant} panel trial', 'trial')
@@ -62,14 +70,23 @@ def build(T, cad: Path, variant: str, fault: str = ''):
 UNROUTED = 'unconnected_items: '
 
 
+def wanted(nets: dict) -> dict[str, set]:
+    out: dict[str, set] = {}
+    for pin, net in nets.items():
+        out.setdefault(net, set()).add(pin)
+    return {net: pins for net, pins in out.items() if net and len(pins) > 1}
+
+
 def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     cad = work / 'hardware' / variant / 'cad'
     project = (cad / f'{variant}.kicad_pro').read_bytes()
     pcb, panel = build(T, cad, variant)
     drc = T.drc(pcb)
     findings = [f for f in drc if not f.startswith(UNROUTED)] + T.drc(panel, parity=False)
-    findings += verify.check_nets(variant, T.pad_nets(pcb))
-    findings += [f for f in drc if f.startswith(UNROUTED) and ('[GND]' in f or ('of J1' in f and 'of R1' in f))]
+    start, end, _, _, *names = TRIAL[variant]
+    if {n: p for n, p in T.pad_nets(pcb).items() if len(p) > 1} != wanted(T.spec.nets(variant)):
+        findings.append('nets on the board differ from the specification')
+    findings += [f for f in drc if f.startswith(UNROUTED) and ('[GND]' in f or (f'of {start[0]}' in f and f'of {end[0]}' in f))]
     if findings:
         raise SystemExit(f'FAIL {variant}:\n  ' + '\n  '.join(findings))
     first = (pcb.read_bytes(), panel.read_bytes())
@@ -82,18 +99,23 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert {r: p['mpn'] for r, p in placed.items()} == kinds, 'parts on the board differ from the specification'
     solids = [f for p in placed.values() for f in G.placed_features(p, 1.6, 1.6)]
     assert not G.conflicts(solids), G.conflicts(solids)
-    under = dict(placed['R1'], x=placed['J1']['x'], y=placed['J1']['y'] + 4.92)
-    if not any('terminal-T' in c for c in G.conflicts(G.placed_features(under, 1.6) + solids)):
-        raise SystemExit(f'FAIL {variant}: a part under a jack terminal was not reported')
+    # A part of the other side under the terminals of the first one
+    first_part = placed[start[0]]
+    other = next(p for p in placed.values() if p['rear'] != first_part['rear'])
+    at = {n: G.place(('circle', *p['at'], 0), first_part['x'], first_part['y'], first_part['rot'], first_part['rear'])[1:3] for n, p in G.pads(first_part['footprint']).items()}[start[1]]
+    under = dict(other, x=at[0], y=at[1], ref='under')
+    if not any('terminal-' in c and 'under' in c for c in G.conflicts(G.placed_features(under, 1.6) + solids)):
+        raise SystemExit(f'FAIL {variant}: a part under a terminal was not reported')
     for name in ('a.glb', 'b.glb'):
         G.write_glb(pcb, panel, out / name, placed, 1.6, 1.6)
     glb = (out / 'a.glb').read_bytes()
     assert glb == (out / 'b.glb').read_bytes(), 'second model differs'
     nodes = {n.get('name', '') for n in json.loads(glb[20:20 + struct.unpack('<I', glb[12:16])[0]])['nodes']}
-    want = {f'{r}~body~front~derived' if p['mpn'] == 'WQP518MA' else f'{r}~insulator~rear~derived' if r[0] == 'P'
-            else f'{r}~package~rear~family' for r, p in placed.items()}
+    body = {'J': 'body', 'P': 'insulator', 'M': 'spacer'}
+    want = {f'{r}~{body.get(r[0], "package")}~{"rear" if p["rear"] else "front"}~{"derived" if r[0] in body else "family"}' for r, p in placed.items()}
     assert want <= nodes, f'missing from the model: {sorted(want - nodes)}'
-    assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'
+    paste = 'F_Paste' if variant == T.spec.CORE else 'B_Paste'
+    assert any(paste in f for f in X.gerbers(pcb, out / 'gerber')), f'no {paste} layer'
     X.bom(pcb, out / 'bom.csv')
     X.placement(pcb, out / 'placement.csv')
     X.check_placement(pcb, out / 'bom.csv', out / 'placement.csv')
@@ -101,11 +123,11 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'rear.png', 'bottom', 600, 900)
     print(f'PASS {variant}: only unrouted nets reported, parity clean, rebuild identical, {len(placed)} parts in the model and lists')
-    for fault, want in {'open': (UNROUTED, 'of J1', 'of R1'), 'short': ('OUT1]', 'OUT2]')}.items():
+    for fault, want in {'open': (UNROUTED, f'of {start[0]}', f'of {end[0]}'), 'short': tuple(names)}.items():
         broken, _ = build(T, cad, variant, fault)
         if not any(all(w in f for w in want) for f in T.drc(broken)):
             raise SystemExit(f'FAIL {variant}: {fault} was not reported')
-    print(f'PASS {variant}: rejects a missing track, a short between two outputs and a part under a jack terminal')
+    print(f'PASS {variant}: rejects a missing track, a short between two outputs and a part under a terminal')
 
 
 def main() -> int:

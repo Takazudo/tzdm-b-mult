@@ -11,10 +11,10 @@
     "ProjectId": {
       "Name": "tzdm-b-mult-3u",
       "GUID": "747a646d-2d62-42d6-9d75-6c742d33752e",
-      "Revision": "r1"
+      "Revision": "r2"
     },
     "Size": {
-      "X": 14.55,
+      "X": 9.45,
       "Y": 109.85
     },
     "LayerNumber": 2,
@@ -27,7 +27,7 @@
       "PadToPad": 0.15,
       "PadToTrack": 0.15,
       "TrackToTrack": 0.2,
-      "MinLineWidth": 0.25,
+      "MinLineWidth": 0.3,
       "TrackToRegion": 0.15,
       "RegionToRegion": 0.15
     }

@@ -1,4 +1,4 @@
-"""pcbnew building blocks shared by both variants (KiCad's python only).
+"""pcbnew building blocks shared by all boards (KiCad's python only).
 
 Coordinates are front-view panel millimetres, X right, Y down. Files are written shifted by ORIGIN so that the
 board, the panel and the assembly model share one frame.
@@ -6,6 +6,7 @@ board, the panel and the assembly model share one frame.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -95,7 +96,7 @@ def _schematic(variant: str):
 def place_parts(board, variant: str, positions: dict[str, tuple[float, float, float]]) -> None:
     """positions: {ref: (x, y, KiCad rotation)}; every part of the variant must be given.
 
-    Jacks go on the front. Everything else goes on the rear: seen from the front, its local y is mirrored before it
+    The specification sets the side of each part. Seen from the front, the local y of a rear part is mirrored before it
     turns, exactly as KiCad stores it (model_geometry.xform)."""
     comps, nets = _schematic(variant)
     if set(comps) != set(positions):
@@ -115,7 +116,7 @@ def place_parts(board, variant: str, positions: dict[str, tuple[float, float, fl
         fp.SetSheetfile(c['file'])
         board.Add(fp)
         fp.SetPosition(at(x, y))
-        if c['footprint'] != spec.JACK_FP:
+        if not spec.on_front(variant, c['footprint']):
             fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
         fp.SetOrientationDegrees(rot)
         for pad in fp.Pads():
@@ -191,6 +192,21 @@ def gnd_pour(board, x0, y0, x1, y1, clearance=0.25, thermal_gap=0.3, spoke=0.5):
         board.Add(z)
 
 
+def no_tracks(board, layer, x, y, diameter):
+    """Round area without tracks and vias: a spacer or a screw head presses there. The ground pour stays."""
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetLayer(layer)
+    z.SetZoneName(f'M3 {board.GetLayerName(layer)}')
+    z.SetDoNotAllowTracks(True)
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    z.SetDoNotAllowZoneFills(False)
+    z.AddPolygon(pcbnew.VECTOR_VECTOR2I([at(x + diameter / 2 * math.cos(k * math.pi / 16), y + diameter / 2 * math.sin(k * math.pi / 16)) for k in range(32)]))
+    board.Add(z)
+
+
 def text(board, value, x, y, layer=pcbnew.B_SilkS, size=1.0, thickness=0.15, angle=0):
     """Rear layers are mirrored, so the text reads normally from the back."""
     t = pcbnew.PCB_TEXT(board)
@@ -204,10 +220,10 @@ def text(board, value, x, y, layer=pcbnew.B_SilkS, size=1.0, thickness=0.15, ang
     board.Add(t)
 
 
-def npth(board, ref, x, y, diameter, value):
-    """Unplated panel hole."""
+def npth(board, ref, x, y, diameter, value, library='panel'):
+    """Unplated hole of a panel or a board."""
     fp = pcbnew.FOOTPRINT(board)
-    fp.SetFPID(pcbnew.LIB_ID('panel', f'NPTH_D{diameter:.2f}'))
+    fp.SetFPID(pcbnew.LIB_ID(library, f'NPTH_D{diameter:.2f}'))
     fp.SetReference(ref)
     fp.SetValue(value)
     for item in (fp.Reference(), fp.Value()):

@@ -1,4 +1,4 @@
-"""Review exports with stable bytes, shared by both variants (KiCad's python + kicad-cli)."""
+"""Review exports with stable bytes, shared by all boards (KiCad's python + kicad-cli)."""
 from __future__ import annotations
 
 import csv
@@ -17,7 +17,7 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 from board_tools import kicad  # noqa: E402
 
-GERBER_LAYERS = 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,B.Paste,Edge.Cuts'
+GERBER_LAYERS = 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,{paste},Edge.Cuts'
 
 
 def natural(ref: str):
@@ -32,7 +32,8 @@ def gerbers(pcb: Path, out: Path) -> list[str]:
     """Gerber and Excellon files for review only."""
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    kicad('pcb', 'export', 'gerbers', '--no-x2', '--subtract-soldermask', '-l', GERBER_LAYERS, '-o', out, pcb)
+    paste = 'F.Paste' if pcb.stem == spec.CORE else 'B.Paste'      # surface-mount parts stand on one side of every board
+    kicad('pcb', 'export', 'gerbers', '--no-x2', '--subtract-soldermask', '-l', GERBER_LAYERS.format(paste=paste), '-o', out, pcb)
     kicad('pcb', 'export', 'drill', '--excellon-separate-th', '--excellon-units', 'mm', '-o', f'{out}/', pcb)
     for f in sorted(out.iterdir()):
         t = re.sub(r'^.*TF\.CreationDate.*\n', '', f.read_text(), flags=re.M)
@@ -55,12 +56,12 @@ def render(pcb: Path, out: Path, side: str, width: int, height: int) -> None:
 
 
 def parts(pcb: Path) -> dict[str, dict]:
-    """Placed parts from the board file, checked against the library pads and the placement transform."""
+    """Placed parts from the board file, checked against the library pads and the placement transform. Bare holes are no parts."""
     out = {}
-    for fp in pcbnew.LoadBoard(str(pcb)).GetFootprints():
+    for fp in soldered(pcb).values():
         x, y, rot = fp.GetPosition().x / 1e6, fp.GetPosition().y / 1e6, fp.GetOrientationDegrees()
         name, rear, nets = fp.GetFPID().GetLibItemName().wx_str(), fp.IsFlipped(), {}
-        if rear == (name == spec.JACK_FP):
+        if rear == spec.on_front(pcb.stem, name):
             raise SystemExit(f'{pcb.name}: {fp.GetReference()} is on the wrong side')
         lib = G.pads(name)
         for pad in fp.Pads():
@@ -151,7 +152,12 @@ def check_placement(pcb: Path, bom_file: Path, placement_file: Path) -> None:
             raise SystemExit(f'FAIL {placement_file.name}: {name} was not reported')
 
 
-def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> None:
+NOTES = ('1. Rear surface-mount parts. 2. Header on the rear, soldered from the front.',
+         '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear.')
+THROUGH = (spec.JACK_FP, spec.HEADER_FP, spec.BOX_FP, spec.SOCKET_FP, spec.SPACER_FP)
+
+
+def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0, sides=('Front (jack side)', 'Rear (parts side)'), notes_below=NOTES) -> None:
     """SVG with the front view and the mirrored rear view: outline, bodies, pads and references."""
     placed = parts(pcb)
     bb = pcbnew.LoadBoard(str(pcb)).GetBoardEdgesBoundingBox()
@@ -161,7 +167,7 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
     w, h, gap, top = x1 - x0, y1 - y0, 14.0, 12.0
     n = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.')
     items = []
-    for rear, label, ox in ((False, 'Front (jack side)', 6.0), (True, 'Rear (parts side)', 6.0 + w + gap)):
+    for rear, label, ox in ((False, sides[0], 6.0), (True, sides[1], 6.0 + w + gap)):
         px = lambda x: ox + (x1 - x if rear else x - x0)
         py = lambda y: top + y - y0
 
@@ -174,12 +180,13 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
                   f'<rect x="{n(ox)}" y="{n(top)}" width="{n(w)}" height="{n(h)}" class="edge"/>']
         notes = []
         for ref, p in placed.items():
-            jack, through = p['footprint'] == spec.JACK_FP, not p['rear'] or p['footprint'] == spec.HEADER_FP
+            jack, through = p['footprint'] == spec.JACK_FP, p['footprint'] in THROUGH
             where = (p['x'], p['y'], p['rot'], p['rear'])
             here = p['rear'] == rear
             if not (here or through):
                 continue
-            body = G.BODY if jack else G.header_features()[0]['shape'] if through else G.courtyard(p['footprint'])
+            body = (G.BODY if jack else G.header_features()[0]['shape'] if p['footprint'] == spec.HEADER_FP
+                    else G.stack_features(p['footprint'])[0]['shape'] if p['footprint'] in G.STACK_KIND else G.courtyard(p['footprint']))
             outline = G.place(body, *where)
             items.append(draw(outline, 'body' if here else 'hidden'))
             if jack and not rear:
@@ -188,6 +195,8 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
                 shape = G.place(G.pad_shape(name, p['footprint']), *where)
                 # Pin 1 and cathodes are filled; so is the tip of a jack.
                 items.append(draw(shape, 'pad mark' if name in ('1', 'T') and p['footprint'][0] not in 'RC' else 'pad'))
+            if outline[0] == 'circle':
+                outline = ('rect', *(outline[k] - outline[3] / 2 for k in (1, 2)), *(outline[k] + outline[3] / 2 for k in (1, 2)))
             cx, cy = (outline[1] + outline[3]) / 2, (outline[2] + outline[4]) / 2
             if here:
                 small = min(outline[3] - outline[1], outline[4] - outline[2]) < 4
@@ -196,9 +205,7 @@ def assembly_drawing(pcb: Path, out: Path, title: str, scale: float = 8.0) -> No
                              + (f' transform="rotate(-90 {n(px(cx))} {n(py(cy))})"' if turn else '') + f'>{ref}</text>')
         items += notes
     page_w, page_h = max(2 * w + gap + 12, 62), h + top + 16
-    foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.',
-            '1. Rear surface-mount parts. 2. Header on the rear, soldered from the front.',
-            '3. Jacks and panel: tighten the nuts, then solder the jacks from the rear.']
+    foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.', *notes_below]
     items += [f'<text x="6" y="{n(top + h + 5 + 2.6 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'

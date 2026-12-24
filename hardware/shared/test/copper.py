@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copper connectivity of the 3U board from geometry alone (KiCad's python).
+"""Copper connectivity of one 3U board from geometry alone (KiCad's python).
 
 Net names on tracks, vias, pads and zones are ignored: two items are joined when their copper touches on a layer or
 through a plated hole. This proves the isolation between the groups without trusting the labels that the design rule
@@ -12,7 +12,6 @@ from pathlib import Path
 import pcbnew
 
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
-POUR_MIN = 0.5  # share of the card that the ground pour must cover on each layer
 
 
 def islands(board) -> list[set]:
@@ -47,8 +46,9 @@ def islands(board) -> list[set]:
     return list(out.values())
 
 
-def check(path: Path, nets: dict) -> list[str]:
-    """nets: spec.nets(variant), {(ref, pin): net name or None}. Every net must be exactly one piece of copper."""
+def check(path: Path, nets: dict, pour: tuple[float, float]) -> list[str]:
+    """nets: spec.nets(variant), {(ref, pin): net name or None}. Every net must be exactly one piece of copper.
+    pour: share of the card that the ground pour must cover on the front and on the rear."""
     board = pcbnew.LoadBoard(str(path))
     want: dict[str, set] = {}
     for pin, net in nets.items():
@@ -59,8 +59,8 @@ def check(path: Path, nets: dict) -> list[str]:
         out.append('copper: a piece without any pad')
     box = board.GetBoardEdgesBoundingBox()
     card = box.GetWidth() / 1e6 * box.GetHeight() / 1e6
-    for layer in LAYERS:
+    for layer, least in zip(LAYERS, pour):
         area = sum(z.GetFilledPolysList(layer).Area() / 1e12 for z in board.Zones() if z.IsOnLayer(layer))
-        if area < POUR_MIN * card:
+        if area < least * card:
             out.append(f'copper: the ground pour on {board.GetLayerName(layer)} covers {area:.0f} of {card:.0f} mm2')
     return out

@@ -56,7 +56,7 @@ def rebuild(work: Path, edit=lambda source: source, only_board=False) -> Path:
 
 
 def findings(pcb: Path) -> list[str]:
-    return T.drc(pcb) + verify.check_nets(L.VARIANT, T.pad_nets(pcb))
+    return T.drc(pcb) + verify.check_nets(L.VARIANT, [T.pad_nets(pcb)])
 
 
 def swap(old: str, new: str):

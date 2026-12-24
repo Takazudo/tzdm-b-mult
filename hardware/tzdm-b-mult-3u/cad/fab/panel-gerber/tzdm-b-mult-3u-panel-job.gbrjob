@@ -11,10 +11,10 @@
     "ProjectId": {
       "Name": "tzdm-b-mult-3u-panel",
       "GUID": "747a646d-2d62-42d6-9d75-6c742d33752d",
-      "Revision": "r1"
+      "Revision": "r2"
     },
     "Size": {
-      "X": 14.95,
+      "X": 9.85,
       "Y": 128.55
     },
     "LayerNumber": 2,

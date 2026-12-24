@@ -5,10 +5,10 @@
   },
   "files": {
     "tzdm-b-mult.kicad_sym": {
-      "sha256": "c700273c08ab69d64648c55eff33f3e773aa5d6d1fc4cbf4c419772fe2954bd1",
+      "sha256": "2840bcf7f9b0c99d96a97b928ab05aa3a675f67ba02be3ae2c98d8ebc20978b3",
       "from": "hardware/shared/lib/tzdm-ao.kicad_sym",
       "source_sha256": "46b79ca8fd4e133f3da3645b0ea382031167197139a16029744c04c0c6d2fca0",
-      "change": "selected symbols, library name, own Polyfuse symbol"
+      "change": "selected symbols, library name, own symbols from hardware/shared/gen/library.py"
     },
     "tzdm-b-mult.pretty/C_0603_1608Metric.kicad_mod": {
       "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
@@ -149,6 +149,22 @@
     "tzdm-b-mult.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
       "sha256": "efa0553ed190ae68a7569a9b7a22410fc3c1272a6b01404acc505b47a265ae58",
       "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-b-mult.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": {
+      "sha256": "513d514462120d9414d7ac1cb836f1a56f492c3ebfd82fa8b4cbf12078f7d957",
+      "generated_by": "hardware/shared/gen/library.py"
+    },
+    "tzdm-b-mult.pretty/PinHeader_1x03_P2.54mm_HX_SMD_Staggered.kicad_mod": {
+      "sha256": "c7cd27f2b7996fc0c0e97e24cef7193c907aa123659535fe44c96ddfeb0bae45",
+      "generated_by": "hardware/shared/gen/library.py"
+    },
+    "tzdm-b-mult.pretty/PinSocket_1x03_P2.54mm_H8.5mm.kicad_mod": {
+      "sha256": "d3747e5e7197e1a8a98132d05b47a386759df1118ea789658e9af86505d706da",
+      "generated_by": "hardware/shared/gen/library.py"
+    },
+    "tzdm-b-mult.pretty/Spacer_Sinhoo_SMTSO30120_M3x12.kicad_mod": {
+      "sha256": "4701b6212c775f5faf18dd278141ee6ffd9f3c8b7adfb639cdb1d55355a3fc61",
+      "generated_by": "hardware/shared/gen/library.py"
     }
   }
 }
