@@ -6,11 +6,11 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 
 | Depth behind the panel | Nominal | Worst |
 | --- | --- | --- |
-| Rear surface-mount parts | 13.0 | 13.3 |
-| Jack terminals | 12.5 | 12.8 |
-| Header pins, no cable | 19.1 | 19.6 |
-| Cable socket and strain relief | 28.8 | 30.0 |
-| Same, plus trial cable bend | 38.8 | 42.0 |
+| Rear surface-mount parts | 14.0 | 14.3 |
+| Jack terminals | 13.5 | 13.8 |
+| Header pins, no cable | 20.1 | 20.6 |
+| Cable socket and strain relief | 29.8 | 31.0 |
+| Same, plus trial cable bend | 39.8 | 43.0 |
 
 | Part | X | Y | Rotation |
 | --- | --- | --- | --- |
@@ -27,7 +27,8 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Panel material beside a screw slot, at its round end | 0.905 | 0.755 | 0.50 |
 | Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.435 | 2.435 | 0.00 |
 | Panel bore to jack axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
-| Radial play of the thread in its bore | 0.300 | 0.175 | 0.00 |
+| Radial play of the thread in its bore | 0.500 | 0.375 | 0.00 |
+| Step of the jack beyond the edge of its hole, at the corners | 1.500 | 0.800 | 0.50 |
 | Jack body to jack body | 1.000 | 0.700 | 0.00 |
 | Sleeve pad copper to another jack body | 0.305 | 0.155 | 0.00 |
 | Sleeve tab to another jack body | 1.700 | 1.400 | 0.00 |
@@ -37,11 +38,12 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack body to board edge, top and bottom | 0.250 | 0.000 | 0.00 |
 | Pad copper to board edge (JLCPCB minimum 0.20) | 0.315 | 0.215 | 0.20 |
 | Board to panel side edge, jacks centred (the 30.48 slot is 0.48 wider than the panel) | 0.100 | -0.100 | -0.10 |
-| Same, jacks pushed fully sideways, reported only | 0.100 | -0.525 | none |
+| Same, jacks pushed fully sideways, reported only | 0.100 | -0.725 | none |
 | Board to rail lip, jacks centred | 0.450 | 0.250 | 0.00 |
-| Same, jacks pushed fully up or down, reported only | 0.450 | -0.175 | none |
-| Jack body to rail lip, jacks pushed fully up or down | 0.700 | 0.025 | 0.00 |
-| Nut to nut (dia 8 trial) | 2.000 | 1.800 | 0.50 |
+| Same, jacks pushed fully up or down, reported only | 0.450 | -0.375 | none |
+| Jack body to rail lip, jacks centred | 0.700 | 0.450 | 0.00 |
+| Same, jacks pushed fully up or down, reported only | 0.700 | -0.175 | none |
+| Washer to washer (dia 9) | 1.000 | 0.800 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.000 | 1.400 | 0.00 |
 | Screw head (dia 5.5 trial) to plug (dia 8) | 6.130 | 5.530 | 0.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
@@ -52,9 +54,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Header pad to jack pad copper | 0.300 | 0.300 | 0.20 |
 | Header insulator to jack terminal hole, rear | 0.265 | 0.115 | 0.00 |
 | Cable socket to the next module's space, jacks centred | 0.480 | 0.330 | 0.00 |
-| Same, jacks pushed fully sideways, reported only | 0.480 | -0.095 | none |
+| Same, jacks pushed fully sideways, reported only | 0.480 | -0.295 | none |
 | Cable key turned away from the jacks, to the next module's space, reported only | -0.520 | -0.670 | none |
-| Cable socket to rail lip, jacks pushed fully up or down | 2.560 | 1.885 | 0.00 |
+| Cable socket to rail lip, jacks pushed fully up or down | 2.560 | 1.685 | 0.00 |
 | Jack terminal or part below the socket or either key, in height | 0.600 | 0.290 | 0.20 |
 | Rear part courtyard to jack terminal hole (the courtyard already adds 0.25 around the part) | 0.110 | 0.110 | 0.10 |
 | Rear part pad to jack or header pad copper (hand soldering) | 0.493 | 0.493 | 0.30 |
@@ -64,10 +66,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Bodies of different parts that overlap (count) | 0.000 | 0.000 | 0.00 |
 | Margin to 3.0 between a 100 nF pad and its supply pin | 0.588 | 0.588 | 0.00 |
 | Margin to 5.0 between a 1 k output pad and its jack tip pad | 1.909 | 1.909 | 0.00 |
-| Thread left in front of the trial nut, 2.0 mm aluminium panel | 1.400 | 1.050 | 0.50 |
-| Nut starts past the unthreaded collar, 2.0 mm aluminium panel | 1.300 | 1.050 | 0.00 |
+| Thread left in front of the trial nut, 1.5 mm aluminium panel | 0.900 | 0.550 | 0.50 |
 | Terminal length past the board rear | 1.900 | 1.590 | 0.50 |
 
 Offsets, size errors and counts are shown as negative numbers.
 
-Tolerances: jack body 0.15 per edge (drawing), board and panel outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, largest jack shift in the bores 0.425, panel shift on M3 screws 0.10, plugs 0.6, nut 0.1, cable socket 0.15, header insulator 0.15 (trial), mated height 0.9, cable bend 2.0 (trial). Nut, washer, screw head, plug and bore values are project trials without a supplier source.
+Tolerances: jack body 0.15 per edge (drawing), board and panel outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, largest jack shift in the bores 0.625, panel shift on M3 screws 0.10, plugs 0.6, nut 0.1, cable socket 0.15, header insulator 0.15 (trial), mated height 0.9, cable bend 2.0 (trial). Nut, washer, screw head, plug and bore values are project trials without a supplier source.

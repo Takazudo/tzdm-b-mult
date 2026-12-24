@@ -36,7 +36,7 @@ JACKS = {
     'J3': (_X[0], _Y + PITCH, 270.0),
     'J4': (_X[1], _Y + PITCH + STAGGER, 90.0),
 }
-JACK_BORE_D = 6.6         # thread dia 6 +/-0.15, as on tzdm-ao
+JACK_BORE_D = 7.0         # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 
 # Header strip between the right jack bodies (X 24.60) and the board edge (X 29.90). Pin 1 is the lower left pin, so
 # that -12 V is at the bottom.
@@ -163,4 +163,4 @@ RULES = ''.join(
     ' (constraint silk_clearance) (severity ignore))\n' for ref in ('U1', 'P1'))
 
 BOARD_T = 1.6
-PANEL_T = 2.0             # black anodised aluminium
+PANEL_T = 1.5             # black anodised aluminium
