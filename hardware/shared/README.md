@@ -5,7 +5,7 @@
 | `gen/spec.py` | Parts, sheets, groups and nets: the only circuit source |
 | `gen/generate.py` | Writes the shared sheets and the schematics of all three boards (`--check` compares) |
 | `gen/stack.py` | What the two boards of the 3U share: outline, jack column, connectors, spacers, gap |
-| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--ao PATH` rebuilds from a tzdm-ao checkout) |
+| `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; --central PATH` rebuilds from a tzdm-central checkout) |
 | `gen/verify.py` | ERC and circuit rules for all boards (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
@@ -35,6 +35,5 @@ diodes are data-sheet fits copied from tzdm-ao. Noise is not simulated.
 
 ## Holds
 
-The jack pad drills are held until jacks are measured on the
-[tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-Do not change them here. Nut, washer, terminal and cable bend sizes are trial values.
+The jack holes come from the maker's drawing; no real jack has been tried in them. The footprint is a copy of the
+central one: change it in [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/catalog), not here. Nut, washer, terminal and cable bend sizes are trial values.

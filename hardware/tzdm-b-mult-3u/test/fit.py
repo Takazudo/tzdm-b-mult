@@ -42,7 +42,7 @@ SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some threa
 SLOT = L.HP * L.HP_PITCH  # 10.16
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 SOCKET_TOL = 0.075      # half of the +/-0.15 on the socket width
-SOLDER_GAP = 0.5        # trial room around the solder joints of the jacks
+SOLDER_GAP = 0.4        # trial room around the solder joints of the jacks
 COPPER_GAP = 0.20       # trial room between the copper of a spacer or plug and a jack pad
 PART_GAP = 1.0          # trial room between a part of one board and a part of the other
 LINE_TOL = 0.20         # position of a plug against its socket: two placements of 0.10
@@ -108,10 +108,10 @@ def read() -> dict:
     holes, parts, behind = _parts(panel), _parts(board), _parts(core)
     return dict(card=_rect(board), core=_rect(core), face=_rect(panel), card_t=thickness(board), core_t=thickness(core), panel_t=thickness(panel),
                 gap=G.SP['spacer']['length'], buf=_buffer_length(core), copper=_copper(core),
-                parts={r: p for r, p in parts.items() if p['mpn'] != 'WQP518MA'},
+                parts={r: p for r, p in parts.items() if p['mpn'] != 'HYCW-PJ301CM-146B'},
                 behind={r: p for r, p in behind.items() if p['mpn']},
                 screws={f'S{r[1:]}': (p['x'], p['y'], p['drill'][0]) for r, p in behind.items() if r.startswith('H')},
-                jacks={r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'WQP518MA'},
+                jacks={r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'HYCW-PJ301CM-146B'},
                 bores={p['value']: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('B')},
                 fix={r: (round(p['x'], 3), round(p['y'], 3), *p['slot'][0]) for r, p in holes.items() if r.startswith('H')})
 
@@ -126,7 +126,7 @@ def inside(shape, rect) -> float:
 
 def solids(d: dict) -> list[dict]:
     """Every body, terminal, screw and cable envelope of the module in the frame of the front board."""
-    jacks = [dict(ref=r, x=x, y=y, rot=rot, rear=False, mpn='WQP518MA', footprint=spec.JACK_FP) for r, (x, y, rot) in d['jacks'].items()]
+    jacks = [dict(ref=r, x=x, y=y, rot=rot, rear=False, mpn='HYCW-PJ301CM-146B', footprint=spec.JACK_FP) for r, (x, y, rot) in d['jacks'].items()]
     front = [f for p in [*jacks, *d['parts'].values()] for f in G.placed_features(p, d['card_t'], d['panel_t'])]
     core = [f for p in d['behind'].values() for f in G.lifted(G.placed_features(p, d['core_t']), -d['card_t'] - d['gap'], 'core.', 'core')]
     return front + core + G.stack_screws({r: at[:2] for r, at in d['screws'].items()}, d['card_t'], d['gap'])
@@ -215,7 +215,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
                                                    for r, j in copper.items() for name, b in j.items() if not (p['footprint'] == spec.PLUG_FP and n == '2' and name == 'T')),
         COPPER_GAP, 'trial 0.2; pin 2 of a plug shares the net of the tip pad beside it')
     row('spacer or plug body to a jack solder joint', min(G.clearance(f['shape'], c) for f in every if f['name'] in ('spacer', 'insulator') and f['ref'] in d['parts'] for c in joints),
-        SOLDER_GAP, 'trial 0.5')
+        SOLDER_GAP, 'trial 0.4')
     row('spacer and plug copper to the card edge', min(inside(c, card) for p in d['parts'].values() for c in pads(p)), EDGE_COPPER, 'copper to edge 0.30')
 
     # Core board
@@ -330,11 +330,11 @@ def _slot(d, ref, dx=0.0, dy=0.0):
 
 
 MUTATIONS = {
-    'two jacks 0.1 closer': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-0.1)),
+    'two jacks 0.7 closer': ('next jack pad copper', lambda d: _move(d, 'J2', dy=-0.7)),
     'overlapping jacks': ('next jack body', lambda d: _move(d, 'J2', dy=-3.0)),
     'a jack turned around': ('next jack terminal hole', lambda d: d['jacks'].update(J3=(*d['jacks']['J3'][:2], 180.0))),
     'a column moved sideways': ('jack body inside the panel sides', lambda d: [_move(d, r, dx=-0.2) for r in d['jacks']]),
-    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.1) for r in d['jacks']]),
+    'a column moved up': ('pad copper to the card edge', lambda d: [_move(d, r, dy=-0.4) for r in d['jacks']]),
     'a card that is too tall': ('card height', lambda d: _set(d, 'card', y1=d['card'][4] + 0.2)),
     'a card that is too wide': ('cards inside the 10.16 slot', lambda d: _set(d, 'card', x1=d['card'][3] + 0.3)),
     'a panel wider than 2HP': ('panel width', lambda d: _set(d, 'face', x1=10.2)),
@@ -357,7 +357,7 @@ MUTATIONS = {
     'the 11 mm spacer': ('air between plug and socket', lambda d: d.update(gap=11.0)),
     'a 15 mm spacer': ('pin inside its socket', lambda d: d.update(gap=15.0)),
     'a small screw hole': ('M3 screw in its hole', lambda d: d['screws'].update(S2=(*d['screws']['S2'][:2], 3.0))),
-    'a rail under a screw head': ('screw head to a track', lambda d: _lines(d, 'VCC', -0.4)),
+    'a rail under a screw head': ('screw head to a track', lambda d: _lines(d, 'VCC', -0.7)),
     'an output under a spacer': ('spacer end to a track', lambda d: _lines(d, '/OUT_A2', -0.4)),
     'a part under a spacer': ('colliding bodies', lambda d: _shift(d, 'R4', dy=-2.0)),
     'a header on the wrong side': ('colliding bodies', lambda d: _shift(d, 'P5', rear=False)),

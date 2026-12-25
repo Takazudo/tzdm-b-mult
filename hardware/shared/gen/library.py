@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --ao PATH   # rebuild from a tzdm-ao checkout at AO_COMMIT
+    python3 library.py --ao PATH --central PATH   # rebuild from checkouts of tzdm-ao and tzdm-central at the commits below
     python3 library.py --check     # offline: committed files match the receipt and the generated files
-    python3 library.py --check --ao PATH   # also rebuild from the checkout and compare
+    python3 library.py --check --ao PATH --central PATH   # also rebuild from the checkouts and compare
 
 Symbols, footprints and package models are copies of the tzdm-ao ones with only the library name changed: pads and
-drills are untouched. The fuse, the board connectors, the spacer and the shrouded header are drawn here from the drawings
+drills are untouched. The jack comes from tzdm-central. The fuse, the board connectors, the spacer and the shrouded header are drawn here from the drawings
 that their owner bundles cite. The jack model comes from model_geometry.py.
 """
 from __future__ import annotations
@@ -26,11 +26,13 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 AO_COMMIT = 'ba6106f16a77505a587bb8daa672a2745f8407d5'
+CENTRAL_COMMIT = '70f7b1be24107650977f50a60f91b6d41b603843'
+JACK_SYMBOL, JACK_MASTER = 'catalog/symbols/PJ301CM.kicad_sym', f'catalog/footprints/{spec.JACK_FP}.kicad_mod'      # in tzdm-central
 AO_LIB = 'hardware/shared/lib/tzdm-ao'
 SYM = f'{spec.LIB}.kicad_sym'
 WRL = f'{spec.LIB}.3dshapes/{spec.JACK_FP}.wrl'
 RECEIPT = 'library-receipts.json'
-SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')
+SYMBOLS = ('OPA4197IPWR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')
 OWN_FP = (spec.BOX_FP, spec.PLUG_FP, spec.SOCKET_FP, spec.SPACER_FP)
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - set(OWN_FP))
 WRLS = ('IC_SOT-23', 'IC_TSSOP-14_4.4x5.0')
@@ -146,32 +148,43 @@ def wrl() -> bytes:
     return model_geometry.wrl().encode()
 
 
-def build(ao: Path) -> dict[str, bytes]:
+def build(ao: Path, central: Path) -> dict[str, bytes]:
     def show(path):
         return subprocess.run(['git', '-C', str(ao), 'show', f'{AO_COMMIT}:{path}'], check=True, capture_output=True).stdout
+    def show_central(path):
+        return subprocess.run(['git', '-C', str(central), 'show', f'{CENTRAL_COMMIT}:{path}'], check=True, capture_output=True).stdout
     rename = lambda data: data.replace(b'tzdm-ao', spec.LIB.encode())
     sources = {SYM: f'{AO_LIB}.kicad_sym'}
-    sources |= {f'{spec.LIB}.pretty/{f}.kicad_mod': f'{AO_LIB}.pretty/{f}.kicad_mod' for f in FOOTPRINTS}
+    sources |= {f'{spec.LIB}.pretty/{f}.kicad_mod': f'{AO_LIB}.pretty/{f}.kicad_mod' for f in FOOTPRINTS if f != spec.JACK_FP}
     sources |= {f'{spec.LIB}.3dshapes/{f}.wrl': f'{AO_LIB}.3dshapes/{f}.wrl' for f in WRLS}
     sources |= {f'packages/{f}.glb': f'hardware/shared/models/kicad-packages/{f}.glb' for f in MESHES}
     raw = {k: show(p) for k, p in sources.items()}
     out = {k: rename(v) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     text = raw[SYM].decode()
-    symbols = [rename(block(text, f'(symbol "{name}"').encode()).decode() for name in SYMBOLS] + [POLYFUSE, CONNECTOR, SPACER]
+    symbols = [rename(block(text, f'(symbol "{name}"').encode()).decode() for name in SYMBOLS]
+    jack = {JACK_SYMBOL: show_central(JACK_SYMBOL), JACK_MASTER: show_central(JACK_MASTER)}
+    here = lambda data: data.replace(b'tzdm-central', spec.LIB.encode())
+    symbols += [here(block(jack[JACK_SYMBOL].decode(), '(symbol "PJ301CM"').encode()).decode(), POLYFUSE, CONNECTOR, SPACER]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_b_mult_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
     out[WRL] = wrl()
+    out[jack_file := f'{spec.LIB}.pretty/{spec.JACK_FP}.kicad_mod'] = here(jack[JACK_MASTER])
     own = own_footprints()
     out |= own
     meshes = json.loads(show('hardware/shared/models/kicad-packages/manifest.json'))['packages']
-    receipt = {'source': {'repository': 'https://github.com/Takazudo/tzdm-ao', 'commit': AO_COMMIT}, 'files': {}}
+    receipt = {'source': {'repository': 'https://github.com/Takazudo/tzdm-ao', 'commit': AO_COMMIT},
+               'jack_source': {'repository': 'https://github.com/Takazudo/tzdm-central', 'commit': CENTRAL_COMMIT}, 'files': {}}
     for k, v in out.items():
         entry = {'sha256': sha(v)}
         if k in sources:
             entry |= {'from': sources[k], 'source_sha256': sha(raw[k])}
             entry['change'] = 'selected symbols, library name, own symbols from hardware/shared/gen/library.py' if k == SYM else 'library name only' if v != raw[k] else 'none'
+        elif k == jack_file:
+            entry |= {'from': f'tzdm-central: {JACK_MASTER}', 'source_sha256': sha(jack[JACK_MASTER]), 'change': 'library name only'}
         else:
             entry['generated_by'] = f'hardware/shared/gen/{"library" if k in own else "model_geometry"}.py'
+        if k == SYM:
+            entry['jack_symbol'] = {'from': f'tzdm-central: {JACK_SYMBOL}', 'source_sha256': sha(jack[JACK_SYMBOL])}
         if k.startswith('packages/'):
             m = meshes[Path(k).stem]
             entry |= {'fidelity': f'family: {m["note"]}; display only, not proven for the fitted part', 'licence': MESH_LICENCE,
@@ -194,17 +207,18 @@ def check() -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--ao', type=Path)
+    ap.add_argument('--central', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    if not a.check and not a.ao:
-        ap.error('--ao PATH is required to rebuild')
-    files = build(a.ao) if a.ao else {}
+    if not a.check and not (a.ao and a.central):
+        ap.error('--ao PATH and --central PATH are required to rebuild')
+    files = build(a.ao, a.central) if a.ao and a.central else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from tzdm-ao' if a.ao else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)

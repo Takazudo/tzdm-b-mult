@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do four WQP518MA jacks and the 2x5 power header fit a 1U face of a given width? (standard library only)
+"""Do four HYCW-PJ301CM-146B jacks and the 2x5 power header fit a 1U face of a given width? (standard library only)
 
     python3 hardware/tzdm-b-mult-1u/cad/width_study.py
 

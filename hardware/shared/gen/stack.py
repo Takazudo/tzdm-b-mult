@@ -24,4 +24,4 @@ JACKS = {ref: (JACK_X, round(JACK_Y0 + JACK_PITCH * i, 3), 0.0) for i, ref in en
 # spacers, lets the core board go on one way only.
 BEHIND = {'P1': 'J1', 'P2': 'J3', 'P3': 'J5', 'P4': 'J8'}
 CONNECTORS = {ref: (JACK_X, round(JACKS[jack][1] + 0.27, 3), 180.0) for ref, jack in BEHIND.items()}     # rotation 180: pin 1 right, ground left
-SPACERS = {ref: (3.6, round(JACKS[jack][1] + 0.77, 3), 0.0) for ref, jack in {'M1': 'J2', 'M2': 'J6'}.items()}
+SPACERS = {ref: (3.6, round(JACKS[jack][1] + 0.5, 3), 0.0) for ref, jack in {'M1': 'J2', 'M2': 'J6'}.items()}

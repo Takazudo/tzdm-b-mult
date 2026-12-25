@@ -103,7 +103,7 @@ def deck(library: Path, control: str, vin='DC 0', rail=12.0, vos=0.0, comp=None,
     source = {'9': f'DC {0 if off else rail}', '1': f'DC {0 if off else -rail}'}
     for ref, p in placed.items():
         kind = p['MPN']
-        if kind == 'WQP518MA':
+        if kind == 'HYCW-PJ301CM-146B':
             if ref == 'J1':
                 lines.append(f'VIN {at(ref, "T")} 0 {vin}')
             else:

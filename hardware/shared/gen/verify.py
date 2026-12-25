@@ -36,7 +36,7 @@ OPA_VP, OPA_VM = '4', '11'
 CLAMP_A1, CLAMP_K2, CLAMP_MID = '1', '2', '3'       # BAV199 (Diodes DS30232): anode 1, cathode 2, series midpoint 3
 CATHODE, ANODE = '1', '2'                           # D_SMA footprint: pad 1 is the cathode band
 HEADER = {'-12': ('1', '2'), 'gnd': ('3', '4', '5', '6', '7', '8'), '+12': ('9', '10')}  # Doepfer A-100 10-pin bus
-KINDS = {'WQP518MA': 'jack', 'OPA4197IPWR': 'opamp', 'BAV199-7-F': 'clamp', 'SS14-E3/61T': 'schottky', '1206L016WR': 'fuse',
+KINDS = {'HYCW-PJ301CM-146B': 'jack', 'OPA4197IPWR': 'opamp', 'BAV199-7-F': 'clamp', 'SS14-E3/61T': 'schottky', '1206L016WR': 'fuse',
          'PZ254V-12-10P': 'header', 'IDC2.54-01-05PZS': 'header', 'HX PZ2.54-1x3P TP-YQ': 'link', 'PM254V-11-03-H85': 'link',
          'SMTSO30120CTJ-B': 'spacer', 'RC0603FR-071ML': '1M', 'RC0603FR-0710KL': '10k', 'RC0603FR-074K7L': '4.7k', 'RC1206FR-071KL': '1k',
          'CL10C102JB8NNNC': 'comp', 'CC0603KRX7R9BB104': '100n', 'CL31A106KBHNNNE': '10u'}

@@ -5,23 +5,23 @@
   "variants": [
     {
       "id": "tzdm-b-mult-1u",
-      "sha256": "6305f1b4cd54752685e4f33069b65475c7965831550f3a081feef5027864b918",
-      "bytes": 1354224,
+      "sha256": "c5c7f501130317e86a77461b5b69e5b469e5f838754d08b28921ad272b1a8118",
+      "bytes": 1349972,
       "sources": {
-        "hardware/tzdm-b-mult-1u/cad/tzdm-b-mult-1u.kicad_pcb": "cc51a42b3cc0ea9f8f0db80d443484430c0858b4ee3824cb91dbb6aaf4859852",
+        "hardware/tzdm-b-mult-1u/cad/tzdm-b-mult-1u.kicad_pcb": "8c866b32e4e7ec781a5f8e33d82a88b99caeb79c7d28f711bc32b3d06f8a851d",
         "hardware/tzdm-b-mult-1u/cad/tzdm-b-mult-1u-panel.kicad_pcb": "aff498f3475c22153ea8b81753dde04aad481c04af1d491213e268714a8ccd66",
-        "hardware/shared/gen/model_geometry.py": "52c8dc2e24a829cc38cd97a00fd96764d4114af7b70c7d2170a783238351b62d"
+        "hardware/shared/gen/model_geometry.py": "e71b42c62c8bd401532e6e08c6c4f1b91563dbf0d523602e44eeee490ab929ca"
       }
     },
     {
       "id": "tzdm-b-mult-3u",
-      "sha256": "19314109dab8c5c02478787f012e1cd138d12861a8d070f67e66882ebb63af9b",
-      "bytes": 2636448,
+      "sha256": "cb5b4ba83ddcd7bf79d092fe1b530e47b0b0808307fb653b9cd519cd7dbfbeb5",
+      "bytes": 2628908,
       "sources": {
-        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u.kicad_pcb": "16cd1b5a4c262a4b0c18af6ddb822ea21e80209f09a966762673ff1abc6de522",
+        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u.kicad_pcb": "1973189504e4c68e9456f6682c0a37c1203dbb86d1cb7ad8a20270671631b532",
         "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u-panel.kicad_pcb": "3291feda2883be46bcb46588effc2619d4efd3f88106ae0b4d94b974df4ca417",
-        "hardware/tzdm-b-mult-3u-core/cad/tzdm-b-mult-3u-core.kicad_pcb": "2c4eeb0ba0c616d447fd3854553407141f23045716291d9483f54f8cec42563b",
-        "hardware/shared/gen/model_geometry.py": "52c8dc2e24a829cc38cd97a00fd96764d4114af7b70c7d2170a783238351b62d"
+        "hardware/tzdm-b-mult-3u-core/cad/tzdm-b-mult-3u-core.kicad_pcb": "44566f98e2a7edf699e08263afbb8530b0b2dede35c554cd8c398a7d1cbb7512",
+        "hardware/shared/gen/model_geometry.py": "e71b42c62c8bd401532e6e08c6c4f1b91563dbf0d523602e44eeee490ab929ca"
       }
     }
   ]
