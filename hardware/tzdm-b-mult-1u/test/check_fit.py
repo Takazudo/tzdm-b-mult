@@ -95,7 +95,7 @@ def evaluate(d: dict) -> list[tuple]:
     rows = []
     add = lambda key, text, nominal, loss, limit: rows.append((key, text, nominal, nominal - loss, limit))
     parts, holes = d['parts'], d['holes']
-    jacks = {r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'WQP518MA'}
+    jacks = {r: (p['x'], p['y'], p['rot']) for r, p in parts.items() if p['mpn'] == 'HYCW-PJ301CM-146B'}
     fixing = [f'H{i}' for i in range(1, 3)]
     if set(parts) != set(spec.placed(L.VARIANT)) or set(holes) != {*fixing, *(f'B_{r}' for r in jacks)}:
         raise SystemExit(f'unexpected parts {sorted(parts)} or holes {sorted(holes)}')
@@ -250,9 +250,9 @@ def mutations(d):
     yield 'J2 moved 1.5 inward', 'sleeve tab to body', move('J2', dx=-1.5)
     yield 'J2 raised 0.2', 'sleeve pads', move('J2', dy=-0.2)
     yield 'J2 moved 0.5 inward and 1.5 up', 'pads of different nets', move('J2', dx=-0.5, dy=-1.5)
-    yield 'J1 moved 0.2 outward', 'body to board side', move('J1', dx=-0.2)
+    yield 'J1 moved 0.5 outward', 'body to board side', move('J1', dx=-0.5)
     yield 'J1 raised 0.2', 'body to board top', move('J1', dy=-0.2)
-    yield 'board 0.2 shorter on the left', 'pad to board edge', change(d, board=(x0 + 0.2, y0, x1, y1))
+    yield 'board 0.6 shorter on the left', 'pad to board edge', change(d, board=(x0 + 0.6, y0, x1, y1))
     yield 'board 30.2 wide', 'board to face', change(d, board=(x0 - 0.2, y0, x1 + 0.2, y1))
     yield 'board 22.2 high', 'board to rail', change(d, board=(x0, y0 - 0.3, x1, y1 + 0.3))
     yield 'J1 raised 0.6', 'body to rail', move('J1', dy=-0.6)
@@ -260,13 +260,13 @@ def mutations(d):
     yield 'J3 raised 1.5', 'plugs', move('J3', dy=-1.5)
     yield 'slot 9.0 higher', 'screw to plug', drill(H2=(9.0, holes['H2'][1] - 9.0, L.FIX_L, L.FIX_D))
     yield 'J1 moved 2.0 outward', 'plug to face', move('J1', dx=-2.0)
-    yield 'header moved 0.2 toward the jacks', 'header copper to body', move('P1', dx=-0.2)
+    yield 'header moved 0.5 toward the jacks', 'header copper to body', move('P1', dx=-0.5)
     yield 'header moved 0.7 outward', 'header copper to edge', move('P1', dx=0.7)
-    yield 'header moved 0.2 toward the jacks and 1.5 up', 'header pads to jack pads', move('P1', dx=-0.2, dy=1.5)
-    yield 'header moved 0.2 toward the jacks', 'insulator to terminal', move('P1', dx=-0.2)
+    yield 'header moved 0.6 toward the jacks and 1.5 up', 'header pads to jack pads', move('P1', dx=-0.6, dy=1.5)
+    yield 'header moved 0.6 toward the jacks', 'insulator to terminal', move('P1', dx=-0.6)
     yield 'header moved 0.4 outward', 'socket to neighbour', move('P1', dx=0.4)
     yield 'header moved 2.2 up', 'socket to rail', move('P1', dy=-2.2)
-    yield 'board 0.8 thick, so the terminals stand taller', 'under the socket', change(d, board_t=0.8)
+    yield 'board 0.8 thick with the header 1.5 toward the jacks', 'under the socket', change(move('P1', dx=-1.5), board_t=0.8)
     yield 'R5 moved 0.9 toward the J4 tip', 'parts to terminals', move('R5', dx=0.9, dy=1.0)
     yield 'R2 moved 0.3 toward the J1 tip', 'part pads to jack pads', move('R2', dx=-0.3)
     yield 'C5 lowered 0.5', 'parts to parts', move('C5', dy=0.5)

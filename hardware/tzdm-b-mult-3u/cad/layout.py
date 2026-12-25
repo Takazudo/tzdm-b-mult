@@ -24,7 +24,7 @@ JACK_BORE_D = 7.0                   # thread 6.0; the washer in front hides the 
 
 F, B = 'F.Cu', 'B.Cu'
 SIGNAL = 0.3
-TIP, SWITCH = 4.92, -3.38           # pads of the jack, from its axis
+TIP, SWITCH = 4.5, -3.5           # pads of the jack, from its axis
 PLUG_X, PLUG_UP, PLUG_DOWN = 2.54, -1.33, 1.87      # pads of a plug, from the axis of the jack in front of it: pins 1 and 3 up, pin 2 down
 LINK_X = 8.35                       # IN_A down the front, right of the jack pads and the spacers
 

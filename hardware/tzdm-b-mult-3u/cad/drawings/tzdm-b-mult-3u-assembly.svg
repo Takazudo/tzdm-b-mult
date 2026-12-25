@@ -3,96 +3,96 @@
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <text x="6" y="10">Front (jack side)</text>
 <rect x="6" y="12" width="9.4" height="109.8" class="edge"/>
-<rect x="6.2" y="15.22" width="9" height="10.5" class="body"/>
+<rect x="6.2" y="14.92" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="19.72" r="3" class="body"/>
-<rect x="9.735" y="12.325" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="16.34" r="1.065" class="pad"/>
-<circle cx="10.7" cy="24.64" r="1.065" class="pad mark"/>
-<rect x="6.2" y="28.9" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="12.62" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="16.22" r="1" class="pad"/>
+<circle cx="10.7" cy="24.22" r="1" class="pad mark"/>
+<rect x="6.2" y="28.6" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="33.4" r="3" class="body"/>
-<rect x="9.735" y="26.005" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="30.02" r="1.065" class="pad"/>
-<circle cx="10.7" cy="38.32" r="1.065" class="pad mark"/>
-<rect x="6.2" y="42.58" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="26.3" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="29.9" r="1" class="pad"/>
+<circle cx="10.7" cy="37.9" r="1" class="pad mark"/>
+<rect x="6.2" y="42.28" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="47.08" r="3" class="body"/>
-<rect x="9.735" y="39.685" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="43.7" r="1.065" class="pad"/>
-<circle cx="10.7" cy="52" r="1.065" class="pad mark"/>
-<rect x="6.2" y="56.26" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="39.98" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="43.58" r="1" class="pad"/>
+<circle cx="10.7" cy="51.58" r="1" class="pad mark"/>
+<rect x="6.2" y="55.96" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="60.76" r="3" class="body"/>
-<rect x="9.735" y="53.365" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="57.38" r="1.065" class="pad"/>
-<circle cx="10.7" cy="65.68" r="1.065" class="pad mark"/>
-<rect x="6.2" y="69.94" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="53.66" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="57.26" r="1" class="pad"/>
+<circle cx="10.7" cy="65.26" r="1" class="pad mark"/>
+<rect x="6.2" y="69.64" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="74.44" r="3" class="body"/>
-<rect x="9.735" y="67.045" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="71.06" r="1.065" class="pad"/>
-<circle cx="10.7" cy="79.36" r="1.065" class="pad mark"/>
-<rect x="6.2" y="83.62" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="67.34" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="70.94" r="1" class="pad"/>
+<circle cx="10.7" cy="78.94" r="1" class="pad mark"/>
+<rect x="6.2" y="83.32" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="88.12" r="3" class="body"/>
-<rect x="9.735" y="80.725" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="84.74" r="1.065" class="pad"/>
-<circle cx="10.7" cy="93.04" r="1.065" class="pad mark"/>
-<rect x="6.2" y="97.3" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="81.02" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="84.62" r="1" class="pad"/>
+<circle cx="10.7" cy="92.62" r="1" class="pad mark"/>
+<rect x="6.2" y="97" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="101.8" r="3" class="body"/>
-<rect x="9.735" y="94.405" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="98.42" r="1.065" class="pad"/>
-<circle cx="10.7" cy="106.72" r="1.065" class="pad mark"/>
-<rect x="6.2" y="110.98" width="9" height="10.5" class="body"/>
+<rect x="9.75" y="94.7" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="98.3" r="1" class="pad"/>
+<circle cx="10.7" cy="106.3" r="1" class="pad mark"/>
+<rect x="6.2" y="110.68" width="9" height="10.5" class="body"/>
 <circle cx="10.7" cy="115.48" r="3" class="body"/>
-<rect x="9.735" y="108.085" width="1.93" height="1.83" class="pad"/>
-<circle cx="10.7" cy="112.1" r="1.065" class="pad"/>
-<circle cx="10.7" cy="120.4" r="1.065" class="pad mark"/>
-<circle cx="9.4" cy="34.17" r="2.78" class="hidden"/>
-<circle cx="9.4" cy="34.17" r="3" class="pad mark"/>
-<circle cx="9.4" cy="88.89" r="2.78" class="hidden"/>
-<circle cx="9.4" cy="88.89" r="3" class="pad mark"/>
-<text x="10.7" y="21.17" class="ref">J1</text>
-<text x="10.7" y="34.85" class="ref">J2</text>
-<text x="10.7" y="48.53" class="ref">J3</text>
-<text x="10.7" y="62.21" class="ref">J4</text>
-<text x="10.7" y="75.89" class="ref">J5</text>
-<text x="10.7" y="89.57" class="ref">J6</text>
-<text x="10.7" y="103.25" class="ref">J7</text>
-<text x="10.7" y="116.93" class="ref">J8</text>
+<rect x="9.75" y="108.38" width="1.9" height="1.7" class="pad"/>
+<circle cx="10.7" cy="111.98" r="1" class="pad"/>
+<circle cx="10.7" cy="119.98" r="1" class="pad mark"/>
+<circle cx="9.4" cy="33.9" r="2.78" class="hidden"/>
+<circle cx="9.4" cy="33.9" r="3" class="pad mark"/>
+<circle cx="9.4" cy="88.62" r="2.78" class="hidden"/>
+<circle cx="9.4" cy="88.62" r="3" class="pad mark"/>
+<text x="10.7" y="20.87" class="ref">J1</text>
+<text x="10.7" y="34.55" class="ref">J2</text>
+<text x="10.7" y="48.23" class="ref">J3</text>
+<text x="10.7" y="61.91" class="ref">J4</text>
+<text x="10.7" y="75.59" class="ref">J5</text>
+<text x="10.7" y="89.27" class="ref">J6</text>
+<text x="10.7" y="102.95" class="ref">J7</text>
+<text x="10.7" y="116.63" class="ref">J8</text>
 <text x="29.4" y="10">Rear (parts side)</text>
 <rect x="29.4" y="12" width="9.4" height="109.8" class="edge"/>
-<rect x="29.6" y="15.22" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="12.325" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="16.34" r="1.065" class="pad"/>
-<circle cx="34.1" cy="24.64" r="1.065" class="pad mark"/>
-<rect x="29.6" y="28.9" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="26.005" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="30.02" r="1.065" class="pad"/>
-<circle cx="34.1" cy="38.32" r="1.065" class="pad mark"/>
-<rect x="29.6" y="42.58" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="39.685" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="43.7" r="1.065" class="pad"/>
-<circle cx="34.1" cy="52" r="1.065" class="pad mark"/>
-<rect x="29.6" y="56.26" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="53.365" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="57.38" r="1.065" class="pad"/>
-<circle cx="34.1" cy="65.68" r="1.065" class="pad mark"/>
-<rect x="29.6" y="69.94" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="67.045" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="71.06" r="1.065" class="pad"/>
-<circle cx="34.1" cy="79.36" r="1.065" class="pad mark"/>
-<rect x="29.6" y="83.62" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="80.725" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="84.74" r="1.065" class="pad"/>
-<circle cx="34.1" cy="93.04" r="1.065" class="pad mark"/>
-<rect x="29.6" y="97.3" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="94.405" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="98.42" r="1.065" class="pad"/>
-<circle cx="34.1" cy="106.72" r="1.065" class="pad mark"/>
-<rect x="29.6" y="110.98" width="9" height="10.5" class="hidden"/>
-<rect x="33.135" y="108.085" width="1.93" height="1.83" class="pad"/>
-<circle cx="34.1" cy="112.1" r="1.065" class="pad"/>
-<circle cx="34.1" cy="120.4" r="1.065" class="pad mark"/>
-<circle cx="35.4" cy="34.17" r="2.78" class="body"/>
-<circle cx="35.4" cy="34.17" r="3" class="pad mark"/>
-<circle cx="35.4" cy="88.89" r="2.78" class="body"/>
-<circle cx="35.4" cy="88.89" r="3" class="pad mark"/>
+<rect x="29.6" y="14.92" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="12.62" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="16.22" r="1" class="pad"/>
+<circle cx="34.1" cy="24.22" r="1" class="pad mark"/>
+<rect x="29.6" y="28.6" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="26.3" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="29.9" r="1" class="pad"/>
+<circle cx="34.1" cy="37.9" r="1" class="pad mark"/>
+<rect x="29.6" y="42.28" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="39.98" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="43.58" r="1" class="pad"/>
+<circle cx="34.1" cy="51.58" r="1" class="pad mark"/>
+<rect x="29.6" y="55.96" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="53.66" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="57.26" r="1" class="pad"/>
+<circle cx="34.1" cy="65.26" r="1" class="pad mark"/>
+<rect x="29.6" y="69.64" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="67.34" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="70.94" r="1" class="pad"/>
+<circle cx="34.1" cy="78.94" r="1" class="pad mark"/>
+<rect x="29.6" y="83.32" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="81.02" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="84.62" r="1" class="pad"/>
+<circle cx="34.1" cy="92.62" r="1" class="pad mark"/>
+<rect x="29.6" y="97" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="94.7" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="98.3" r="1" class="pad"/>
+<circle cx="34.1" cy="106.3" r="1" class="pad mark"/>
+<rect x="29.6" y="110.68" width="9" height="10.5" class="hidden"/>
+<rect x="33.15" y="108.38" width="1.9" height="1.7" class="pad"/>
+<circle cx="34.1" cy="111.98" r="1" class="pad"/>
+<circle cx="34.1" cy="119.98" r="1" class="pad mark"/>
+<circle cx="35.4" cy="33.9" r="2.78" class="body"/>
+<circle cx="35.4" cy="33.9" r="3" class="pad mark"/>
+<circle cx="35.4" cy="88.62" r="2.78" class="body"/>
+<circle cx="35.4" cy="88.62" r="3" class="pad mark"/>
 <rect x="30.29" y="18.74" width="7.62" height="2.5" class="body"/>
 <rect x="31.05" y="16.79" width="1.02" height="3.2" class="pad mark"/>
 <rect x="33.59" y="19.99" width="1.02" height="3.2" class="pad"/>
@@ -109,8 +109,8 @@
 <rect x="31.05" y="112.55" width="1.02" height="3.2" class="pad mark"/>
 <rect x="33.59" y="115.75" width="1.02" height="3.2" class="pad"/>
 <rect x="36.13" y="112.55" width="1.02" height="3.2" class="pad"/>
-<text x="35.4" y="34.87" class="ref">M1</text>
-<text x="35.4" y="89.59" class="ref">M2</text>
+<text x="35.4" y="34.6" class="ref">M1</text>
+<text x="35.4" y="89.32" class="ref">M2</text>
 <text x="34.1" y="20.34" class="ref small">P1</text>
 <text x="34.1" y="47.7" class="ref small">P2</text>
 <text x="34.1" y="75.06" class="ref small">P3</text>

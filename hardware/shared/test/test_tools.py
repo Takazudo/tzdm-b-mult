@@ -34,7 +34,7 @@ TRIAL = {'tzdm-b-mult-1u': (('J1', 'T'), ('R1', '1'), ('J2', 'T'), ('J3', 'T'), 
 def build(T, cad: Path, variant: str, fault: str = ''):
     placed, nets = T.spec.placed(variant), T.spec.nets(variant)
     start, end, one, two, *_ = TRIAL[variant]
-    jacks = [r for r, p in placed.items() if p['MPN'] in ('WQP518MA', 'PM254V-11-03-H85')]
+    jacks = [r for r, p in placed.items() if p['MPN'] in ('HYCW-PJ301CM-146B', 'PM254V-11-03-H85')]
     rear = [r for r in placed if r not in jacks]
     positions = {r: (8.0, 10.0 + 16.0 * i, 0.0) for i, r in enumerate(jacks)}
     # Rear parts in columns beside the jacks, turned through all four directions.

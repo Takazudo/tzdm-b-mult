@@ -11,7 +11,7 @@ from __future__ import annotations
 from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-b-mult'
-JACK_FP = 'Jack_3.5mm_QingPu_WQP518MA'
+JACK_FP = 'Jack_3.5mm_HOAUC_PJ301CM'
 HEADER_FP = 'PinHeader_2x05_P2.54mm_Vertical'
 BOX_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 PLUG_FP = 'PinHeader_1x03_P2.54mm_HX_SMD_Staggered'
@@ -23,7 +23,7 @@ OUTPUTS = 3
 
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
-    'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'J', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'opamp': ('OPA4197IPWR', 'U', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
     'clamp': ('BAV199-7-F', 'D', 'BAV199-7-F', 'SOT-23', 'BAV199-7-F', 'Diodes Incorporated', 'C155248'),
     'schottky': ('D_Schottky', 'D', 'SS14', 'D_SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
