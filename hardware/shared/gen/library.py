@@ -6,7 +6,8 @@
     python3 library.py --check --ao PATH   # also rebuild from the checkout and compare
 
 Symbols, footprints and package models are copies of the tzdm-ao ones with only the library name changed: pads and
-drills are untouched. The fuse symbol is drawn here, and the jack model comes from model_geometry.py.
+drills are untouched. The fuse, the board connectors, the spacer and the shrouded header are drawn here from the drawings
+that their owner bundles cite. The jack model comes from model_geometry.py.
 """
 from __future__ import annotations
 
@@ -30,7 +31,8 @@ SYM = f'{spec.LIB}.kicad_sym'
 WRL = f'{spec.LIB}.3dshapes/{spec.JACK_FP}.wrl'
 RECEIPT = 'library-receipts.json'
 SYMBOLS = ('WQP518MA', 'OPA4197IPWR', 'BAV199-7-F', 'D_Schottky', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')
-FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint})
+OWN_FP = (spec.BOX_FP, spec.PLUG_FP, spec.SOCKET_FP, spec.SPACER_FP)
+FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint} - set(OWN_FP))
 WRLS = ('IC_SOT-23', 'IC_TSSOP-14_4.4x5.0')
 # KiCad 10.0.9 package models as merged meshes for the 3D views; the jack and the header are drawn by model_geometry.py.
 MESHES = [f for f in FOOTPRINTS if f not in (spec.JACK_FP, spec.HEADER_FP)]
@@ -58,6 +60,83 @@ POLYFUSE = f"""(symbol "Polyfuse"
   )"""
 
 
+CONNECTOR = f"""(symbol "Conn_01x03"
+    (pin_names (offset 1.016))
+    (exclude_from_sim no) (in_bom yes) (on_board yes)
+    (property "Reference" "P" (at 0 6.35 0) {_FONT.format('')})
+    (property "Value" "Conn_01x03" (at 0 -6.35 0) {_FONT.format('')})
+    (property "Footprint" "" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (property "Datasheet" "" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (property "Description" "Single-row connector, 3 pins" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (symbol "Conn_01x03_0_1"
+      (rectangle (start -2.54 3.81) (end 2.54 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "Conn_01x03_1_1"
+      (pin passive line (at -5.08 2.54 0) (length 2.54) (name "Pin_1" {_FONT.format('')}) (number "1" {_FONT.format('')}))
+      (pin passive line (at -5.08 0 0) (length 2.54) (name "Pin_2" {_FONT.format('')}) (number "2" {_FONT.format('')}))
+      (pin passive line (at -5.08 -2.54 0) (length 2.54) (name "Pin_3" {_FONT.format('')}) (number "3" {_FONT.format('')}))
+    )
+  )"""
+SPACER = f"""(symbol "Spacer"
+    (pin_names (offset 1.016) (hide yes))
+    (exclude_from_sim yes) (in_bom yes) (on_board yes)
+    (property "Reference" "M" (at 0 6.35 0) {_FONT.format('')})
+    (property "Value" "Spacer" (at 0 -6.35 0) {_FONT.format('')})
+    (property "Footprint" "" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (property "Datasheet" "" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (property "Description" "Threaded spacer that is soldered to the board" (at 0 0 0) {_FONT.format(' (hide yes)')})
+    (symbol "Spacer_0_1"
+      (circle (center 0 0) (radius 2.54) (stroke (width 0.254) (type default)) (fill (type background)))
+      (circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))
+    )
+    (symbol "Spacer_1_1"
+      (pin passive line (at -5.08 0 0) (length 2.54) (name "1" {_FONT.format('')}) (number "1" {_FONT.format('')}))
+    )
+  )"""
+
+
+def _footprint(name: str, description: str, kind: str, pads: list[str], body, court, mark) -> str:
+    """body and court: (x0, y0, x1, y1) of the outline on Fab and of the courtyard; mark: where the pin 1 dot stands on the silkscreen."""
+    x0, y0, x1, y1 = court
+    text = lambda key, value, y, layer: (f'  (property "{key}" "{value}" (at {(x0 + x1) / 2:.3f} {y:.3f} 0) (layer "{layer}")'
+                                         ' (effects (font (size 1 1) (thickness 0.15))))')
+
+    def rect(layer, box, width):
+        a, b, c, d = box
+        corners = [(a, b), (c, b), (c, d), (a, d)]
+        return [f'  (fp_line (start {p[0]:.3f} {p[1]:.3f}) (end {q[0]:.3f} {q[1]:.3f}) (stroke (width {width}) (type solid)) (layer "{layer}"))'
+                for p, q in zip(corners, corners[1:] + corners[:1])]
+    dot = [f'  (fp_circle (center {mark[0]:.3f} {mark[1]:.3f}) (end {mark[0] + 0.2:.3f} {mark[1]:.3f}) (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS"))'] if mark else []
+    return '\n'.join([f'(footprint "{name}"', '  (version 20260206)', '  (generator "tzdm_b_mult_library")', '  (generator_version "10.0")', '  (layer "F.Cu")',
+                      f'  (descr "{description}")', text('Reference', 'REF**', y0 - 1.0, 'F.Fab'), text('Value', name, y1 + 1.0, 'F.Fab'), f'  (attr {kind})',
+                      *rect('F.Fab', body, 0.1), *rect('F.CrtYd', court, 0.05), *dot, *pads, '  (embedded_fonts no)', ')']) + '\n'
+
+
+def own_footprints() -> dict[str, bytes]:
+    hole = lambda n, x, y: (f'  (pad "{n}" thru_hole {"rect" if n == 1 else "circle"} (at {x:g} {y:g}) (size 1.7 1.7) (drill 1.02) (layers "*.Cu" "*.Mask"))')
+    grow = lambda b, by=0.25: (b[0] - by, b[1] - by, b[2] + by, b[3] + by)
+    out = {}
+    # XUNPU box header: pin 1 at the origin, rows down as in KiCad's 2x05 vertical headers. The key slot is on the odd side.
+    body = (1.27 - 4.45, 5.08 - 10.15, 1.27 + 4.45, 5.08 + 10.15)
+    out[spec.BOX_FP] = _footprint(spec.BOX_FP, 'XUNPU IDC2.54-01-NPZS, 10 pins, shrouded, 20.3 x 8.9 body', 'through_hole',
+                                  [hole(2 * r + c + 1, 2.54 * c, 2.54 * r) for r in range(5) for c in (0, 1)], body, grow(body), None)
+    # hanxia plug: row along X, pin 2 at the origin; the feet of pins 1 and 3 point up, the foot of pin 2 points down (type A).
+    pad = lambda n, x, y: f'  (pad "{n}" smd rect (at {x:g} {y:g}) (size 1.02 3.2) (layers "F.Cu" "F.Mask" "F.Paste"))'
+    body = (-3.81, -1.25, 3.81, 1.25)
+    out[spec.PLUG_FP] = _footprint(spec.PLUG_FP, 'hanxia HX PZ2.54-1x3P TP, type A: 1x3 surface-mount pin header, land 6.40 over the pads', 'smd',
+                                   [pad(1, -2.54, -1.6), pad(2, 0, 1.6), pad(3, 2.54, -1.6)], body, (-4.06, -3.45, 4.06, 3.45), (-3.6, -2.6))
+    body = (-4.06, -1.25, 4.06, 1.25)
+    out[spec.SOCKET_FP] = _footprint(spec.SOCKET_FP, 'XFCN PM254V-11-03-H85: 1x3 socket, 8.5 high', 'through_hole',
+                                     [hole(n + 1, 2.54 * (n - 1), 0) for n in range(3)], body, grow(body), None)
+    # Sinhoo spacer: hole 4.22 from the drawing. The land is 6.0 where the drawing asks for 6.2 or more, to stay clear of the jack pads.
+    ring = 6.0
+    out[spec.SPACER_FP] = _footprint(spec.SPACER_FP, 'Sinhoo SMTSO30120CTJ-B: soldered M3 spacer, 12.0 high, 5.56 body, land 6.0', 'smd',
+                                     [f'  (pad "1" thru_hole circle (at 0 0) (size {ring:g} {ring:g}) (drill 4.22) (layers "*.Cu" "F.Mask"))',
+                                      f'  (fp_circle (center 0 0) (end {(ring + 4.22) / 4:g} 0) (stroke (width {(ring - 4.22) / 2:g}) (type solid)) (fill none) (layer "F.Paste"))'],
+                                     (-2.78, -2.78, 2.78, 2.78), (-3.0, -3.0, 3.0, 3.0), None)
+    return {f'{spec.LIB}.pretty/{k}.kicad_mod': v.encode() for k, v in out.items()}
+
+
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -78,19 +157,21 @@ def build(ao: Path) -> dict[str, bytes]:
     raw = {k: show(p) for k, p in sources.items()}
     out = {k: rename(v) if k.endswith('.kicad_mod') else v for k, v in raw.items()}
     text = raw[SYM].decode()
-    symbols = [rename(block(text, f'(symbol "{name}"').encode()).decode() for name in SYMBOLS] + [POLYFUSE]
+    symbols = [rename(block(text, f'(symbol "{name}"').encode()).decode() for name in SYMBOLS] + [POLYFUSE, CONNECTOR, SPACER]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_b_mult_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
     out[WRL] = wrl()
+    own = own_footprints()
+    out |= own
     meshes = json.loads(show('hardware/shared/models/kicad-packages/manifest.json'))['packages']
     receipt = {'source': {'repository': 'https://github.com/Takazudo/tzdm-ao', 'commit': AO_COMMIT}, 'files': {}}
     for k, v in out.items():
         entry = {'sha256': sha(v)}
         if k in sources:
             entry |= {'from': sources[k], 'source_sha256': sha(raw[k])}
-            entry['change'] = 'selected symbols, library name, own Polyfuse symbol' if k == SYM else 'library name only' if v != raw[k] else 'none'
+            entry['change'] = 'selected symbols, library name, own symbols from hardware/shared/gen/library.py' if k == SYM else 'library name only' if v != raw[k] else 'none'
         else:
-            entry['generated_by'] = 'hardware/shared/gen/model_geometry.py'
+            entry['generated_by'] = f'hardware/shared/gen/{"library" if k in own else "model_geometry"}.py'
         if k.startswith('packages/'):
             m = meshes[Path(k).stem]
             entry |= {'fidelity': f'family: {m["note"]}; display only, not proven for the fitted part', 'licence': MESH_LICENCE,
@@ -106,6 +187,7 @@ def check() -> list[str]:
     problems += [f'{k}: not in the receipt' for k in sorted(present - set(receipt['files']) - {RECEIPT})]
     if (LIBDIR / WRL).read_bytes() != wrl():
         problems.append(f'{WRL}: differs from model_geometry.py')
+    problems += [f'{k}: differs from library.py' for k, v in own_footprints().items() if (LIBDIR / k).read_bytes() != v]
     return problems
 
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Schematic gate for both variants, from KiCad's own ERC and netlist exports.
+"""Schematic gate for all boards, from KiCad's own ERC and netlist exports.
 
     python3 verify.py [--mutate]
 
 check_nets() traces the circuit from the jacks and the header with the data sheet pin numbers below, without reading
-the specification: it also runs on a board's pad nets. The netlist is then compared with the specification, and every
+the specification: it also runs on a board's pad nets. The 3U has two boards: join() first merges their nets through the
+connector pins that meet, so that the rules see the whole module. The netlist is then compared with the specification, and every
 part with the component inventory. --mutate breaks a copy once per rule and requires the matching finding.
 """
 from __future__ import annotations
@@ -36,7 +37,8 @@ CLAMP_A1, CLAMP_K2, CLAMP_MID = '1', '2', '3'       # BAV199 (Diodes DS30232): a
 CATHODE, ANODE = '1', '2'                           # D_SMA footprint: pad 1 is the cathode band
 HEADER = {'-12': ('1', '2'), 'gnd': ('3', '4', '5', '6', '7', '8'), '+12': ('9', '10')}  # Doepfer A-100 10-pin bus
 KINDS = {'WQP518MA': 'jack', 'OPA4197IPWR': 'opamp', 'BAV199-7-F': 'clamp', 'SS14-E3/61T': 'schottky', '1206L016WR': 'fuse',
-         'PZ254V-12-10P': 'header', 'RC0603FR-071ML': '1M', 'RC0603FR-0710KL': '10k', 'RC0603FR-074K7L': '4.7k', 'RC1206FR-071KL': '1k',
+         'PZ254V-12-10P': 'header', 'IDC2.54-01-05PZS': 'header', 'HX PZ2.54-1x3P TP-YQ': 'link', 'PM254V-11-03-H85': 'link',
+         'SMTSO30120CTJ-B': 'spacer', 'RC0603FR-071ML': '1M', 'RC0603FR-0710KL': '10k', 'RC0603FR-074K7L': '4.7k', 'RC1206FR-071KL': '1k',
          'CL10C102JB8NNNC': 'comp', 'CC0603KRX7R9BB104': '100n', 'CL31A106KBHNNNE': '10u'}
 FIELDS = ('MPN', 'Manufacturer', 'LCSC')
 
@@ -86,10 +88,50 @@ class Trace:
                   f'{label}: {net} holds {sorted(self.nets.get(net, set()) ^ set(want))} more or less than expected')
 
 
-def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None = None) -> list[str]:
-    """Findings of the circuit rules on {net name: {(ref, pin)}}, from a schematic or from board pads."""
-    kinds = kinds or {ref: KINDS[p['MPN']] for ref, p in spec.placed(variant).items()}
+def join(boards: list[dict[str, set]]) -> tuple[dict[str, set], list[str]]:
+    """Nets of a module from {net name: {(ref, pin)}} of each of its boards, and the findings about the connectors between them.
+
+    Pin n of a plug meets pin n of the socket with the same reference. The names of the first board win, and the pins of the
+    connectors and spacers drop out. The ground names of two boards mean the same net only because connector pins join them."""
+    if len(boards) == 1:
+        return boards[0], []
+    front, core = boards
+    errors, links = [], {(ref, str(n)) for ref, pins in spec.CONNECTORS.items() for n in range(1, len(pins) + 1)}
+    for name, board in (('front', front), ('core', core)):
+        have = {n for nodes in board.values() for n in nodes if n[0] in spec.CONNECTORS}
+        if have != links:
+            errors.append(f'connector pins of the {name} board differ: {sorted(have ^ links)}')
+    out = {name: set(nodes) for name, nodes in front.items()}
+    for name, nodes in core.items():
+        pins = nodes & links
+        touched = [k for k, v in out.items() if v & pins]
+        for other in touched[1:]:
+            errors.append(f'{name} of the core board joins {touched[0]} and {other} of the front board')
+        for k in touched:
+            out[k] |= nodes
+        if not touched:
+            if name in out:
+                errors.append(f'{name} of the two boards is not joined by a connector')
+                name += ' (core)'
+            out[name] = set(nodes)
+    ground = [ref for ref, pins in spec.CONNECTORS.items() if any((ref, str(n)) in front.get(spec.GND, ()) and (ref, str(n)) in core.get(spec.GND, ()) for n in range(1, len(pins) + 1))]
+    if ground != list(spec.CONNECTORS):
+        errors.append(f'connectors with a ground pin: {ground}, expected all')
+    drop = {*spec.CONNECTORS, 'M1', 'M2'}
+    return {k: {n for n in v if n[0] not in drop} for k, v in out.items()}, errors
+
+
+def module_parts(module: str) -> dict[str, dict]:
+    """Parts of all boards of a module without the connectors and spacers between them."""
+    return {ref: p for board in spec.MODULES[module] for ref, p in spec.placed(board).items() if KINDS[p['MPN']] not in ('link', 'spacer')}
+
+
+def check_nets(module: str, boards: list[dict[str, set]], kinds: dict[str, str] | None = None) -> list[str]:
+    """Findings of the circuit rules on {net name: {(ref, pin)}} of each board of a module, from schematics or from board pads."""
+    kinds = kinds or {ref: KINDS[p['MPN']] for ref, p in module_parts(module).items()}
+    nets, joints = join(boards)
     t = Trace(nets, kinds)
+    t.errors += joints
     gnd, vcc, vee = spec.GLOBAL
     header = [r for r, k in kinds.items() if k == 'header']
     t.need(len(header) == 1, f'expected one header, found {header}')
@@ -111,7 +153,7 @@ def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None 
         t.need(len(bulk) == 1, f'{supply} has bulk capacitors {bulk}')
 
     owner, tips = {}, {}
-    groups = list(spec.groups(variant).items())
+    groups = list(spec.groups(module).items())
     for name, (jin, *outs) in groups:
         label = f'group {name}'
         tip = tips[name] = t.at.get((jin, 'T'))
@@ -172,7 +214,7 @@ def check_nets(variant: str, nets: dict[str, set], kinds: dict[str, str] | None 
     for supply in (vcc, vee):
         n = sum(1 for r, _ in t.on(supply, '100n') if gnd in (t.at.get((r, '1')), t.at.get((r, '2'))))
         t.need(n == len(groups), f'{supply} has {n} decoupling capacitors for {len(groups)} op amps')
-    return [f'{variant}: {e}' for e in t.errors]
+    return [f'{module}: {e}' for e in t.errors]
 
 
 def inventory(variant: str) -> dict[str, tuple]:
@@ -182,7 +224,8 @@ def inventory(variant: str) -> dict[str, tuple]:
     return out
 
 
-def check(root: Path, variant: str, erc=True) -> list[str]:
+def check_board(root: Path, variant: str, erc=True) -> tuple[list[str], dict[str, set], dict[str, str]]:
+    """(findings, nets, kinds) of one schematic."""
     sch = root / 'hardware' / variant / 'cad' / f'{variant}.kicad_sch'
     errors = []
     with tempfile.TemporaryDirectory() as d:
@@ -194,8 +237,7 @@ def check(root: Path, variant: str, erc=True) -> list[str]:
         nets, parts = read_netlist(Path(f'{d}/net.xml'))
     unknown = {r: p[0] for r, p in parts.items() if p[0] not in KINDS}
     if unknown:
-        return errors + [f'{variant}: unknown parts {unknown}']
-    errors += check_nets(variant, nets, {r: KINDS[p[0]] for r, p in parts.items()})
+        return errors + [f'{variant}: unknown parts {unknown}'], {}, {}
     at = {node: name for name, nodes in nets.items() for node in nodes}
     for pin, want in spec.nets(variant).items():
         have = at.pop(pin, None)
@@ -206,7 +248,19 @@ def check(root: Path, variant: str, erc=True) -> list[str]:
         errors.append(f'{variant}: parts differ from the specification: {sorted(set(parts.items()) ^ set(want.items()))}')
     if (listed := inventory(variant)) != (have := {r: p[:3] for r, p in parts.items()}):
         errors.append(f'{variant}: parts differ from the inventory: {sorted(set(have.items()) ^ set(listed.items()))}')
-    return errors
+    return errors, nets, {r: k for r, p in parts.items() if (k := KINDS[p[0]]) not in ('link', 'spacer')}
+
+
+def check(root: Path, module: str, erc=True) -> list[str]:
+    errors, boards, kinds = [], [], {}
+    for variant in spec.MODULES[module]:
+        found, nets, mine = check_board(root, variant, erc)
+        errors += found
+        boards.append(nets)
+        if twice := kinds.keys() & mine.keys():
+            errors.append(f'{module}: {sorted(twice)} are on two boards')
+        kinds |= mine
+    return errors + check_nets(module, boards, kinds) if all(boards) else errors
 
 
 def move(node, net):
@@ -226,17 +280,17 @@ def swap(ref):
     return change
 
 
-def join(a, b):
+def short(a, b):
     def change(nets):
         x, y = (next(k for k, v in nets.items() if n in v) for n in (a, b))
         nets[x] |= nets.pop(y)
     return change
 
 
-# rule: (expected finding, change to the 3U netlist)
+# rule: (expected finding, change to the netlist of the whole 3U module)
 MUTATIONS = {
     'the 1M behind the series resistor': (r'group A input, jack side: expected one 1M', move(('R1', '1'), ('R2', '2'))),
-    'two outputs joined': (r'group A J2: expected one 1k', join(('J2', 'T'), ('J3', 'T'))),
+    'two outputs joined': (r'group A J2: expected one 1k', short(('J2', 'T'), ('J3', 'T'))),
     'feedback from the wrong side of the 1k': (r'group A J3 feedback: expected one 10k', move(('R7', '1'), ('U1', '7'))),
     'feedback to another section': (r'J2: feedback does not return', lambda n: (move(('R6', '2'), ('U1', '6'))(n), move(('R7', '2'), ('U1', '2'))(n))),
     'a compensation capacitor on another output': (r'J4: compensation ends on', move(('C5', '2'), ('U1', '2'))),
@@ -245,40 +299,72 @@ MUTATIONS = {
     'a reversed Schottky on +12 V': (r'\+12 V entry: D1 is reversed', swap('D1')),
     'a reversed Schottky on -12 V': (r'-12 V entry: D2 is reversed', swap('D2')),
     'swapped header rails': (r'entry: D[12] is reversed', lambda n: [
-        (move(('P1', a), ('D1', '2'))(n), move(('P1', b), ('D2', '1'))(n)) for a, b in (('1', '9'), ('2', '10'))]),
-    'a header ground pin on a rail': (r'header ground pins', move(('P1', '3'), ('P1', '1'))),
+        (move(('P5', a), ('D1', '2'))(n), move(('P5', b), ('D2', '1'))(n)) for a, b in (('1', '9'), ('2', '10'))]),
+    'a header ground pin on a rail': (r'header ground pins', move(('P5', '3'), ('P5', '1'))),
     'swapped op amp supplies': (r'U2 supply pins are wrong', lambda n: (move(('U2', '4'), 'VEE')(n), move(('U2', '11'), 'VCC')(n))),
     'group B normalled to ground': (r'J5: switch contact is on GND', move(('J5', 'TN'), 'GND')),
-    'group B normalled to an output': (r'J5: switch contact is on /A/OUT1', move(('J5', 'TN'), ('J2', 'T'))),
+    'group B normalled to an output': (r'J5: switch contact is on /FRONT/OUT_A1', move(('J5', 'TN'), ('J2', 'T'))),
     'group A not normalled to ground': (r'J1: switch contact is on', move(('J1', 'TN'), ('J2', 'T'))),
     'a connected output switch contact': (r'J7: switch contact is on', move(('J7', 'TN'), ('J6', 'T'))),
-    'joined group inputs': (r'expected one 1M on /IN_A, found', join(('J1', 'T'), ('J5', 'T'))),
-    'joined buffer inputs': (r"clamp pins .*'D3'.*'D4'", join(('R2', '2'), ('R10', '2'))),
-    'joined spare sections': (r'joins groups', join(('U1', '14'), ('U2', '14'))),
+    'joined group inputs': (r'expected one 1M on /FRONT/IN_A, found', short(('J1', 'T'), ('J5', 'T'))),
+    'joined buffer inputs': (r"clamp pins .*'D3'.*'D4'", short(('R2', '2'), ('R10', '2'))),
+    'joined spare sections': (r'joins groups', short(('U1', '14'), ('U2', '14'))),
     'a sleeve off ground': (r'J3: sleeve is on', move(('J3', 'S'), ('J2', 'T'))),
     'a floating spare section': (r'spare section D is not parked', move(('U1', '12'), ('U1', '14'))),
     'a missing decoupling capacitor': (r'VEE has 1 decoupling', move(('C7', '2'), 'GND')),
 }
 
 
+def link_faults() -> dict:
+    """rule: (expected finding, change to the nets of the front and the core board)."""
+    def core(change):
+        return lambda front, core: change(core)
+
+    def turned(front, core):        # the core board plugged in the wrong way round
+        for ref in spec.CONNECTORS:
+            a, b = (next(k for k, v in core.items() if (ref, p) in v) for p in '13')
+            core[a].remove((ref, '1')), core[b].remove((ref, '3')), core[a].add((ref, '3')), core[b].add((ref, '1'))
+    return {
+        'an input and an output swapped in a connector': (r'group A input, jack side', core(lambda n: (move(('P1', '1'), ('R1', '1'))(n), move(('P1', '2'), ('R3', '2'))(n)))),
+        'connectors turned around': (r'connectors with a ground pin: \[\]', turned),
+        'a connector without ground': (r"connectors with a ground pin: .*'P1', 'P2', 'P4'", core(move(('P3', '3'), 'unconnected'))),
+        'a missing connector pin': (r'connector pins of the core board differ', core(lambda n: [v.discard(('P4', '2')) for v in n.values()])),
+        'two outputs joined on the core board': (r'joins /FRONT/OUT_A1 and /FRONT/OUT_A2|joins /FRONT/OUT_A2 and /FRONT/OUT_A1', core(short(('R3', '2'), ('R4', '2')))),
+    }
+
+
 def mutate() -> int:
     variant = 'tzdm-b-mult-3u'
-    clean: dict[str, set] = {}
-    for pin, net in spec.nets(variant).items():
-        clean.setdefault(net or f'unconnected-({pin[0]}-{pin[1]})', set()).add(pin)
-    assert not check_nets(variant, clean)
+
+    def pins_by_net(board):
+        nets = {}
+        for pin, net in spec.nets(board).items():
+            nets.setdefault(net or f'unconnected-({pin[0]}-{pin[1]})', set()).add(pin)
+        return nets
+    boards = [pins_by_net(b) for b in spec.MODULES[variant]]
+    clean, _ = join(boards)
+    assert not check_nets(variant, boards), check_nets(variant, boards)
     for label, (pattern, change) in MUTATIONS.items():
         nets = {k: set(v) for k, v in clean.items()}
         change(nets)
-        found = [e for e in check_nets(variant, nets) if re.search(pattern, e)]
+        found = [e for e in check_nets(variant, [nets]) if re.search(pattern, e)]
         if not found:
-            print(f'FAIL accepts {label}: {check_nets(variant, nets)}')
+            print(f'FAIL accepts {label}: {check_nets(variant, [nets])}')
+            return 1
+        print(f'PASS rejects {label}: {found[0]}')
+    for label, (pattern, change) in link_faults().items():
+        copies = [{k: set(v) for k, v in b.items()} for b in boards]
+        copies[1].setdefault('unconnected', set())
+        change(*copies)
+        found = [e for e in check_nets(variant, copies) if re.search(pattern, e)]
+        if not found:
+            print(f'FAIL accepts {label}: {check_nets(variant, copies)}')
             return 1
         print(f'PASS rejects {label}: {found[0]}')
     # The same rules on edited schematic files, to prove that the KiCad export path reaches them.
     files = {
-        'a schematic with an open input': (r'R2.*is on|expected one 4.7k', 'buffer3', '(hierarchical_label "IN_TIP"', '(label "OPEN"', 2),
-        'a schematic with another resistor': (r'differ from the inventory', 'buffer3', '"RC1206FR-071KL"', '"RC0603FR-0710KL"', 0),
+        'a schematic with an open input': (r'R2.*is on|expected one 4.7k', 'buffer3-core', '(hierarchical_label "IN_TIP"', '(label "OPEN"', 1),
+        'a schematic with another resistor': (r'differ from the inventory', 'buffer3-core', '"RC1206FR-071KL"', '"RC0603FR-0710KL"', 0),
     }
     for label, (pattern, sheet, old, new, nth) in files.items():
         with tempfile.TemporaryDirectory() as d:
@@ -301,12 +387,12 @@ def main() -> int:
     if (v := kicad('version')) != KICAD:
         raise SystemExit(f'requires KiCad {KICAD}, found {v}')
     with ThreadPoolExecutor() as pool:
-        errors = [e for found in pool.map(lambda v: check(REPO, v), spec.VARIANTS) for e in found]
+        errors = [e for found in pool.map(lambda m: check(REPO, m), spec.MODULES) for e in found]
     for e in errors:
         print('FAIL', e)
     if errors:
         return 1
-    print(f'PASS schematics: {len(spec.VARIANTS)} variants, ERC empty, circuit rules, specification and inventory agree')
+    print(f'PASS schematics: {len(spec.VARIANTS)} boards, ERC empty, circuit rules, specification and inventory agree')
     return mutate() if a.mutate else 0
 
 

@@ -1,4 +1,7 @@
-"""The circuit: a power sheet used once per board and a buffer sheet used once (1U) or twice (3U).
+"""The circuit: a power sheet used once per module and a buffer sheet used once (1U) or twice (3U).
+
+The 1U is one board. The 3U is two: the front board (tzdm-b-mult-3u) holds the jacks, the core board (tzdm-b-mult-3u-core)
+the buffers and the power entry. CONNECTORS joins them.
 
 This is the only maintained electrical source. Every pin of every part is listed; None is a deliberate no-connect.
 Orderable identities live here once; the evidence for them is in the component owner bundles.
@@ -10,6 +13,10 @@ from core import Instance, Part, Sheet, designator
 LIB = 'tzdm-b-mult'
 JACK_FP = 'Jack_3.5mm_QingPu_WQP518MA'
 HEADER_FP = 'PinHeader_2x05_P2.54mm_Vertical'
+BOX_FP = 'IDC-Header_2x05_XUNPU_Vertical'
+PLUG_FP = 'PinHeader_1x03_P2.54mm_HX_SMD_Staggered'
+SOCKET_FP = 'PinSocket_1x03_P2.54mm_H8.5mm'
+SPACER_FP = 'Spacer_Sinhoo_SMTSO30120_M3x12'
 GND, VCC, VEE = 'GND', 'VCC', 'VEE'
 GLOBAL = (GND, VCC, VEE)
 OUTPUTS = 3
@@ -22,6 +29,10 @@ LINES = {
     'schottky': ('D_Schottky', 'D', 'SS14', 'D_SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
     'fuse': ('Polyfuse', 'F', '160mA 30V PTC', 'R_1206_3216Metric', '1206L016WR', 'Littelfuse', 'C151161'),
     'header': ('Conn_02x05_Odd_Even', 'P', 'PZ254V-12-10P', HEADER_FP, 'PZ254V-12-10P', 'XFCN', 'C492422'),
+    'box': ('Conn_02x05_Odd_Even', 'P', 'IDC2.54-01-05PZS', BOX_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
+    'plug': ('Conn_01x03', 'P', '1x3 plug', PLUG_FP, 'HX PZ2.54-1x3P TP-YQ', 'hanxia', 'C41417360'),
+    'socket': ('Conn_01x03', 'P', '1x3 socket', SOCKET_FP, 'PM254V-11-03-H85', 'XFCN', 'C541850'),
+    'spacer': ('Spacer', 'M', 'M3 x 12 spacer', SPACER_FP, 'SMTSO30120CTJ-B', 'Sinhoo', 'C5138292'),
     '1M': ('R', 'R', '1M 1%', 'R_0603_1608Metric', 'RC0603FR-071ML', 'YAGEO', 'C105578'),
     '4.7k': ('R', 'R', '4.7k 1%', 'R_0603_1608Metric', 'RC0603FR-074K7L', 'YAGEO', 'C99782'),
     '10k': ('R', 'R', '10k 1%', 'R_0603_1608Metric', 'RC0603FR-0710KL', 'YAGEO', 'C98220'),
@@ -38,10 +49,10 @@ def _part(kind: str, ordinal: int, column: float, row: float, pins: dict[str, st
                 {'MPN': mpn, 'Manufacturer': maker, 'LCSC': lcsc, 'Role': role}, unit)
 
 
-def _power() -> Sheet:
+def _power(name: str, kind: str) -> Sheet:
     header = {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): GND for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'}
     parts = [
-        _part('header', 1, 0, 1, header, 'Eurorack 10-pin: 1-2 -12 V (red stripe), 3-8 GND, 9-10 +12 V'),
+        _part(kind, 1, 0, 1, header, 'Eurorack 10-pin: 1-2 -12 V (red stripe), 3-8 GND, 9-10 +12 V'),
         _part('schottky', 1, 1.5, 0, {'1': 'POS_D', '2': 'POS_RAW'}, '+12 V reverse polarity'),
         _part('fuse', 1, 2.5, 0, {'1': 'POS_D', '2': VCC}, '+12 V resettable fuse'),
         _part('10u', 1, 3.5, 0, {'1': VCC, '2': GND}, 'VCC bulk'),
@@ -51,19 +62,20 @@ def _power() -> Sheet:
     ]
     parts += [Part('PWR_FLAG', '#FLG', n, round(38.1 + 50.8 * (n + 0.5), 4), 175.26, {'1': net}, 'PWR_FLAG', flag=True)
               for n, net in enumerate(GLOBAL, 1)]
-    return Sheet('power', 'Power entry', tuple(parts))
+    return Sheet(name, 'Power entry', tuple(parts))
 
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting)
 SECTIONS = {1: ('1', '2', '3'), 2: ('7', '6', '5'), 3: ('8', '9', '10'), 4: ('14', '13', '12')}
 
 
-def _buffer() -> Sheet:
+def _buffer(name: str, jacks: bool) -> Sheet:
+    """jacks: with the four jacks on the same board, or with their signals as ports."""
     def section(unit, column, row, out, inv, non):
         o, i, p = SECTIONS[unit]
         return _part('opamp', 1, column, row, {o: out, i: inv, p: non}, 'three output drivers', unit)
     parts = [
-        _part('jack', 1, 0, 0, {'T': 'IN_TIP', 'S': GND, 'TN': 'IN_SW'}, 'IN'),
+        *([_part('jack', 1, 0, 0, {'T': 'IN_TIP', 'S': GND, 'TN': 'IN_SW'}, 'IN')] if jacks else []),
         _part('1M', 1, 1, 0, {'1': 'IN_TIP', '2': GND}, 'input load, on the jack side'),
         _part('4.7k', 2, 2, 0, {'1': 'IN_TIP', '2': 'BUF'}, 'input series'),
         _part('clamp', 1, 3, 0, {'1': VEE, '2': VCC, '3': 'BUF'}, 'input clamp to the rails'),
@@ -79,12 +91,37 @@ def _buffer() -> Sheet:
             _part('comp', n, 1, n, {'1': drive, '2': sense}, f'OUT {n} loop compensation'),
             _part('1k', 2 + n, 2, n, {'1': drive, '2': out}, f'OUT {n} short protection'),
             _part('10k', 5 + n, 3, n, {'1': out, '2': sense}, f'OUT {n} feedback from the jack'),
-            _part('jack', 1 + n, 4.5, n, {'T': out, 'S': GND, 'TN': None}, f'OUT {n}'),
+            *([_part('jack', 1 + n, 4.5, n, {'T': out, 'S': GND, 'TN': None}, f'OUT {n}')] if jacks else []),
         ]
-    return Sheet('buffer3', 'One input, three buffered outputs', tuple(parts), ('IN_TIP', 'IN_SW'))
+    ports = ('IN_TIP', 'IN_SW') if jacks else ('IN_TIP', *(f'OUT{n}' for n in range(1, OUTPUTS + 1)))
+    return Sheet(name, 'One input, three buffered outputs', tuple(parts), ports)
 
 
-SHEETS = (_power(), _buffer())
+# Board-to-board connectors of the 3U: the nets of pins 1, 2 and 3. Pin 2 is the tip of the jack that the plug sits behind.
+CONNECTORS = {
+    'P1': ('OUT_A1', 'IN_A', GND),
+    'P2': ('OUT_A3', 'OUT_A2', GND),
+    'P3': ('OUT_B1', 'IN_B', GND),
+    'P4': ('OUT_B2', 'OUT_B3', GND),
+}
+SIGNALS = tuple(f'{kind}_{group}{n}' for group in 'AB' for kind, n in (('IN', ''), ('OUT', 1), ('OUT', 2), ('OUT', 3)))
+
+
+def _connectors(kind: str, column: float, role: str) -> list[Part]:
+    return [_part(kind, i + 1, column, i, {str(n + 1): net for n, net in enumerate(nets)}, role) for i, nets in enumerate(CONNECTORS.values())]
+
+
+def _front() -> Sheet:
+    """The jacks of both groups. An unpatched B input follows the A input."""
+    parts = [_part('jack', i + 1, i // 4 * 1.5, i % 4, {'T': net, 'S': GND, 'TN': {'IN_A': GND, 'IN_B': 'IN_A'}.get(net)}, net.replace('_', ' '))
+             for i, net in enumerate(SIGNALS)]
+    parts += _connectors('plug', 3, 'to the core board')
+    parts += [_part('spacer', n, 4.5, n - 1, {'1': GND}, 'soldered here, an M3 screw holds the core board') for n in (1, 2)]
+    return Sheet('front', 'Jacks', tuple(parts))
+
+
+SHEETS = (_power('power', 'header'), _buffer('buffer3', True), _power('power-box', 'box'), _buffer('buffer3-core', False), _front(),
+          Sheet('sockets', 'Connectors to the front board', tuple(_connectors('socket', 0, 'to the front board')), SIGNALS))
 _COUNT = {'J': 4, 'U': 1, 'R': 8, 'C': 5, 'D': 1}      # parts of one group
 _AFTER_POWER = {'C': 2, 'D': 2}                         # numbers taken by the power sheet
 
@@ -95,12 +132,27 @@ def _group(index: int, switch: str, tip: str | None = None) -> Instance:
                     {'IN_TIP': tip, 'IN_SW': switch})
 
 
+def _core_group(index: int) -> Instance:
+    name = 'AB'[index]
+    return Instance('buffer3-core', name, _group(index, GND).first, {'IN_TIP': f'IN_{name}', **{f'OUT{n}': f'OUT_{name}{n}' for n in range(1, OUTPUTS + 1)}})
+
+
 POWER = Instance('power', 'PWR', {}, {})
+FRONT, CORE = 'tzdm-b-mult-3u', 'tzdm-b-mult-3u-core'
 VARIANTS = {
     'tzdm-b-mult-1u': ('tzdm-b-mult-1u: 1 in, 3 out', (POWER, _group(0, GND))),
-    # An unpatched B input follows the A input.
-    'tzdm-b-mult-3u': ('tzdm-b-mult-3u: 2 x (1 in, 3 out)', (POWER, _group(0, GND, 'IN_A'), _group(1, 'IN_A'))),
+    FRONT: ('tzdm-b-mult-3u: 2 x (1 in, 3 out), front board', (Instance('front', 'FRONT', {}, {}),)),
+    CORE: ('tzdm-b-mult-3u-core: 2 x (1 in, 3 out), core board', (
+        Instance('power-box', 'PWR', {'P': len(CONNECTORS)}, {}), _core_group(0), _core_group(1),
+        Instance('sockets', 'FROM_FRONT', {}, {s: s for s in SIGNALS}))),
 }
+MODULES = {'tzdm-b-mult-1u': ('tzdm-b-mult-1u',), FRONT: (FRONT, CORE)}     # module: its boards
+MODULE = {board: module for module, boards in MODULES.items() for board in boards}
+
+
+def on_front(variant: str, footprint: str) -> bool:
+    """Side of a part. Front faces the panel: jacks there, all else on the rear. On the core board only the power header is on the rear."""
+    return footprint != BOX_FP if variant == CORE else footprint == JACK_FP
 
 
 def placed(variant: str) -> dict[str, dict]:
@@ -113,9 +165,9 @@ def placed(variant: str) -> dict[str, dict]:
     return out
 
 
-def groups(variant: str) -> dict[str, list[str]]:
+def groups(module: str) -> dict[str, list[str]]:
     """Group name to its jack references: the input, then the three outputs."""
-    return {i.name: [f'J{n + i.first["J"]}' for n in range(1, OUTPUTS + 2)] for i in VARIANTS[variant][1] if i.sheet == 'buffer3'}
+    return {name: [f'J{4 * i + n}' for n in range(1, OUTPUTS + 2)] for i, name in enumerate('AB'[:len(MODULES[module])])}
 
 
 def nets(variant: str) -> dict[tuple[str, str], str | None]:

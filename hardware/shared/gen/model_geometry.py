@@ -77,6 +77,52 @@ HEADER_DOCS = {
     'src-pz254v-12-10p-drawing': '8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01',
     'src-61201023021-ds': '261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde'}
 
+# Parts of the two-board 3U. The values of the shrouded header are those of tzdm-osc (geom-idc2-54-01-05pzs).
+D, S, T = 'dimensioned', 'scaled', 'trial'
+STACK_PARAMS = {
+    'box': {
+        'length': (20.3, D, 'B + 7.6 = 20.30 +/-0.3'), 'width': (8.9, D, 'top view, 8.90 +/-0.15'), 'body_depth': (8.9, D, 'front view, 8.90 +/-0.15'),
+        'cavity': (6.5, D, 'front view, 6.50 from the rim to the floor'), 'terminal_len': (3.2, D, 'front view, 3.20 +/-0.25'),
+        'socket_length': (17.38, D, 'Wurth Open view L +/-0.15'), 'socket_width': (6.0, D, 'Wurth bottom view 6.0 body width'),
+        'socket_h': (15.7, S, 'Wurth Close view: body 6.9 plus strain relief 8.8 from the line work; hold +/-0.9'),
+        'bend': (10.0, T, 'UNSOURCED, project trial cable bend above the strain relief (12 worst)'),
+    },
+    'plug': {
+        'length': (7.62, D, 'table, B = 7.62 at 3 pins, +0.1/-0.5'), 'width': (2.5, D, 'side view, 2.50'), 'insulator': (2.5, D, 'front view, 2.50'),
+        'top': (3.2, D, 'side view, 3.20 +/-0.2 from the underside of the feet to the top of the insulator'), 'pin_above': (6.0, D, 'side view, 6.00 +/-0.2 above the insulator'), 'contact': (0.64, D, '0.64 SQ'), 'lead_span': (5.0, D, 'side view, 5.00 +/-0.25 over the feet'),
+    },
+    'socket': {
+        'length': (8.12, D, 'table, 8.12 +/-0.40 at 3 pins'), 'width': (2.5, D, 'top view, 2.50'), 'body_depth': (8.5, D, 'side view, 8.50 +/-0.15'),
+        'terminal_len': (3.2, D, 'side view, 3.20 +/-0.20'),
+    },
+    'spacer': {
+        'length': (12.0, D, 'drawing, 12.00 +/-0.13'), 'body_d': (5.56, D, 'drawing, 5.56 +/-0.13'), 'boss_d': (4.09, D, 'drawing, 4.09 +0/-0.15'),
+        'boss_h': (1.53, D, 'drawing, 1.53 +0/-0.15'), 'hole_in_sheet': (4.22, D, 'family table row M3, 4.22 +0.08'), 'min_land_d': (6.2, D, 'family table row M3, minimum solder pad 6.2'),
+        'thread_depth': (7.0, D, 'drawing, thread depth 7.00 minimum'),
+        'hole_d': (3.4, T, 'project clearance hole for M3 in the core board'), 'head_d': (5.6, T, 'UNSOURCED, project trial M3 pan head'),
+        'head_h': (2.4, T, 'UNSOURCED, project trial M3 pan head'), 'screw': (6.0, T, 'project choice, M3 x 6'),
+    },
+}
+SP = {kind: {k: v[0] for k, v in values.items()} for kind, values in STACK_PARAMS.items()}
+STACK_KIND = {spec.BOX_FP: 'box', spec.PLUG_FP: 'plug', spec.SOCKET_FP: 'socket', spec.SPACER_FP: 'spacer'}
+# kind: (asset, record, maker, MPN, [(source, hash, document)], open physical checks)
+WURTH = ('src-61201023021-ds', HEADER_DOCS['src-61201023021-ds'], 'Wurth Elektronik 61201023021 rev 001.001, page 1/6: a fit reference, not a fitted part')
+STACK_MODELS = {
+    'box': ('geom-idc2-54-01-05pzs', 'rec-idc2-54-01-05pzs', 'XUNPU', 'IDC2.54-01-05PZS',
+            [('src-idc2-54-01-05pzs-drawing', '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60', 'XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1'), WURTH],
+            ['side of the key slot against pin 1', 'height of a mated cable']),
+    'plug': ('geom-hx-pz2-54-1x3p-tp', 'rec-hx-pz2-54-1x3p-tp-yq', 'hanxia', 'HX PZ2.54-1x3P TP-YQ',
+             [('src-hx-pz2-54-1x3p-tp-yq-drawing', 'bcb55b093f592e5105617553f96cd4e70e9b2b408439eba11a2b0054e0ab13b5', 'hanxia drawing HX PZ2.54-1xNP TP rev A, type A (LCSC mirror)')],
+             ['which way the foot of pin 1 points on a real part', 'height after soldering', 'mated height with the socket']),
+    'socket': ('geom-pm254v-11-03-h85', 'rec-pm254v-11-03-h85', 'XFCN', 'PM254V-11-03-H85',
+               [('src-pm254v-11-03-h85-drawing', '3b351a2a70788c1de2a45cf47a399dc79d186bc231e7d38c097aee7055221c51', 'XFCN drawing PM254V-11-XX-H85 rev A1 (LCSC mirror)')],
+               ['mated height with the plug']),
+    'spacer': ('geom-smtso30120ctj-b', 'rec-smtso30120ctj-b', 'Sinhoo', 'SMTSO30120CTJ-B',
+               [('src-smtso30120ctj-b-drawing', '5def6ff313e1821c1bb98cb36dd636ef3aafac5697d26a6b73e075ea3c5b97a2', 'Sinhoo drawing SMTSO30120CTJ-B rev A of 2017-05-25 (LCSC mirror): sheet 1 of 1'),
+                ('src-smtso-family-ds', 'dd78fc3fd046f9baff84c92b1ffc0d4337211abc056d0300a79c88a5f1615a45', 'Sinhoo PCB SMD NUT data sheet (LCSC mirror of SMTSO30110CTJ-B): page 2, row M3x0.5')],
+               ['solder joint on the smaller land of 6.0', 'height after soldering against the connectors', 'screw head']),
+}
+
 # Maximum height above the board, mm, from the data sheet of each fitted part (owner bundles).
 HEIGHTS = {'OPA4197IPWR': 1.20, 'BAV199-7-F': 1.12, 'SS14-E3/61T': 2.44, '1206L016WR': 1.45, 'RC0603FR-071ML': 0.55,
            'RC0603FR-074K7L': 0.55, 'RC0603FR-0710KL': 0.55, 'RC1206FR-071KL': 0.70, 'CL10C102JB8NNNC': 0.95,
@@ -162,6 +208,44 @@ def header_features() -> list[dict]:
     return out
 
 
+def stack_features(footprint: str) -> list[dict]:
+    """Shrouded header with its mated cable, board plug, board socket and spacer in their footprint frames."""
+    kind = STACK_KIND[footprint]
+    p, lib = SP[kind], pads(footprint)
+    xs, ys = zip(*(pad['at'] for pad in lib.values()))
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    box = lambda w, l, x=cx, y=cy: ('rect', x - w / 2, y - l / 2, x + w / 2, y + l / 2)
+    f = lambda name, shape, a, b, fid='derived', **more: dict(name=name, shape=shape, h=(a, b), fid=fid, **more)
+    # A terminal that fits cannot be larger than its hole, so the envelope is the drill.
+    tails = lambda: [f(f'terminal-{n}', ('circle', *pad['at'], pad['drill']), -p['terminal_len'], 0.0, 'envelope') for n, pad in lib.items()]
+    if kind == 'box':
+        floor, cable = p['body_depth'] - p['cavity'], box(p['socket_width'], p['socket_length'])
+        return [f('insulator', box(p['width'], p['length']), 0.0, p['body_depth']),
+                f('idc-socket', cable, floor, floor + p['socket_h'], 'envelope', group='harness'),
+                f('cable-bend', cable, floor + p['socket_h'], floor + p['socket_h'] + p['bend'], 'envelope', group='harness'), *tails()]
+    if kind == 'plug':
+        seat, c = p['top'], p['contact']
+        return [f('insulator', box(p['length'], p['width'], 0.0, 0.0), seat - p['insulator'], seat),
+                *(f(f'foot-{n}', box(c, p['lead_span'] / 2, pad['at'][0], math.copysign(p['lead_span'] / 4, pad['at'][1])), 0.0, c) for n, pad in lib.items()),
+                *(f(f'pin-{n}', box(c, c, pad['at'][0], 0.0), seat, seat + p['pin_above'], group='mate') for n, pad in lib.items())]
+    if kind == 'socket':
+        return [f('insulator', box(p['length'], p['width']), 0.0, p['body_depth']), *tails()]
+    return [f('spacer', ('circle', 0.0, 0.0, p['body_d']), 0.0, p['length']), f('boss', ('circle', 0.0, 0.0, p['boss_d']), -p['boss_h'], 0.0)]
+
+
+def stack_screws(places: dict[str, tuple[float, float]], board_t: float, gap: float) -> list[dict]:
+    """Trial M3 screws from the rear of the core board into the spacers, in the frame of the board that carries the spacers."""
+    rear, p = -2 * board_t - gap, SP['spacer']
+    return [f for ref, (x, y) in places.items() for f in (
+        dict(ref=ref, name='head', fid='envelope', group='hardware', shape=('circle', x, y, p['head_d']), z=(rear - p['head_h'], rear)),
+        dict(ref=ref, name='shank', fid='envelope', group='hardware', shape=('circle', x, y, 3.0), z=(rear, rear + p['screw'])))]
+
+
+def lifted(features: list[dict], dz: float, prefix: str = '', group: str | None = None) -> list[dict]:
+    """Features of a second board in the frame of the first: dz higher, with prefixed references and one group for its parts."""
+    return [dict(f, ref=prefix + f['ref'], z=(f['z'][0] + dz, f['z'][1] + dz), group=group if group and f['group'] in ('front', 'rear') else f['group']) for f in features]
+
+
 def placed_features(part: dict, board_t: float, panel_t: float | None = None) -> list[dict]:
     """Features of one entry of exports.parts() in board coordinates: name, shape, z range, group, fid.
 
@@ -172,6 +256,8 @@ def placed_features(part: dict, board_t: float, panel_t: float | None = None) ->
         local = features() + ([dict(f, group='hardware') for f in hardware(panel_t)] if panel_t is not None else [])
     elif part['footprint'] == spec.HEADER_FP:
         local = header_features()
+    elif part['footprint'] in STACK_KIND:
+        local = stack_features(part['footprint'])
     else:
         local = [dict(name='package', shape=courtyard(part['footprint']), h=(0.0, HEIGHTS[mpn]), fid='envelope')]
     out = []
@@ -182,12 +268,14 @@ def placed_features(part: dict, board_t: float, panel_t: float | None = None) ->
     return out
 
 
-def conflicts(features: list[dict], gap: float = 0.0) -> list[str]:
-    """Features of different parts closer than gap in the plane while they overlap in height."""
+def conflicts(features: list[dict], gap: float = 0.0, mated=frozenset()) -> list[str]:
+    """Features of different parts closer than gap in the plane while they overlap in height.
+
+    mated holds pairs of references that are meant to touch."""
     out = []
     for i, a in enumerate(features):
         for b in features[i + 1:]:
-            if a['ref'] != b['ref'] and min(a['z'][1], b['z'][1]) - max(a['z'][0], b['z'][0]) > 1e-6:
+            if a['ref'] != b['ref'] and frozenset((a['ref'], b['ref'])) not in mated and min(a['z'][1], b['z'][1]) - max(a['z'][0], b['z'][0]) > 1e-6:
                 space = clearance(a['shape'], b['shape'])
                 if space < gap - 1e-6:
                     out.append(f'{a["ref"]} {a["name"]} to {b["ref"]} {b["name"]}: {space:.3f} mm, needs {gap:.3f}')
@@ -246,7 +334,7 @@ def clearance(a, b) -> float:
 # --- meshes ---------------------------------------------------------------------------------------------------
 
 COLOURS = {'body': (52, 52, 56), 'collar': (188, 190, 194), 'thread': (188, 190, 194), 'sleeve': (188, 190, 194),
-           'washer': (150, 152, 156), 'nut': (150, 152, 156), 'insulator': (30, 30, 32), 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
+           'washer': (150, 152, 156), 'nut': (150, 152, 156), 'spacer': (188, 190, 194), 'boss': (188, 190, 194), 'screw': (150, 152, 156), 'insulator': (30, 30, 32), 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 
 
@@ -297,18 +385,20 @@ def prism(shape, y0: float, y1: float, colour):
 
 
 def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float,
-              limit=5_000_000, nuts: dict[str, tuple] | None = None) -> None:
+              limit=5_000_000, nuts: dict[str, tuple] | None = None, core: dict | None = None) -> None:
     """Board, panel, parts, trial hardware and power cable in one GLB. parts: exports.parts(board); board and panel
     files must share their coordinates. Frame: metres, x right, y out of the board front, z = KiCad y.
     Part nodes are named REF~feature~group~fidelity.
 
-    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference."""
+    panel: meshes in this frame, or the file of a bare panel. nuts: colours of the dress nuts by reference.
+    core: the board behind the first one, as dict(board, parts, drop, extra): its file, its parts, how much lower its front face
+    lies, and more features in the frame of the first board. Its nodes are named core.REF and core."""
     import numpy as np
     import trimesh
     scene = trimesh.Scene()
     front = FRONT_Z
     with tempfile.TemporaryDirectory() as d:
-        for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + front)):
+        for name, pcb, lift in (('board', board, 0.0), ('panel', panel, board_t + front), *([('core', core['board'], -core['drop'])] if core else [])):
             if isinstance(pcb, list):        # metal and print of the finished panel, from hardware/shared/panel
                 for mesh in pcb:
                     scene.add_geometry(mesh, geom_name=name)
@@ -319,22 +409,36 @@ def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict]
             for mesh in trimesh.load(str(glb), force='scene').dump():
                 mesh.apply_translation([0, lift / 1000, 0])
                 scene.add_geometry(mesh, geom_name=name)
-    for ref, part in sorted(parts.items()):
-        solids = placed_features(part, board_t, panel_t)
-        for f in solids:
-            if f['name'] == 'package':
-                continue
-            mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], ((nuts or {}).get(f['ref']) if f['name'] == 'nut' else None) or COLOURS.get(f['name'].split('-')[0], TERMINAL))
-            name = f'{ref}~{f["name"]}~{f["group"]}~{f["fid"]}'
-            scene.add_geometry(mesh, geom_name=name, node_name=name)
+    def add(ref, part, drop, prefix, group):
+        for f in lifted(placed_features(part, board_t, None if prefix else panel_t), -drop, prefix, group):
+            if f['name'] != 'package':
+                solid(f)
         model = PACKAGES / f'{part["footprint"]}.glb'
         if model.exists():
             mesh = trimesh.load(str(model), force='scene').dump(concatenate=True)
             v = np.array(mesh.vertices)          # mm: x, height, KiCad y
             px, pz = xform(v[:, 0], v[:, 2], part['x'], part['y'], part['rot'], part['rear'])
-            mesh.vertices = np.column_stack([px, -v[:, 1] if part['rear'] else board_t + v[:, 1], pz]) / 1000
-            name = f'{ref}~package~{"rear" if part["rear"] else "front"}~family'
+            mesh.vertices = np.column_stack([px, (-v[:, 1] if part['rear'] else board_t + v[:, 1]) - drop, pz]) / 1000
+            name = f'{prefix}{ref}~package~{group or ("rear" if part["rear"] else "front")}~family'
             scene.add_geometry(mesh, geom_name=name, node_name=name)
+
+    def solid(f):
+        mesh = prism(f['shape'], board_t + f['z'][0], board_t + f['z'][1], ((nuts or {}).get(f['ref']) if f['name'] == 'nut' else None) or COLOURS.get(f['name'].split('-')[0], TERMINAL))
+        name = f'{f["ref"]}~{f["name"]}~{f["group"]}~{f["fid"]}'
+        scene.add_geometry(mesh, geom_name=name, node_name=name)
+
+    for ref, part in sorted(parts.items()):
+        add(ref, part, 0.0, '', None)
+    if core:
+        for ref, part in sorted(core['parts'].items()):
+            add(ref, part, core['drop'], 'core.', 'core')
+        plate = np.array([mesh.bounds for name, mesh in scene.geometry.items() if re.fullmatch(r'core(_\d+)?', name)]) * 1000
+        (x0, _, y0), (x1, _, y1) = plate[:, 0].min(axis=0), plate[:, 1].max(axis=0)
+        for f in core['extra']:
+            _, x, y, _ = f['shape']
+            if not (x0 < x < x1 and y0 < y < y1):
+                raise SystemExit(f'{out}: {f["ref"]} at {x:.1f}, {y:.1f} is not on the core board')
+            solid(f)
     data = scene.export(file_type='glb')
     data = re.sub(rb'"generated_at":"[^"]*"', lambda m: re.sub(rb'\d', b'0', m[0]), data)
     if len(data) >= limit:
@@ -414,13 +518,43 @@ def header_receipt() -> dict:
     }
 
 
+def stack_receipt(kind: str) -> dict:
+    asset, record, maker, mpn, sources, remaining = STACK_MODELS[kind]
+    footprint = next(f for f, k in STACK_KIND.items() if k == kind)
+    digest = lambda b: hashlib.sha256(b).hexdigest()
+    path = f'hardware/shared/lib/{spec.LIB}.pretty/{footprint}.kicad_mod'
+    open_values = [k for k, v in STACK_PARAMS[kind].items() if v[1] != D]
+    return {
+        'receipt_version': 1,
+        'identity': {'asset_id': asset, 'record_id': record, 'manufacturer': maker, 'mpn': mpn, 'package': footprint,
+                     'variant_notes': 'Parametric geometry for fit checks and views; not vendor CAD'},
+        'acquisition': {'provider': 'project-generated (hardware/shared/gen/model_geometry.py)', 'library_release_tag': None,
+                        'source_url': None, 'acquired_on': None, 'original_filenames': [], 'sha256': {}},
+        'representation': {'files': [], 'formats': ['features written into the 3U assembly GLB'],
+                           'units': 'mm (footprint frame: x right, y down; h above the mounting face)', 'original_paths': []},
+        'fidelity': {'class': 'derived',
+                     'reason': 'Primitives from the dimensions under derivation.parameters. Features marked envelope are labelled bounding volumes. '
+                               f'Not printed on a drawing: {", ".join(open_values) or "none"}.',
+                     'evidence': [doc for _, _, doc in sources]},
+        'derivation': {'derived': True, 'input_sha256': {**{s: h for s, h, _ in sources}, path: digest((ROOT / path).read_bytes())},
+                       'tool': 'hardware/shared/gen/model_geometry.py', 'tool_version': 'committed with this receipt',
+                       'parameters': {k: {'value': v[0], 'status': v[1], 'locator': v[2]} for k, v in STACK_PARAMS[kind].items()},
+                       'output_sha256': {'features (canonical JSON)': digest(json.dumps(stack_features(footprint), sort_keys=True).encode())}},
+        'cad_use': {'symbol': None, 'footprint': f'{spec.LIB}:{footprint}', 'model_path': None,
+                    'transform': {'offset': ['0', '0', '0'], 'rotation': ['0', '0', '0'], 'scale': ['1', '1', '1']},
+                    'seating_plane': 'h = 0 is the face of the board that the body sits on'},
+        'checks': {'performed': ['drawing dimensions against the parameters', 'pad positions against the footprint'], 'remaining_physical_checks': remaining},
+        'publication': {'preview_selected': False, 'download_published': False, 'permitted_scope': 'project-authored geometry; no vendor file copied'},
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--receipt', action='store_true', required=True)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     stale = 0
-    for data in (receipt(), header_receipt()):
+    for data in (receipt(), header_receipt(), *map(stack_receipt, STACK_KIND.values())):
         path = RECEIPTS / f'{data["identity"]["asset_id"]}.receipt.json'
         text = json.dumps(data, indent=2) + '\n'
         if not a.check:

@@ -14,15 +14,15 @@ The digital design of both variants is complete. **Physical hold:** nothing is o
 
 | | [tzdm-b-mult-1u](/docs/project/tzdm-b-mult-1u/) | [tzdm-b-mult-3u](/docs/project/tzdm-b-mult-3u/) |
 | --- | --- | --- |
-| Format and width | Intellijel 1U, 6HP | Eurorack 3U, 3HP |
+| Format and width | Intellijel 1U, 6HP | Eurorack 3U, 2HP |
 | Group A | IN J1, OUT J2 to J4 | IN J1, OUT J2 to J4 |
 | Group B | none | IN J5, OUT J6 to J8. With nothing in IN B, it copies IN A |
-| Panel | 30.00 × 39.65 mm | 14.90 × 128.50 mm |
-| Board | 29.8 × 21.6 mm, 2 layers | 14.5 × 109.8 mm, 2 layers |
-| Depth behind the panel, with a power cable | About 40 mm | About 40 mm |
-| Power | 10-pin Eurorack header, ±12 V | the same |
+| Panel | 30.00 × 39.65 mm | 9.80 × 128.50 mm |
+| Board | One, 29.8 × 21.6 mm, 2 layers | Two behind each other, 9.4 × 109.8 mm, 2 layers |
+| Depth behind the panel, with a power cable | About 40 mm | About 53 mm |
+| Power | 10-pin Eurorack header, ±12 V | the same, with a shroud |
 | Current per rail, no load, maximum | 6 mA | 12 mA |
-| Parts | [26](/docs/project/tzdm-b-mult-1u/bom/) | [45](/docs/project/tzdm-b-mult-3u/bom/) |
+| Parts | [26](/docs/project/tzdm-b-mult-1u/bom/) | [14](/docs/project/tzdm-b-mult-3u/bom/) on the front board, [41](/docs/project/tzdm-b-mult-3u/core-bom/) on the core board |
 
 ## Take the buffered module for pitch CV, the passive one for the rest
 
@@ -35,12 +35,10 @@ The digital design of both variants is complete. **Physical hold:** nothing is o
 
 A 1 kΩ source that feeds three 100 kΩ inputs through a passive multiple loses 2.9 %. Through this module it loses 0.1 % ([worked numbers](/docs/architecture/#what-the-numbers-mean-for-pitch-cv)).
 
-## Each variant is one HP wider than its passive counterpart
+## The 3U is as narrow as a module with this jack can be
 
-The power header is soldered on the jack side, so it needs a free strip 4.24 mm wide beside the jack bodies.
-
-- **1U at 6HP:** with the jack pattern of the passive module, 5HP is too narrow even without any clearance ([width study](https://github.com/Takazudo/tzdm-b-mult/blob/main/hardware/tzdm-b-mult-1u/cad/width_study.py)).
-- **3U at 3HP:** 2HP is 4.64 mm short ([width study](https://github.com/Takazudo/tzdm-b-mult/blob/main/hardware/tzdm-b-mult-3u/cad/width-study.md)).
+- **3U at 2HP:** eight jacks fill the front of a 2HP board, so the circuit and the power header sit on a second board 12 mm behind it. The module is therefore about 13 mm deeper than with one board, and 1HP narrower ([how the stack works](/docs/project/tzdm-b-mult-3u/#two-boards-one-behind-the-other)).
+- **1U at 6HP:** one board. The power header is soldered on the jack side and needs a free strip 4.24 mm wide beside the jack bodies. With the jack pattern of the passive module, 5HP is too narrow even without any clearance ([width study](https://github.com/Takazudo/tzdm-b-mult/blob/main/hardware/tzdm-b-mult-1u/cad/width_study.py)).
 
 Both results are calculated from drawings. They do not prove that real parts fit.
 

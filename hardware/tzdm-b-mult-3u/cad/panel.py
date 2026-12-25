@@ -4,10 +4,10 @@ from __future__ import annotations
 import layout as L
 import panel_art as A
 
-LANE = 12.6                                 # from the input down to its three outputs, right of the jacks
-Y = {r: y for r, (_, y, _) in L.JACKS.items()}
 INPUTS = {refs[0]: f'IN {group}' for group, refs in L.GROUPS.items()}
+# IN A stands between the logo and the washer of J1, 0.25 from the washer, so both inputs have smaller names than the outputs.
 PANEL = A.Panel(
     'b-mult', L.PANEL_W, L.PANEL_H,
-    [A.Part(r, 'in' if r in INPUTS else 'out', x, y, INPUTS.get(r, 'OUT'), L.JACK_BORE_D) for r, (x, y, _) in L.JACKS.items()],
-    [path for a, b, c, d in L.GROUPS.values() for path in ([a, (LANE, Y[a]), (LANE, Y[d]), d], [(LANE, Y[b]), b], [(LANE, Y[c]), c])])
+    [A.Part(r, 'in', x, y, INPUTS[r], L.JACK_BORE_D, dy=-5.45 if r == 'J1' else None, size=2.0) if r in INPUTS else A.Part(r, 'out', x, y, 'OUT', L.JACK_BORE_D)
+     for r, (x, y, _) in L.JACKS.items()],
+    [list(refs) for refs in L.GROUPS.values()])     # from the input down through its three outputs; 2HP has no room for a line beside the jacks

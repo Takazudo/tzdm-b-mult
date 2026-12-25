@@ -1,20 +1,23 @@
 ---
 title: "tzdm-b-mult-3u"
-description: "Eurorack 3U, 3HP buffered multiple with two groups of 1 input and 3 outputs: size, layout, nets, power cable, checks and holds."
+description: "Eurorack 3U, 2HP buffered multiple on two stacked boards, with two groups of 1 input and 3 outputs: size, layout, connectors, assembly, checks and holds."
 sidebar_position: 4
 ---
 
 Eurorack 3U buffered multiple with two groups. Each group copies one input to three outputs. With nothing in IN B, group B copies IN A, so one source reaches six outputs. **Physical hold:** nothing is ordered, built or measured.
 
-## It fits 3HP on a two-layer board
+## It fits 2HP with two boards
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), 1.5 mm black anodised aluminium, white print |
-| Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 45: 8 jacks on the front, the header and 36 surface-mount parts on the rear |
-| Depth behind the panel | 29.8 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
+| Panel | 9.80 × 128.50 mm (2HP), 1.5 mm black anodised aluminium, white print |
+| Boards | Two, 9.4 × 109.8 mm, 2 layers, 1.6 mm, 12 mm apart |
+| Front board | [14 parts](/docs/project/tzdm-b-mult-3u/bom/): 8 jacks on the front, 4 plugs and 2 spacers on the rear |
+| Core board | [41 parts](/docs/project/tzdm-b-mult-3u/core-bom/): the circuit and 4 sockets toward the front, the shrouded power header on the rear |
+| Depth behind the panel | 43.3 mm to the top of the plugged cable socket, about 53 mm with a cable bend |
 | Fixing | Two slots for M3, 5.2 × 3.2 mm: top right and bottom left, by the [rule for all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes) |
+
+**Check the depth of your case.** 53 mm is more than a skiff offers.
 
 From top to bottom:
 
@@ -25,15 +28,25 @@ From top to bottom:
 | J3 | OUT 2 | J7 | OUT 2 |
 | J4 | OUT 3 | J8 | OUT 3 |
 
-![Front and rear views of the 3U board with group A on the upper four jacks and group B on the lower four](/img/tzdm-b-mult-3u/layout.svg)
+## Two boards, one behind the other
 
-The jacks stand in one column near the left edge, 13.68 mm apart. The panel strip on their right is free. The panel names inputs and outputs, and its lines join each input to its three outputs. The board names every jack on its rear side.
+Eight jacks fill the front of a 2HP board, and the pins of a power header would come out among them. So the front board carries only the jacks, and the core board behind it carries everything else.
 
-[Parts list](/docs/project/tzdm-b-mult-3u/bom/)
+| Part | Number | What it does |
+| --- | --- | --- |
+| Plug and socket with 3 pins, P1 to P4 | 4 pairs | Carry the 8 jack signals and ground. They stand behind J1, J3, J5 and J8 |
+| Spacer M3 × 12 mm, M1 and M2 | 2 | Soldered behind J2 and J6 by the assembly house. They hold the core board |
+| Screw M3 × 6 mm | 2 | Fitted by hand from the rear |
+
+The plugs and spacers are surface-mounted, so nothing of them reaches the jacks in front.
+
+![Front and rear views of the front board: eight jacks on the front, four plugs and two spacers on the rear](/img/tzdm-b-mult-3u/layout.svg)
+
+![Front and rear views of the core board: the circuit and four sockets on the front, the shrouded power header on the rear](/img/tzdm-b-mult-3u/core-layout.svg)
 
 ## Black panel with white print
 
-<img src="/img/tzdm-b-mult-3u/panel.svg" alt="Front panel of tzdm-b-mult-3u: white lines run round the parts and along the signal path on black metal" width="74" height="642" style={{ "max-width": "100%", height: "auto" }} />
+<img src="/img/tzdm-b-mult-3u/panel.svg" alt="Front panel of tzdm-b-mult-3u: white lines run round the parts and along the signal path on black metal" width="49" height="642" style={{ "max-width": "100%", height: "auto" }} />
 
 The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-b-mult/tree/main/hardware/tzdm-b-mult-3u). **No panel has been made.**
 
@@ -41,86 +54,93 @@ The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/a
 
 <iframe src="/viewer/tzdm-b-mult-3u/" title="tzdm-b-mult-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The model shows the drawn board, panel and parts, and on request the plugged power cable. It is not proof that they fit.
+The model shows both boards, the panel and the parts, and on request the plugged power cable. "Exploded" pulls the boards apart. It is not proof that they fit.
 
-## One switch contact is the only signal link between the groups
+## Ground is in every connector
 
-| Net | Pins |
-| --- | --- |
-| `/IN_A` | J1.T, R1.1, R2.1, **J5.TN** |
-| `/B/IN_TIP` | J5.T, R9.1, R10.1 |
-| `/A/BUF` | R2.2, D3.3, U1.3, U1.5, U1.10 |
-| `/B/BUF` | R10.2, D4.3, U2.3, U2.5, U2.10 |
-| `/A/OUT1`, `/A/OUT2`, `/A/OUT3` | J2.T, J3.T, J4.T, each with its 1 kΩ and 10 kΩ resistor |
-| `/B/OUT1`, `/B/OUT2`, `/B/OUT3` | J6.T, J7.T, J8.T, each with its 1 kΩ and 10 kΩ resistor |
-| `/PWR/NEG_RAW` | P1.1, P1.2, D2.1 |
-| `/PWR/POS_RAW` | P1.9, P1.10, D1.2 |
-| `VCC`, `VEE` | Both amplifiers and both input clamps |
-| `GND` | All sleeves, J1.TN, P1.3 to P1.8 |
-| none | TN of J2, J3, J4, J6, J7 and J8 |
-
-The [architecture](/docs/architecture/) page explains the circuit.
-
-## Use a power cable whose key faces the jacks
-
-The header stands on the rear, on the right as seen from the front. Pin 1 and the red stripe are at the **bottom**, marked `-12 V` and `RED STRIPE`.
-
-| Key of the cable socket | Space |
-| --- | --- |
-| Toward the jacks, on the pin 1 side: **recommended** | Socket and key stay inside the panel width, 0.18 mm from the edge |
-| Away from the jacks | The key stands 0.82 mm past the panel edge and reaches 0.48 mm behind the next panel |
-
-The second case does not touch another tzdm-b-mult-3u, but it can touch a different neighbour. The header has no shroud: read [how to fit the cable](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off) first.
-
-## 2HP is 4.64 mm short, and 4HP is not needed
-
-The header is soldered on the jack side, so it needs 4.24 mm of free width beside the jack bodies.
-
-| Width | Free strip | Left for the header | Shrouded header |
+| Connector | Pin 1 | Pin 2 | Pin 3 |
 | --- | --- | --- | --- |
-| 2HP | none | −4.64 mm | No |
-| **3HP, chosen** | 4.90 mm | +0.66 mm | No, 1.37 mm short |
-| 4HP | 10.00 mm | +5.76 mm | Fits |
+| P1 | OUT A 1 | IN A | GND |
+| P2 | OUT A 3 | OUT A 2 | GND |
+| P3 | OUT B 1 | IN B | GND |
+| P4 | OUT B 2 | OUT B 3 | GND |
 
-Only 4HP would allow a shroud that stops a shifted cable.
+| Net | Front board | Core board |
+| --- | --- | --- |
+| IN A | J1.T, **J5.TN**, P1.2 | P1.2, R1.1, R2.1 |
+| IN B | J5.T, P3.2 | P3.2, R9.1, R10.1 |
+| `/A/BUF` | | R2.2, D3.3, U1.3, U1.5, U1.10 |
+| `/B/BUF` | | R10.2, D4.3, U2.3, U2.5, U2.10 |
+| OUT A 1 to 3 | J2.T, J3.T, J4.T | each with its 1 kΩ and 10 kΩ resistor |
+| OUT B 1 to 3 | J6.T, J7.T, J8.T | each with its 1 kΩ and 10 kΩ resistor |
+| `/PWR/NEG_RAW` | | P5.1, P5.2, D2.1 |
+| `/PWR/POS_RAW` | | P5.9, P5.10, D1.2 |
+| `VCC`, `VEE` | | Both amplifiers and both input clamps |
+| `GND` | All sleeves, J1.TN, the spacers | P5.3 to P5.8 and the ground pour |
+| none | TN of J2, J3, J4, J6, J7 and J8 | |
 
-[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot.
+The switch of J5 is the only signal link between the groups. The [architecture](/docs/architecture/) page explains the circuit.
+
+## The shroud guides the power cable
+
+The header stands on the rear of the core board. Pin 1 and the red stripe are at the **bottom**, marked `-12 V` and `RED STRIPE`. Shroud, socket and cable stay inside the 2HP slot. Read [how to fit the cable](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off) first.
+
+## Put the two boards together
+
+JLCPCB solders both boards. Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). Each board has parts on both sides: the surface-mount side is reflowed first, then jacks, sockets and header are soldered.
+
+1. Look along the boards: every part must lie flat. Correct one that does not.
+2. Hold the core board behind the front board, power header to the rear. Upside down, no plug meets a socket.
+3. Push the four plugs into the four sockets together, until the core board lies on both spacers.
+4. If it stops before that, **do not pull it down with the screws**: a plug and its socket touch. Measure the pair first.
+5. Fit the two M3 × 6 screws by hand. The maker's limit for the spacer is 0.49 N·m. A screw of 10 mm or more would hit the bottom of the thread.
+6. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the front board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+
+## 2HP is the limit for this jack
+
+| Width | One board | Two boards |
+| --- | --- | --- |
+| 2HP, **chosen with two boards** | Only with 7 jacks and no shroud, or 6 jacks | Everything fits, 0.40 mm between a jack body and the panel side |
+| 3HP | Fits without a shroud. This was the first version | |
+| 4HP | Fits with a shroud | |
+
+The panel width of 9.80 mm is that of 2HP in [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
 ## Digital checks pass
 
 | Check | Result |
 | --- | --- |
-| Design rules with schematic parity | 0 violations, 0 unconnected |
-| Copper traced without net names | Each of the 31 nets is one separate piece, and every open switch contact is alone |
-| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Design rules with schematic parity, both boards | 0 violations, 0 unconnected |
+| Copper traced without net names | Each net is one separate piece, and every open switch contact is alone |
+| Rebuild | Boards, panel, drawings, review files, parts lists, placement files and 3D model are identical |
+| Plug and socket pins, pin by pin | In line, and with the same net on both boards |
+| Air between a plug and its socket when the spacers are tight | 0.30 mm; 0.02 mm left when the tolerances are added as a root sum of squares |
+| Pin inside its socket | 5.7 mm |
+| Screw inside its spacer | 4.4 mm of thread, 2.6 mm before the bottom |
+| Spacer or plug body to a jack solder joint | 0.50 mm |
 | Sleeve pad to the next jack body | 0.285 mm, 0.035 mm left after tolerances |
-| Header solder joints to the jack body beside them | 0.30 mm, 0.05 mm left after tolerances |
-| Jack body to the panel side | 0.30 mm, 0.05 mm left after tolerances |
-| Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
-| Rear parts, terminals, socket and key | No collision, also with the same module next door |
-| Tallest rear part | 2.44 mm; the cable socket starts at 2.5 mm, and no part is under it |
-| 100 nF capacitors | 1.8 mm or less from the supply pins |
+| Jack body to the panel side | 0.40 mm, 0.15 mm left after tolerances |
+| Board edge in the 10.16 mm slot | 0.38 mm, 0.08 mm left after tolerances |
+| Parts, terminals, screws, socket and cable | No collision, also with the same module next door |
+| Front board to the parts of the core board | 5.1 mm |
+| 100 nF capacitors | 3.9 mm or less from the supply pins |
 | Thread in front of the nut | 0.7 mm |
-| Ø8 mm plugs | 5.68 mm apart in the column, 7.24 mm to the same module next door |
-| Ø10 mm plugs, reported only | 3.68 mm apart in the column, 5.24 mm to the same module next door |
+| Ø8 mm plugs | 5.68 mm apart in the column, 2.16 mm to the same module next door |
+| Ø10 mm plugs, reported only | 3.68 mm apart in the column, 0.16 mm to the same module next door |
 
-The checks also reject 31 deliberate faults, such as a cut amplifier input, a missing link from A to B or a diode under the cable socket.
-
-## JLCPCB assembles the board, the panel comes last
-
-Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
-1. Look along the board: every front part must lie flat on it. Correct one that does not.
-2. Compare the header with pin 1. Its joints are on the front, partly beside a jack body.
-3. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+The checks also reject deliberate faults, such as a cut amplifier input, a turned header or spacers of 11 mm.
 
 ## Holds
 
 | Hold | Settled by |
 | --- | --- |
+| Height of the mated plug and socket. They come from different makers | Measure one pair before the boards are ordered |
+| Strength of the spacer joints: the land is 6.0 mm, the maker asks for 6.2 mm | Tighten and pull the first soldered spacers |
+| Boards of 9.4 mm width in assembly | Ask whether they must be ordered in a panel |
+| Direction of the staggered feet of the plugs | Compare with the assembly house's preview |
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| 0.035 mm left between a sleeve pad and the next body, and 0.05 mm beside the header | Measure real jack bodies, then fit one board |
-| Stiffness: the board hangs on the jacks near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from the jack column | Plug and unplug the power cable on a real board |
-| Height of the plugged cable and the side of its key | Measure the real cable |
+| 0.035 mm left between a sleeve pad and the next body | Measure real jack bodies, then fit one board |
+| Height of the plugged cable | Measure the real cable |
 | Nut, washer, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Accuracy, stability and supply current | Bench tests, see [verification](/docs/verification/) |

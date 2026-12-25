@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "dd509f2f5a1a166d0414fc0d5d9ae257ca2f2a7a",
+  "commit": "4453426ef4bc17f9bb61516dcf8369328548998b",
   "parts": [
     {
       "manufacturer": "Diodes Incorporated",
@@ -395,6 +395,46 @@
         "ratings": {
           "digest": "d7ef287e0f4bfc0c",
           "conditions": "Series specification list on the XFCN-hosted drawing; no derating curve or per-contact conditions stated, so the 3 A figure is not a board or cable rating"
+        }
+      },
+      "not_copied": []
+    },
+    {
+      "manufacturer": "XUNPU",
+      "mpn": "IDC2.54-01-05PZS",
+      "record": "rec-idc2-54-01-05pzs",
+      "facts": {
+        "body": {
+          "digest": "a86741fae49b2b6d",
+          "conditions": "P/N table row IDC2.54-01-10PZS (10 pins), which the LCSC listing's 05PZS is assumed to be; listing Height Above Board 8.9mm agrees."
+        },
+        "cable": {
+          "digest": "37eb43f68774db0b",
+          "conditions": "Cable socket identity and mated height are not recorded in this repository."
+        },
+        "exact-identity": {
+          "digest": "b1fd9416c5742769",
+          "conditions": "Exact orderable variant needs a manufacturer-hosted document"
+        },
+        "land": {
+          "digest": "9f51719ecfd789dd",
+          "conditions": "Recommended P.C.B layout Ø1.02, PCB tolerance +/-0.05; KiCad stock IDC-Header_2x05_P2.54mm_Vertical pattern, not checked on a board here."
+        },
+        "lcsc-identity": {
+          "digest": "c079c01dd6b42e10",
+          "conditions": ""
+        },
+        "manufacturer": {
+          "digest": "d5ca85cd8f2ec682",
+          "conditions": "Mirror copy only; the drawing does not name this manufacturer or MPN"
+        },
+        "pinout": {
+          "digest": "264e40f2be7c74e3",
+          "conditions": "Stripe-to-pin-1 convention, pin-1 marking and key orientation need a mated check with a real Eurorack cable."
+        },
+        "ratings": {
+          "digest": "515f783c60efb3ff",
+          "conditions": "XunPu family specification list; the LCSC listing adds 250V not on the drawing."
         }
       },
       "not_copied": []

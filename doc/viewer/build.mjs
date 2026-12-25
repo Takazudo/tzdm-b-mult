@@ -4,7 +4,7 @@
 //   node doc/viewer/build.mjs --self-test  prove tampered, stale and unlisted inputs are rejected
 //   node doc/viewer/build.mjs --pin        record the current model and source hashes for review in the diff
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,8 +18,11 @@ const read = (path) => readFileSync(join(ROOT, path));
 const cad = (id) => `hardware/${id}/cad`;
 const model = (id) => `${cad(id)}/assembly/${id}-assembly.glb`;
 const published = (id) => `viewer/${id}/${id}-assembly.glb`;
-const sources = (id) => [`${cad(id)}/${id}.kicad_pcb`, `${cad(id)}/${id}-panel.kicad_pcb`, 'hardware/shared/gen/model_geometry.py'];
+// A stacked variant has its circuit on a second board, whose nodes are named core and core.REF~...
+const stacked = (id) => existsSync(join(ROOT, cad(`${id}-core`)));
+const sources = (id) => [...[id, `${id}-panel`].map((name) => `${cad(id)}/${name}.kicad_pcb`), ...(stacked(id) ? [`${cad(`${id}-core`)}/${id}-core.kicad_pcb`] : []), 'hardware/shared/gen/model_geometry.py'];
 const drawing = (id) => `/img/${id}/layout.svg`;
+const coreDrawing = (id) => `/img/${id}/core-layout.svg`;
 const panel = (id) => `/img/${id}/panel.svg`;
 
 function glbJson(bytes) {
@@ -45,9 +48,10 @@ function layerOf(material) {
 }
 
 // Part nodes are named REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py.
-const PART = /^([A-Z]+\d+)~[A-Za-z0-9-]+~(front|rear|hardware|harness)~(derived|envelope|family)$/;
+const PART = /^(core\.)?([A-Z]+\d+)~[A-Za-z0-9-]+~(front|rear|mate|core|hardware|harness)~(derived|envelope|family)$/;
+const SCREW = /^S\d+$/; // the two screws of a stack are bought with the panel hardware and stand in no board parts list
 
-// node index -> [part, layer]. Every mesh node must be classified, or the build stops.
+// node index -> [part, layer, moves with the core board]. Every mesh node must be classified, or the build stops.
 function classify(json, refs) {
   const nodes = {}, seen = new Set();
   json.nodes.forEach((node, index) => {
@@ -59,14 +63,15 @@ function classify(json, refs) {
     const name = node.name ?? '';
     const part = PART.exec(name);
     if (part) {
-      if (!refs.includes(part[1])) throw new Error(`node "${name}" names a part that is not on the board`);
+      const [, prefix = '', ref, group, fidelity] = part, screw = SCREW.test(ref);
+      if (!screw && !refs.includes(prefix + ref)) throw new Error(`node "${name}" names a part that is not on the board`);
       if (layer !== 'body') throw new Error(`part node "${name}" carries a board material`);
-      seen.add(part[1]);
-      nodes[index] = [part[2], part[3]];
+      seen.add(prefix + ref);
+      nodes[index] = [screw ? 'core' : group === 'mate' ? 'rear' : group, fidelity, Boolean(prefix) || screw];
     } else {
-      const body = /^(board|panel)(_\d+)?$/.exec(name);
+      const body = /^(board|panel|core)(_\d+)?$/.exec(name);
       if (!body || layer === 'body') throw new Error(`unknown node "${name}"`);
-      nodes[index] = [body[1], layer];
+      nodes[index] = [body[1] === 'core' ? 'plate' : body[1], layer, body[1] === 'core'];
     }
   });
   const missing = refs.filter((ref) => !seen.has(ref));
@@ -75,8 +80,8 @@ function classify(json, refs) {
 }
 
 function boardRefs(id, readSource) {
-  const rows = readSource(`${cad(id)}/fab/${id}-bom.csv`).toString('utf8');
-  return [...rows.matchAll(/^"?([A-Z]+\d+(?:,[A-Z]+\d+)*)"?,/gm)].flatMap((m) => m[1].split(','));
+  const list = (board) => [...readSource(`${cad(board)}/fab/${board}-bom.csv`).toString('utf8').matchAll(/^"?([A-Z]+\d+(?:,[A-Z]+\d+)*)"?,/gm)].flatMap((m) => m[1].split(','));
+  return [...list(id), ...(stacked(id) ? list(`${id}-core`).map((ref) => `core.${ref}`) : [])];
 }
 
 function verify(spec, readSource = read) {
@@ -98,8 +103,9 @@ function verify(spec, readSource = read) {
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks', rear: 'Rear parts and power header', hardware: 'Jack nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const STACK_PARTS = { ...PARTS, board: 'Front board', rear: 'Spacers and plugs', plate: 'Core board', core: 'Core parts, power header, sockets and screws' };
 const HIDDEN = new Set(['harness']);
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Jacks and header from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Jacks and connectors from their drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
 function page(spec, variant, nodes) {
   const { id } = variant;
@@ -141,8 +147,8 @@ function page(spec, variant, nodes) {
 <legend class="sr-only">View controls</legend>
 <p class="label">View</p>
 <div class="buttons"><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="back" aria-pressed="false">Back</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="iso" aria-pressed="true">Iso</button><button type="button" id="reset">Reset</button></div>
-<label class="check"><input type="checkbox" id="explode"> Exploded: panel lifted off the jacks</label>
-<fieldset><legend>Parts</legend>${boxes('part', PARTS, 0)}</fieldset>
+<label class="check"><input type="checkbox" id="explode"> Exploded: ${stacked(id) ? 'panel and core board pulled apart' : 'panel lifted off the jacks'}</label>
+<fieldset><legend>Parts</legend>${boxes('part', stacked(id) ? STACK_PARTS : PARTS, 0)}</fieldset>
 <fieldset><legend>Layers</legend>${boxes('layer', LAYERS, 1)}</fieldset>
 </fieldset>
 </aside>
@@ -154,10 +160,10 @@ function page(spec, variant, nodes) {
 <section class="info" aria-labelledby="info-title">
 <h2 id="info-title">What the model shows</h2>
 <ul class="notes">
-<li>The board comes from the KiCad files. Copper under the solder mask is not drawn.</li>
-<li>The panel is 2.0 mm black anodised aluminium with white print, drawn by the same program as its KiCad file. Nut colours: black for inputs, red for outputs.</li>
-<li>Jacks and the power header are built from their manufacturer drawings. They are not vendor CAD, and the jack terminals, nuts, washers and the power cable use trial sizes.</li>
-<li>The other rear parts are generic KiCad package models.</li>
+<li>${stacked(id) ? 'Both boards come' : 'The board comes'} from the KiCad files. Copper under the solder mask is not drawn.</li>
+<li>The panel is 1.5 mm black anodised aluminium with white print, drawn by the same program as its KiCad file. Nut colours: black for inputs, red for outputs.</li>
+<li>Jacks${stacked(id) ? ', spacers, plugs, sockets' : ''} and the power header are built from their manufacturer drawings. They are not vendor CAD, and the jack terminals, nuts, washers${stacked(id) ? ', M3 screws' : ''} and the power cable use trial sizes.</li>
+<li>The other parts are generic KiCad package models.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>
 <details><summary>Model and source hashes (SHA-256)</summary>
@@ -185,6 +191,7 @@ async function build(spec, config) {
     copyFileSync(join(ROOT, model(variant.id)), join(ROOT, 'doc/public', published(variant.id)));
     mkdirSync(join(ROOT, 'doc/public/img', variant.id), { recursive: true });
     copyFileSync(join(ROOT, cad(variant.id), 'drawings', `${variant.id}-assembly.svg`), join(ROOT, 'doc/public', drawing(variant.id)));
+    if (stacked(variant.id)) copyFileSync(join(ROOT, cad(`${variant.id}-core`), 'drawings', `${variant.id}-core-assembly.svg`), join(ROOT, 'doc/public', coreDrawing(variant.id)));
     copyFileSync(join(ROOT, cad(variant.id), 'drawings/panel-front.svg'), join(ROOT, 'doc/public', panel(variant.id)));
     writeFileSync(join(ROOT, OUT, variant.id, 'index.html'), page(spec, variant, config[variant.id].nodes));
   }

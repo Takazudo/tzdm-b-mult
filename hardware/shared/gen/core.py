@@ -188,7 +188,8 @@ def render(sheets: tuple[Sheet, ...], comment: str, library: dict[str, Symbol], 
             root += [f'  (sheet (at {x:g} {y:g}) (size 60.96 25.4)', '    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)',
                      '    (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0))', f'    (uuid {q(sheet_id(pr, inst))})',
                      _prop('Sheetname', inst.name, x, y - 1), _prop('Sheetfile', f'{rel}/{inst.sheet}.kicad_sch', x, y + 26.67)]
-            at = {port: round(y + 7.62 * (i + 1), 4) for i, port in enumerate(ports)}
+            pitch = next(p for p in (7.62, 5.08, 2.54) if p * len(ports) < 25.4)
+            at = {port: round(y + pitch * (i + 1), 4) for i, port in enumerate(ports)}
             root += [f'    (pin {q(port)} passive (at {x:g} {py:g} 180) (uuid {q(uid(f"sheetpin:{pr}:{inst.name}:{port}"))})'
                      ' (effects (font (size 1.27 1.27)) (justify left)))' for port, py in at.items()]
             root += [f'    (instances (project {q(pr)} (path {q("/" + root_ids[pr])} (page {q(n + 2)}))))', '  )']

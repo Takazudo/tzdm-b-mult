@@ -1638,4 +1638,37 @@
       (pin passive line (at 0 -3.81 90) (length 1.27) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
     )
   )
+  (symbol "Conn_01x03"
+    (pin_names (offset 1.016))
+    (exclude_from_sim no) (in_bom yes) (on_board yes)
+    (property "Reference" "P" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Conn_01x03" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Single-row connector, 3 pins" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "Conn_01x03_0_1"
+      (rectangle (start -2.54 3.81) (end 2.54 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "Conn_01x03_1_1"
+      (pin passive line (at -5.08 2.54 0) (length 2.54) (name "Pin_1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 0 0) (length 2.54) (name "Pin_2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 -2.54 0) (length 2.54) (name "Pin_3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Spacer"
+    (pin_names (offset 1.016) (hide yes))
+    (exclude_from_sim yes) (in_bom yes) (on_board yes)
+    (property "Reference" "M" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Spacer" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Threaded spacer that is soldered to the board" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "Spacer_0_1"
+      (circle (center 0 0) (radius 2.54) (stroke (width 0.254) (type default)) (fill (type background)))
+      (circle (center 0 0) (radius 1.27) (stroke (width 0.254) (type default)) (fill (type none)))
+    )
+    (symbol "Spacer_1_1"
+      (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
 )

@@ -878,7 +878,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "P1") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "P1") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -910,7 +911,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "D1") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "D1") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -934,7 +936,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "F1") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "F1") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -958,7 +961,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "C1") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "C1") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -982,7 +986,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "D2") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "D2") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -1006,7 +1011,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "F2") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "F2") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -1030,7 +1036,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "C2") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "C2") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -1049,7 +1056,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "#FLG1") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "#FLG1") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -1067,7 +1075,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "#FLG2") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "#FLG2") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )
@@ -1085,7 +1094,8 @@
         (path "/e8c73bda-4871-5b0e-b39b-63066b32c85d/46c25d87-ac87-50f3-8650-273fc4676dc6" (reference "#FLG3") (unit 1))
       )
       (project "tzdm-b-mult-3u"
-        (path "/4445680e-6ac8-5369-b8ba-e8b0dec5d42c/c8450fa5-7db3-58ae-8587-1f5172ab7e5b" (reference "#FLG3") (unit 1))
+      )
+      (project "tzdm-b-mult-3u-core"
       )
     )
   )

@@ -3,14 +3,16 @@
 | Path | Purpose |
 | --- | --- |
 | `gen/spec.py` | Parts, sheets, groups and nets: the only circuit source |
-| `gen/generate.py` | Writes `power.kicad_sch`, `buffer3.kicad_sch` and both variant schematics (`--check` compares) |
+| `gen/generate.py` | Writes the shared sheets and the schematics of all three boards (`--check` compares) |
+| `gen/stack.py` | What the two boards of the 3U share: outline, jack column, connectors, spacers, gap |
 | `gen/library.py` | Symbols, footprints and package models (`--check` compares with the receipt; `--ao PATH` rebuilds from a tzdm-ao checkout) |
-| `gen/verify.py` | ERC and circuit rules for both variants (`--mutate` proves that faults are rejected) |
+| `gen/verify.py` | ERC and circuit rules for all boards (`--mutate` proves that faults are rejected) |
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
 | `gen/model_geometry.py` | Jack, header and cable shapes from their drawings, part envelopes, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | ngspice simulation of one group with its power entry; writes `sim/results.json` |
+| `test/board_check.py`, `test/copper.py` | Board checks that all variants share: rebuild, design rules, nets, copper traced without net names |
 | `test/test_tools.py` | End-to-end trial of the tools on throwaway boards; also the shortest usage example |
 
 Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimesh 5.2.6. The simulation needs ngspice 42.
@@ -18,7 +20,8 @@ Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimes
 ## Frame and sides
 
 Front view, millimetres, X right, Y down. Board files are shifted by `board_tools.ORIGIN` (100, 100). Jacks are on the
-front, every other part is on the rear. A jack at rotation 0 has its origin on the barrel axis, the sleeve pad above it
+front, every other part is on the rear, except on the core board of the 3U: there all parts are on the front and only the
+power header is on the rear (`spec.py`, `on_front`). A jack at rotation 0 has its origin on the barrel axis, the sleeve pad above it
 and the tip pad below. A rear part mirrors its local Y before it turns, as KiCad stores it: `model_geometry.xform()`.
 
 `model_geometry.placed_features()` gives every body, terminal and cable envelope in board coordinates, with Z as the

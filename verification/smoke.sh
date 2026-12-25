@@ -8,7 +8,7 @@ trap 'rm -f "$page"' EXIT
 compare() {
   local route file code
   for route in / /docs/project/ /docs/project/how-to-use/ /docs/components/ /favicon.svg /viewer/boot.js /viewer/scene.js \
-    /docs/project/tzdm-b-mult-{1u,3u}/ /docs/project/tzdm-b-mult-{1u,3u}/bom/ /viewer/tzdm-b-mult-{1u,3u}/ "${models[@]}"; do
+    /docs/project/tzdm-b-mult-{1u,3u}/ /docs/project/tzdm-b-mult-{1u,3u}/bom/ /docs/project/tzdm-b-mult-3u/core-bom/ /viewer/tzdm-b-mult-{1u,3u}/ "${models[@]}"; do
     file=doc/dist$route
     if [[ -d $file ]]; then file+=index.html; fi
     curl -fsS --max-time 20 -o "$page" "$site$route" || { echo "no answer: $route"; return 1; }

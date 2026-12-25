@@ -28,23 +28,23 @@ What the numbers do not cover:
 
 TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
 
-## Both schematics and boards pass their checks
+## All schematics and boards pass their checks
 
 `bash verification/kicad.sh` runs with KiCad 10.0.9:
 
 | Check | What it proves |
 | --- | --- |
 | Library and schematic regeneration | Committed files match their generators exactly |
-| Electrical rules | No finding on either schematic |
-| Netlist | Every signal path is traced from jack to jack by data sheet pin numbers, including feedback, clamp, supply polarity, fuses and the link from A to B |
+| Electrical rules | No finding on any of the three schematics |
+| Netlist | Every signal path is traced from jack to jack by data sheet pin numbers, on the 3U through the connectors of both boards, including feedback, clamp, supply polarity, fuses and the link from A to B |
 | Board tools | Trial boards: parity, stable output, parts on the right side, conflicts reported |
-| 1U and 3U boards | Design rules with schematic parity: 0 violations, 0 unconnected. The nets on the copper match the circuit, both ground pours are filled, and a fresh build gives identical files |
+| 1U, 3U front and 3U core board | Design rules with schematic parity: 0 violations, 0 unconnected. The nets on the copper match the circuit, the ground pours are filled, and a fresh build gives identical files |
 
 Deliberately broken copies, such as swapped supply pins, a reversed diode, feedback from the wrong side of a resistor, joined groups or overlapping parts, must be rejected.
 
-## Both boards fit on paper
+## The boards fit on paper
 
-The fit checks take positions from the saved board and panel files and add drawing tolerances. They cover jacks, header, cable socket, rear parts, panel, plugs and the neighbouring module. The results and the smallest margins are on the [1U](/docs/project/tzdm-b-mult-1u/#digital-checks-pass) and [3U](/docs/project/tzdm-b-mult-3u/#digital-checks-pass) pages.
+The fit checks take positions from the saved board and panel files and add drawing tolerances. They cover jacks, header, cable socket, parts, panel, plugs and the neighbouring module, and on the 3U the spacers, screws and connectors between the boards. The results and the smallest margins are on the [1U](/docs/project/tzdm-b-mult-1u/#digital-checks-pass) and [3U](/docs/project/tzdm-b-mult-3u/#digital-checks-pass) pages.
 
 `bash verification/validate.sh` runs them, and also checks the simulation record, component evidence, parts lists, 3D model hashes, generated pages, links and what the site publishes. It needs no KiCad.
 
@@ -54,4 +54,5 @@ The fit checks take positions from the saved board and panel files and add drawi
 | --- | --- |
 | Accuracy, stability with cables, noise, supply current | No board exists |
 | Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| The connector pair, spacers and screws of the 3U | No part exists here |
 | Board, panel and power cable fit | No board exists |
