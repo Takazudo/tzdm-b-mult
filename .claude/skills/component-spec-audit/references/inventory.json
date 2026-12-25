@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 13,
-    "fitted_lines": 13,
+    "orderable_lines": 17,
+    "fitted_lines": 17,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 71,
+    "fitted_placements": 81,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -102,12 +102,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "U1",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "U2",
           "dnp": false
         }
@@ -131,12 +131,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "D3",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "D4",
           "dnp": false
         }
@@ -165,12 +165,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "D1",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "D2",
           "dnp": false
         }
@@ -199,12 +199,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "F1",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "F2",
           "dnp": false
         }
@@ -226,10 +226,116 @@
           "board": "tzdm-b-mult-1u",
           "refdes": "P1",
           "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "dnp": false,
+      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "shrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-b-mult-3u-core",
+          "refdes": "P5",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-smtso30120ctj-b",
+      "mpn": "SMTSO30120CTJ-B",
+      "manufacturer": "Sinhoo",
+      "lcsc": "C5138292",
+      "package": "M3 round threaded spacer, 12 mm, soldered to the board, blind",
+      "dnp": false,
+      "owner_skill": "component-sinhoo-smtso30120ctj-b",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "board-to-board spacer M3, 12 mm",
+      "placements": [
+        {
+          "board": "tzdm-b-mult-3u",
+          "refdes": "M1",
+          "dnp": false
         },
         {
           "board": "tzdm-b-mult-3u",
+          "refdes": "M2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-pm254v-11-03-h85",
+      "mpn": "PM254V-11-03-H85",
+      "manufacturer": "XFCN",
+      "lcsc": "C541850",
+      "package": "1x3 socket, 2.54 mm, 8.5 mm high (THT)",
+      "dnp": false,
+      "owner_skill": "component-xfcn-pm254v-11-03-h85",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "board-to-board socket, 3 positions",
+      "placements": [
+        {
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "P1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u-core",
+          "refdes": "P2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u-core",
+          "refdes": "P3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u-core",
+          "refdes": "P4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-hx-pz2-54-1x3p-tp-yq",
+      "mpn": "HX PZ2.54-1x3P TP-YQ",
+      "manufacturer": "hanxia",
+      "lcsc": "C41417360",
+      "package": "1x3 pin header, 2.54 mm, staggered SMD feet, vertical",
+      "dnp": false,
+      "owner_skill": "component-hanxia-pz2-54-1x3p-tp",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "board-to-board plug, 3 positions",
+      "placements": [
+        {
+          "board": "tzdm-b-mult-3u",
+          "refdes": "P1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u",
+          "refdes": "P2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u",
+          "refdes": "P3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-b-mult-3u",
+          "refdes": "P4",
           "dnp": false
         }
       ]
@@ -252,12 +358,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R1",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R9",
           "dnp": false
         }
@@ -281,12 +387,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R2",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R10",
           "dnp": false
         }
@@ -320,32 +426,32 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R6",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R7",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R8",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R14",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R15",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R16",
           "dnp": false
         }
@@ -379,32 +485,32 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R3",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R4",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R5",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R11",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R12",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "R13",
           "dnp": false
         }
@@ -438,32 +544,32 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C3",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C4",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C5",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C8",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C9",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C10",
           "dnp": false
         }
@@ -492,22 +598,22 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C6",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C7",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C11",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C12",
           "dnp": false
         }
@@ -536,12 +642,12 @@
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C1",
           "dnp": false
         },
         {
-          "board": "tzdm-b-mult-3u",
+          "board": "tzdm-b-mult-3u-core",
           "refdes": "C2",
           "dnp": false
         }

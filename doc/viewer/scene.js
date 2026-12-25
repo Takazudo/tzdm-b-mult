@@ -129,14 +129,14 @@ export function createViewer({ variant, host, ui, onError }) {
   function applyExplode() {
     if (!current) return;
     const offset = ui.exploded() ? EXPLODE_M : 0;
-    for (const { object, original } of current.panel) object.position.y = original + offset;
+    for (const { object, original, side } of current.moving) object.position.y = original + side * offset;
     host.dataset.exploded = String(Boolean(offset));
     fit();
   }
   function reset() {
     ui.resetInputs();
     applyVisibility();
-    if (current) for (const { object, original } of current.panel) object.position.y = original;
+    if (current) for (const { object, original } of current.moving) object.position.y = original;
     host.dataset.exploded = 'false';
     preset('iso');
   }
@@ -155,7 +155,7 @@ export function createViewer({ variant, host, ui, onError }) {
         if (disposed) return;
         throw new ModelError('missing', 'Loading the model took too long.');
       }
-      const next = { group: gltf.scene, meshes: [], panel: [] };
+      const next = { group: gltf.scene, meshes: [], moving: [] };
       let mapped = 0, total = 0;
       gltf.scene.traverse((object) => {
         if (object.isMesh) total++;
@@ -177,7 +177,8 @@ export function createViewer({ variant, host, ui, onError }) {
           if (groups[1] === 'silk') mesh.renderOrder = 2;
           next.meshes.push({ object: mesh, part: groups[0], layer: groups[1] });
         }
-        if (groups[0] === 'panel' || groups[0] === 'hardware') next.panel.push({ object, original: object.position.y });
+        const side = groups[2] ? -1 : groups[0] === 'panel' || groups[0] === 'hardware' ? 1 : 0;
+        if (side) next.moving.push({ object, original: object.position.y, side });
       });
       if (total !== next.meshes.length || mapped !== Object.keys(config.nodes).length) {
         throw new ModelError('parse', `Model has ${total} meshes on ${mapped} nodes, which disagrees with the build-time map.`);

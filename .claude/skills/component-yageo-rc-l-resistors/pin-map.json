@@ -12,14 +12,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "resistor terminal 1",
-          "net": "1U R6: /A/OUT1, R7: /A/OUT2, R8: /A/OUT3; 3U R6: /A/OUT1, R7: /A/OUT2, R8: /A/OUT3, R14: /B/OUT1, R15: /B/OUT2, R16: /B/OUT3"
+          "net": "1U R6: /A/OUT1, R7: /A/OUT2, R8: /A/OUT3; 3U core R6: /OUT_A1, R7: /OUT_A2, R8: /OUT_A3, R14: /OUT_B1, R15: /OUT_B2, R16: /OUT_B3"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "resistor terminal 2",
-          "net": "1U R6: /A/FB1, R7: /A/FB2, R8: /A/FB3; 3U R6: /A/FB1, R7: /A/FB2, R8: /A/FB3, R14: /B/FB1, R15: /B/FB2, R16: /B/FB3"
+          "net": "1U R6: /A/FB1, R7: /A/FB2, R8: /A/FB3; 3U core R6: /A/FB1, R7: /A/FB2, R8: /A/FB3, R14: /B/FB1, R15: /B/FB2, R16: /B/FB3"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
@@ -35,14 +35,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "resistor terminal 1",
-          "net": "1U R1: /A/IN_TIP; 3U R1: /IN_A, R9: /B/IN_TIP"
+          "net": "1U R1: /A/IN_TIP; 3U core R1: /IN_A, R9: /IN_B"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "resistor terminal 2",
-          "net": "1U R1: GND; 3U R1/R9: GND"
+          "net": "1U R1: GND; 3U core R1/R9: GND"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
@@ -58,14 +58,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "resistor terminal 1",
-          "net": "1U R2: /A/IN_TIP; 3U R2: /IN_A, R10: /B/IN_TIP"
+          "net": "1U R2: /A/IN_TIP; 3U core R2: /IN_A, R10: /IN_B"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "resistor terminal 2",
-          "net": "1U R2: /A/BUF; 3U R2: /A/BUF, R10: /B/BUF"
+          "net": "1U R2: /A/BUF; 3U core R2: /A/BUF, R10: /B/BUF"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
@@ -81,14 +81,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "resistor terminal 1",
-          "net": "1U R3: /A/DRV1, R4: /A/DRV2, R5: /A/DRV3; 3U R3: /A/DRV1, R4: /A/DRV2, R5: /A/DRV3, R11: /B/DRV1, R12: /B/DRV2, R13: /B/DRV3"
+          "net": "1U R3: /A/DRV1, R4: /A/DRV2, R5: /A/DRV3; 3U core R3: /A/DRV1, R4: /A/DRV2, R5: /A/DRV3, R11: /B/DRV1, R12: /B/DRV2, R13: /B/DRV3"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "resistor terminal 2",
-          "net": "1U R3: /A/OUT1, R4: /A/OUT2, R5: /A/OUT3; 3U R3: /A/OUT1, R4: /A/OUT2, R5: /A/OUT3, R11: /B/OUT1, R12: /B/OUT2, R13: /B/OUT3"
+          "net": "1U R3: /A/OUT1, R4: /A/OUT2, R5: /A/OUT3; 3U core R3: /OUT_A1, R4: /OUT_A2, R5: /OUT_A3, R11: /OUT_B1, R12: /OUT_B2, R13: /OUT_B3"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"

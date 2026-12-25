@@ -27,19 +27,21 @@ One group uses one OPA4197IPWR. Three of its four amplifiers drive the outputs. 
 
 ## Nets
 
-The 1U uses the group sheet once and the 3U twice. The second group has the same nets under `/B`.
+The 1U uses the group sheet once and the 3U twice. The 3U has the circuit on its core board; the jacks J1 to J8 are on the front board and meet it through the connectors P1 to P4 ([pins](/docs/project/tzdm-b-mult-3u/#ground-is-in-every-connector)). The second group has the same nets under `/B`.
 
 | Net | 1U pins | 3U pins | Note |
 | --- | --- | --- | --- |
-| Input A | `/A/IN_TIP`: J1.T, R1.1, R2.1 | `/IN_A`: J1.T, R1.1, R2.1, J5.TN | On the 3U the switch of IN B carries input A |
-| Input B | none | `/B/IN_TIP`: J5.T, R9.1, R10.1 | Follows input A while J5 is empty |
+| Input A | `/A/IN_TIP`: J1.T, R1.1, R2.1 | `/IN_A`: J1.T, R1.1, R2.1, J5.TN, P1.2 | On the 3U the switch of IN B carries input A |
+| Input B | none | `/IN_B`: J5.T, R9.1, R10.1, P3.2 | Follows input A while J5 is empty |
 | `/A/BUF` | R2.2, D3.3, U1.3, U1.5, U1.10 | the same | Shared amplifier input |
 | `/A/DRV1` to `/A/DRV3` | U1.1, U1.7, U1.8 | the same | Amplifier outputs, before the 1 kΩ |
-| `/A/OUT1` to `/A/OUT3` | J2.T, J3.T, J4.T | the same | After the 1 kΩ; feedback starts here |
+| `/A/OUT1` to `/A/OUT3` | J2.T, J3.T, J4.T | `/OUT_A1` to `/OUT_A3`, `/OUT_B1` to `/OUT_B3`: also P1 to P4 | After the 1 kΩ; feedback starts here |
 | `/A/FB1` to `/A/FB3` | U1.2, U1.6, U1.9 | the same | Inverting inputs |
-| `GND` | sleeves, J1.TN, P1.3 to P1.8 | the same | One ground |
+| `GND` | sleeves, J1.TN, P1.3 to P1.8 | sleeves, J1.TN, P5.3 to P5.8, one pin of P1 to P4 each | One ground |
 | `VCC`, `VEE` | U1.4, U1.11 | plus U2.4, U2.11 | Supply behind the fuses |
 | none | TN of J2 to J4 | TN of J2 to J4 and J6 to J8 | Explicit no-connects |
+
+The feedback starts on the core board, so the contact of the connector (20 mΩ at most, by both drawings) stays outside the loop. Into a 100 kΩ input this is an error of 0.2 ppm.
 
 ## What the numbers mean for pitch CV
 
@@ -59,8 +61,8 @@ The source errors depend on the output resistance of the source, which this modu
 
 ```mermaid
 flowchart LR
-  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
-  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  P9["Header pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["Header pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
 ```
 
 | Load on each rail | One group | Two groups |
@@ -68,4 +70,4 @@ flowchart LR
 | No load, data sheet maximum | 6 mA | 12 mA |
 | Every output shorted at 10 V, simulated | 40 mA | 80 mA |
 
-The simulation gives 4.0 mA for one group without a load. The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. It acts on faults behind it. The diodes block a reversed power cable. Neither protects against a [cable shifted by one row](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).
+The simulation gives 4.0 mA for one group without a load. The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. It acts on faults behind it. The diodes block a reversed power cable. The header is P1 on the 1U and P5 on the 3U. On the 1U, which has no shroud, neither protects against a [cable shifted by one row](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).

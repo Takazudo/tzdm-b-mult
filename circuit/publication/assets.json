@@ -14,6 +14,10 @@
       "reason": "Front panel of tzdm-b-mult-1u: copied from hardware/tzdm-b-mult-1u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },
     {
+      "path": "img/tzdm-b-mult-3u/core-layout.svg",
+      "reason": "Parts layout of the core board of tzdm-b-mult-3u: copied from hardware/tzdm-b-mult-3u-core/cad/drawings/tzdm-b-mult-3u-core-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
       "path": "img/tzdm-b-mult-3u/layout.svg",
       "reason": "Jack and parts layout of tzdm-b-mult-3u: copied from hardware/tzdm-b-mult-3u/cad/drawings/tzdm-b-mult-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },

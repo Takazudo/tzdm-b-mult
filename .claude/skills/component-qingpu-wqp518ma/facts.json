@@ -171,7 +171,7 @@
       "record_id": "rec-wqp518ma",
       "source_id": "src-wqp518ma-project",
       "class": "PROJECT_STATE",
-      "value": "Land pattern, solder joint, placement and board fit not physically checked on either variant.",
+      "value": "Land pattern, solder joint, placement and board fit not physically checked on either module.",
       "unit": "NONE",
       "conditions": "Applies to tzdm-b-mult-1u and tzdm-b-mult-3u. The pad drills are held. Deciding measurement on the tzdm-ao coupon: per-terminal maximum diagonal at 0.3/0.8 mm below the seating face on at least 5 jacks from the fitted lot; keep the held drills only if it is <= 1.04 (S) / 1.24 (TN) / 1.25 (T) mm and coupon site C0 seats flat by finger pressure.",
       "locator": "Section/table audit: no assembled board exists",

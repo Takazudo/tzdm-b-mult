@@ -129,7 +129,7 @@
       "record_id": "rec-cc0603krx7r9bb104",
       "source_id": "src-cc0603krx7r9bb104-jlcpcb",
       "class": "PROJECT_STATE",
-      "value": "LCSC C14663. Placed at 1U: C6, C7; 3U: C6, C7, C11, C12. No parts are ordered or allocated.",
+      "value": "LCSC C14663. Placed at 1U: C6, C7; 3U core: C6, C7, C11, C12. No parts are ordered or allocated.",
       "unit": "NONE",
       "conditions": "The listing was observed for tzdm-ao; stock is an observation, not an allocation or order. Read stock again before an order.",
       "locator": "JLCPCB part detail page, embedded component record row for C14663 (componentLibraryType and overseasStockCount fields)",

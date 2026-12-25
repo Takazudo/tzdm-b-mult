@@ -12,14 +12,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "fuse terminal, no polarity",
-          "net": "1U F1: /PWR/POS_D, F2: /PWR/NEG_D; 3U F1: /PWR/POS_D, F2: /PWR/NEG_D"
+          "net": "1U F1: /PWR/POS_D, F2: /PWR/NEG_D; 3U core F1: /PWR/POS_D, F2: /PWR/NEG_D"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "fuse terminal, no polarity",
-          "net": "1U F1: VCC, F2: VEE; 3U F1: VCC, F2: VEE"
+          "net": "1U F1: VCC, F2: VEE; 3U core F1: VCC, F2: VEE"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

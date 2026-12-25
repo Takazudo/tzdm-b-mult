@@ -10,17 +10,18 @@
       "sources": {
         "hardware/tzdm-b-mult-1u/cad/tzdm-b-mult-1u.kicad_pcb": "cc51a42b3cc0ea9f8f0db80d443484430c0858b4ee3824cb91dbb6aaf4859852",
         "hardware/tzdm-b-mult-1u/cad/tzdm-b-mult-1u-panel.kicad_pcb": "aff498f3475c22153ea8b81753dde04aad481c04af1d491213e268714a8ccd66",
-        "hardware/shared/gen/model_geometry.py": "6cdbecce3db911ad2a48c51e5515f71bf650a441bffda6315d5f8620e31739c9"
+        "hardware/shared/gen/model_geometry.py": "cb15f56e91e0da1c0f618dee96f9493954b7bf078a8c89f4b2ff56610235d5f9"
       }
     },
     {
       "id": "tzdm-b-mult-3u",
-      "sha256": "a46fd84beb5c8cfa6981e448c50744d64a106b31c4530a9e8789cdf341479558",
-      "bytes": 2212916,
+      "sha256": "ccfbe1370d48f6594e2842b01142111d9c3eaf2c7578eef91fd13325693154ef",
+      "bytes": 2636460,
       "sources": {
-        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u.kicad_pcb": "47b5bcebaa8bc85b5a87c0763060b5ca4a8755d3eefc78f1456f530adbd5237e",
-        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u-panel.kicad_pcb": "ecdd79f3b6793dc1c95988ddd8b615fb9c625cb83cc75478c2669b11c71a47cf",
-        "hardware/shared/gen/model_geometry.py": "6cdbecce3db911ad2a48c51e5515f71bf650a441bffda6315d5f8620e31739c9"
+        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u.kicad_pcb": "16cd1b5a4c262a4b0c18af6ddb822ea21e80209f09a966762673ff1abc6de522",
+        "hardware/tzdm-b-mult-3u/cad/tzdm-b-mult-3u-panel.kicad_pcb": "3291feda2883be46bcb46588effc2619d4efd3f88106ae0b4d94b974df4ca417",
+        "hardware/tzdm-b-mult-3u-core/cad/tzdm-b-mult-3u-core.kicad_pcb": "2c4eeb0ba0c616d447fd3854553407141f23045716291d9483f54f8cec42563b",
+        "hardware/shared/gen/model_geometry.py": "cb15f56e91e0da1c0f618dee96f9493954b7bf078a8c89f4b2ff56610235d5f9"
       }
     }
   ]
