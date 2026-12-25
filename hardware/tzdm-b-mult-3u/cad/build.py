@@ -92,7 +92,7 @@ def build() -> None:
 
 def core() -> dict:
     """The core board behind this one, for the assembly model."""
-    screws = {f'S{ref[1:]}': at[:2] for ref, at in L.SPACERS.items()}
+    screws = {f'S{ref[1:]}': (T.ORIGIN[0] + at[0], T.ORIGIN[1] + at[1]) for ref, at in L.SPACERS.items()}
     return dict(board=CORE, parts=X.parts(CORE), drop=L.BOARD_T + L.GAP, extra=G.stack_screws(screws, L.BOARD_T, L.GAP))
 
 

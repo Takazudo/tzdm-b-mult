@@ -432,7 +432,12 @@ def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict]
     if core:
         for ref, part in sorted(core['parts'].items()):
             add(ref, part, core['drop'], 'core.', 'core')
+        plate = np.array([mesh.bounds for name, mesh in scene.geometry.items() if re.fullmatch(r'core(_\d+)?', name)]) * 1000
+        (x0, _, y0), (x1, _, y1) = plate[:, 0].min(axis=0), plate[:, 1].max(axis=0)
         for f in core['extra']:
+            _, x, y, _ = f['shape']
+            if not (x0 < x < x1 and y0 < y < y1):
+                raise SystemExit(f'{out}: {f["ref"]} at {x:.1f}, {y:.1f} is not on the core board')
             solid(f)
     data = scene.export(file_type='glb')
     data = re.sub(rb'"generated_at":"[^"]*"', lambda m: re.sub(rb'\d', b'0', m[0]), data)
